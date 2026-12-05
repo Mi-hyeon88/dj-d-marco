@@ -2534,16 +2534,32 @@ body {
     }
 
 
-    25% {
+    /* Zigue-zague: ela vai e volta na horizontal
+       (e sobe e desce) enquanto se aproxima. */
+    14% {
 
         transform:
             translate3d(
-                calc(-50% - 23vw),
-                10vh,
+                calc(-50% - 30vw),
+                8vh,
+                -140px
+            )
+            rotate(5deg)
+            scale(.36);
+
+    }
+
+
+    28% {
+
+        transform:
+            translate3d(
+                calc(-50% - 38vw),
+                15vh,
                 -100px
             )
-            rotate(-4deg)
-            scale(.38);
+            rotate(-6deg)
+            scale(.44);
 
     }
 
@@ -2552,40 +2568,54 @@ body {
 
         transform:
             translate3d(
-                calc(-50% - 9vw),
-                5vh,
-                -20px
+                calc(-50% - 22vw),
+                7vh,
+                -50px
             )
-            rotate(1deg)
+            rotate(4deg)
             scale(.52);
 
     }
 
 
-    58% {
+    56% {
 
         transform:
             translate3d(
-                -50%,
-                0,
-                90px
+                calc(-50% - 30vw),
+                13vh,
+                0px
             )
-            rotate(-1deg)
-            scale(.68);
+            rotate(-4deg)
+            scale(.60);
 
     }
 
 
-    76% {
+    70% {
 
         transform:
             translate3d(
-                -50%,
-                0,
-                180px
+                calc(-50% - 12vw),
+                6vh,
+                90px
             )
-            rotate(0deg)
-            scale(.72);
+            rotate(2deg)
+            scale(.66);
+
+    }
+
+
+    84% {
+
+        transform:
+            translate3d(
+                calc(-50% - 2vw),
+                1vh,
+                140px
+            )
+            rotate(-1deg)
+            scale(.70);
 
     }
 
@@ -2617,7 +2647,13 @@ body {
     position: absolute;
 
     left: 50%;
-    bottom: 100%;
+    /* O balão fica logo acima da cabeça da fada: ela
+       termina o voo com o topo em 54% da cena (46% a
+       partir de baixo), então o balão fica 12px acima
+       disso, com a cauda apontando para ela. Antes era
+       bottom: 100%, que jogava o balão para o topo da
+       tela, longe da fada. */
+    bottom: calc(46% + 12px);
 
     width: max-content;
 
