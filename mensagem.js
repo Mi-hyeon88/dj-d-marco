@@ -152,7 +152,25 @@ let animacaoMensagemId = 0;
                 "추억",
 
             fadaFala:
-                "메시지를 가져왔어요."
+                "메시지를 가져왔어요.",
+
+            voltar:
+                "돌아가기",
+
+            musica:
+                "음악",
+
+            globoInterativo:
+                "인터랙티브 지구본",
+
+            voltarGlobo:
+                "지구본으로 돌아가기",
+
+            voltarMensagens:
+                "메시지로 돌아가기",
+
+            navegacao:
+                "탐색"
 
         },
 
@@ -199,7 +217,25 @@ let animacaoMensagemId = 0;
                 "MEMÓRIAS",
 
             fadaFala:
-                "Trouxe uma mensagem para você."
+                "Trouxe uma mensagem para você.",
+
+            voltar:
+                "Voltar",
+
+            musica:
+                "Música",
+
+            globoInterativo:
+                "Globo interativo",
+
+            voltarGlobo:
+                "Voltar ao globo",
+
+            voltarMensagens:
+                "Voltar às mensagens",
+
+            navegacao:
+                "Navegação"
 
         },
 
@@ -246,7 +282,25 @@ let animacaoMensagemId = 0;
                 "MEMORIES",
 
             fadaFala:
-                "I brought you a message."
+                "I brought you a message.",
+
+            voltar:
+                "Back",
+
+            musica:
+                "Music",
+
+            globoInterativo:
+                "Interactive globe",
+
+            voltarGlobo:
+                "Back to the globe",
+
+            voltarMensagens:
+                "Back to messages",
+
+            navegacao:
+                "Navigation"
 
         }
 
@@ -281,6 +335,29 @@ let animacaoMensagemId = 0;
 
                     elemento.innerHTML =
                         traducao[chave];
+
+                }
+
+            });
+
+
+        /* Rótulos de acessibilidade (aria-label) também
+           acompanham o idioma escolhido. */
+        document
+            .querySelectorAll("[data-i18n-aria]")
+            .forEach(elemento => {
+
+                const chave =
+                    elemento.dataset.i18nAria;
+
+                if (
+                    traducao[chave] !== undefined
+                ) {
+
+                    elemento.setAttribute(
+                        "aria-label",
+                        traducao[chave]
+                    );
 
                 }
 
