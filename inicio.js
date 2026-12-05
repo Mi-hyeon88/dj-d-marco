@@ -243,6 +243,8 @@ estrela:
                     idioma === idiomaAtual
                 ) {
 
+                    fecharMenuIdioma();
+
                     return;
 
                 }

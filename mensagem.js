@@ -413,6 +413,8 @@ let animacaoMensagemId = 0;
             novoIdioma === idiomaAtual
         ) {
 
+            fecharMenuIdioma();
+
             return;
 
         }

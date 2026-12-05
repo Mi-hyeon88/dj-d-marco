@@ -296,25 +296,23 @@ body {
 .idioma-menu {
     position: absolute;
 
-    top: calc(100% + 8px);
+    top: calc(100% + 4px);
     right: 0;
 
     z-index: 30;
 
     display: flex;
     flex-direction: column;
+    align-items: flex-end;
 
-    min-width: 150px;
+    /* Sem caixa: só as opções aparecem. */
+    padding: 0;
 
-    padding: 4px;
+    border: 0;
 
-    border: 1px solid var(--dourado);
+    background: transparent;
 
-    border-radius: 10px;
-
-    background: rgba(3, 3, 3, 0.97);
-
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    box-shadow: none;
 }
 
 .idioma-menu[hidden] {
@@ -324,12 +322,9 @@ body {
 .idioma-menu button {
     display: block;
 
-    width: 100%;
-
-    padding: 9px 12px;
+    padding: 5px 2px;
 
     border: 0;
-    border-radius: 6px;
 
     background: transparent;
 
@@ -339,13 +334,17 @@ body {
 
     font-size: 13px;
 
-    text-align: left;
+    text-align: right;
+
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8);
 
     cursor: pointer;
 }
 
 .idioma-menu button:hover {
-    background: rgba(201, 164, 106, 0.12);
+    color: var(--dourado);
+
+    background: transparent;
 }
 
 .idioma-menu button.ativo {
@@ -1600,10 +1599,6 @@ body {
         height: 24px;
 
         font-size: 11px;
-    }
-
-    .idioma-menu {
-        min-width: 140px;
     }
 
     .idioma-menu button {
