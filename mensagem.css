@@ -2295,3 +2295,68 @@ body {
     }
 
 }
+
+/* =========================================================
+   NAVEGAÇÃO — só na mensagem aberta, mesmo padrão do Para Você
+========================================================= */
+
+.mensagem-navegacao {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: clamp(20px, 4vw, 44px);
+    margin: 8px 0 20px;
+    width: 100%;
+}
+
+.mensagem-link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding-bottom: 11px;
+    color: rgba(238, 228, 216, 0.85);
+    text-decoration: none;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    transition: color 0.25s ease, opacity 0.25s ease;
+}
+
+.mensagem-link:hover {
+    color: var(--creme);
+}
+
+.mensagem-link.ativo {
+    color: var(--dourado);
+}
+
+.mensagem-link.ativo::before {
+    content: "✦";
+    position: absolute;
+    top: -18px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--dourado);
+    font-size: 9px;
+    text-shadow: 0 0 7px rgba(201, 164, 106, 0.9);
+}
+
+.mensagem-link.ativo::after {
+    content: "";
+    position: absolute;
+    left: -8px;
+    right: -8px;
+    bottom: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--dourado), transparent);
+    box-shadow: 0 0 8px rgba(201, 164, 106, 0.7);
+}
+
+.mensagem-link .icone-home {
+    display: block;
+    width: 18px;
+    height: 18px;
+    color: var(--dourado);
+    flex-shrink: 0;
+}
