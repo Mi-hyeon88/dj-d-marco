@@ -1868,12 +1868,16 @@ Nunca deixe de ser você mesmo!`
 
 
     /* =====================================================
-       FADINHA DA FAIXA (SÓ NO CELULAR)
+       FADINHA DA FAIXA (CELULAR E PC)
        Voa no espaço entre o título e o globo, e o rastro
        de pó de fada escreve a palavra no idioma atual.
        A palavra NÃO tem data-i18n: ela é montada aqui,
        letra por letra, e segue o idioma escolhido.
        (Apelidos não se traduzem; "Eu te amo" sim.)
+       Na ida ela escreve a palavra; na volta a palavra
+       e o rastro somem (fadaPalavraSome / fadaRastro),
+       e as letras são reescritas na próxima ida, quando
+       a animação da palavra completa um ciclo.
     ====================================================== */
 
     const fadaFaixa =
@@ -1917,9 +1921,6 @@ Nunca deixe de ser você mesmo!`
         const letras =
             [...palavra];
 
-        const duracao =
-            10;
-
 
         letras.forEach(
             (letra, indice) => {
@@ -1947,9 +1948,9 @@ Nunca deixe de ser você mesmo!`
 
 
                 const atraso =
-                    0.4 +
+                    0.3 +
                     indice *
-                    (4.0 / Math.max(
+                    (3.4 / Math.max(
                         1,
                         letras.length - 1
                     ));
@@ -1957,10 +1958,6 @@ Nunca deixe de ser você mesmo!`
 
                 span.style.animationDelay =
                     atraso.toFixed(2) +
-                    "s";
-
-                span.style.animationDuration =
-                    (duracao - atraso).toFixed(2) +
                     "s";
 
 
@@ -1979,17 +1976,6 @@ Nunca deixe de ser você mesmo!`
         if (
             !fadaFaixa ||
             intervaloFadaFaixa
-        ) {
-            return;
-        }
-
-
-        /* Só no celular: no PC não há vácuo. */
-        if (
-            window.matchMedia &&
-            !window.matchMedia(
-                "(max-width: 700px)"
-            ).matches
         ) {
             return;
         }
@@ -3380,6 +3366,16 @@ function animarFada() {
     aplicarIdioma();
 
     renderizarPalavraFada();
+
+    /* Reescreve a palavra a cada volta da fadinha. */
+    if (palavraFadaEl) {
+
+        palavraFadaEl.addEventListener(
+            "animationiteration",
+            renderizarPalavraFada
+        );
+
+    }
 
     marcarBotaoIdioma();
 
