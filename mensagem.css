@@ -1449,16 +1449,16 @@ body {
     }
 
    .globo-instrucao {
-    position: absolute;
-
-    top: 128px;
-    left: 50%;
-
-    transform: translateX(-50%);
+    /* No celular a instrução vai para baixo do globo,
+       como no PC: acima do globo os rótulos dos países
+       passam por cima dela quando o globo gira. */
+    position: static;
 
     width: 80%;
 
-    margin: 0;
+    margin: 20px 0 0;
+
+    transform: none;
 
     color: var(--cinza);
 
@@ -1488,7 +1488,7 @@ body {
     width: 88vw;
     height: 88vw;
 
-    margin-top: 64px;
+    margin-top: 50px;
 
     overflow: visible;
 }
