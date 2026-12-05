@@ -1200,6 +1200,8 @@ body {
     font-size: 18px;
 
     line-height: 1.85;
+
+    text-align: center;
 }
 
 .carta-final {
@@ -2161,7 +2163,7 @@ body {
     position: absolute;
 
     left: 50%;
-    top: 53%;
+    top: 50%;
 
     width:
         min(650px, 88vw);
@@ -2249,7 +2251,7 @@ body {
 
     .mensagem-carta-final {
 
-        top: 52%;
+        top: 50%;
 
         width: 95vw;
 
