@@ -90,7 +90,9 @@ body {
 .inicio-idiomas {
     position: absolute;
 
-    top: 18px;
+    /* Abaixo do botão de música: o menu abre para baixo
+       sem cobrir o ♫. */
+    top: 104px;
     right: clamp(45px, 7vw, 95px);
 
     z-index: 11;

@@ -1514,11 +1514,14 @@ body {
 @media (max-width: 700px) {
 
     .mensagens-topo {
-        height: 72px;
+        height: 84px;
+
+        align-items: flex-start;
 
         padding:
-            0
-            12px;
+            12px
+            12px
+            0;
     }
 
 
@@ -1531,7 +1534,7 @@ body {
     }
 
 .mensagens-titulo {
-    top: 16px;
+    top: 20px;
 
     left: 50%;
 
@@ -1638,7 +1641,7 @@ body {
     ====================================================== */
 
   .estado-mural {
-    padding-top: 105px;
+    padding-top: 80px;
 }
 
 .globo {
