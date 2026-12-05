@@ -572,9 +572,16 @@ body {
 }
 
 
-/* A palavra some na volta e só volta na próxima ida. */
+/* A palavra some na volta e só volta na próxima ida.
+   Fica escondida também no comecinho do ciclo (0–5%):
+   quando o ciclo recomeça, a palavra antiga ainda está
+   lá até o animationiteration apagar as letras, e ela
+   piscava como um flash na ponta da volta. Com a
+   palavra escondida no início, o flash some. */
 @keyframes fadaPalavraSome {
-    0%   { opacity: 1; }
+    0%   { opacity: 0; }
+    5%   { opacity: 0; }
+    8%   { opacity: 1; }
     55%  { opacity: 1; }
     65%  { opacity: 0; }
     100% { opacity: 0; }
