@@ -5,6 +5,8 @@ document.addEventListener("DOMContentLoaded", () => {
     ko: {
         pagina: "환영합니다",
 
+        idioma: "언어",
+
         cards: [
             {
                 titulo: "당신을 위해",
@@ -24,6 +26,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     pt: {
         pagina: "Bem-vindo",
+
+        idioma: "Idioma",
 
         cards: [
             {
@@ -45,6 +49,8 @@ document.addEventListener("DOMContentLoaded", () => {
     en: {
         pagina: "Welcome",
 
+        idioma: "Language",
+
         cards: [
             {
                 titulo: "For You",
@@ -65,7 +71,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     const botoes = document.querySelectorAll(
-        ".idiomas button[data-language]"
+        ".idioma-menu button[data-language]"
     );
 
     const tituloPrincipal = document.querySelector(
@@ -76,8 +82,8 @@ document.addEventListener("DOMContentLoaded", () => {
         ".navegacao .card"
     );
 
-    const idiomaTopo = document.querySelector(
-        ".seletor-topo span:nth-child(2)"
+    const rotuloIdioma = document.querySelector(
+        ".idioma-rotulo"
     );
 
 
@@ -136,11 +142,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
         /* =========================
-           SELETOR DO TOPO
+           RÓTULO DO BOTÃO
         ========================== */
 
-        if (idiomaTopo) {
-            idiomaTopo.textContent = idioma.toUpperCase();
+        if (rotuloIdioma) {
+            rotuloIdioma.textContent = traducao.idioma;
         }
 
 
@@ -175,9 +181,105 @@ document.addEventListener("DOMContentLoaded", () => {
                 botao.dataset.language
             );
 
+            fecharMenuIdioma();
+
         });
 
     });
+
+
+    /* =========================
+       ABRIR / FECHAR O MENU
+    ========================== */
+
+    const botaoIdioma = document.querySelector(
+        "[data-idioma-botao]"
+    );
+
+    const menuIdioma = document.querySelector(
+        ".idioma-menu"
+    );
+
+
+    function fecharMenuIdioma() {
+
+        if (!menuIdioma) {
+            return;
+        }
+
+        menuIdioma.hidden = true;
+
+        if (botaoIdioma) {
+
+            botaoIdioma.setAttribute(
+                "aria-expanded",
+                "false"
+            );
+
+        }
+
+    }
+
+
+    if (botaoIdioma && menuIdioma) {
+
+        botaoIdioma.addEventListener(
+            "click",
+            evento => {
+
+                evento.stopPropagation();
+
+                const aberto =
+                    !menuIdioma.hidden;
+
+                menuIdioma.hidden =
+                    aberto;
+
+                botaoIdioma.setAttribute(
+                    "aria-expanded",
+                    String(!aberto)
+                );
+
+            }
+        );
+
+
+        document.addEventListener(
+            "click",
+            evento => {
+
+                if (
+                    !menuIdioma.hidden &&
+                    !menuIdioma.contains(
+                        evento.target
+                    ) &&
+                    !botaoIdioma.contains(
+                        evento.target
+                    )
+                ) {
+
+                    fecharMenuIdioma();
+
+                }
+
+            }
+        );
+
+
+        document.addEventListener(
+            "keydown",
+            evento => {
+
+                if (evento.key === "Escape") {
+
+                    fecharMenuIdioma();
+
+                }
+
+            }
+        );
+
+    }
 
 
     /* =========================

@@ -98,32 +98,50 @@
                  IDIOMA
             ================================================== -->
 
-            <div
-                class="inicio-idiomas"
-                role="group"
-                aria-label="Idioma"
-            >
+            <div class="inicio-idiomas">
 
                 <button
                     type="button"
-                    data-idioma="ko"
+                    class="idioma-botao"
+                    data-idioma-botao
+                    aria-haspopup="true"
+                    aria-expanded="false"
                 >
-                    KR
+                    <span data-i18n="idioma">Idioma</span>
+                    <span class="idioma-seta" aria-hidden="true">▾</span>
                 </button>
 
-                <button
-                    type="button"
-                    data-idioma="pt"
+                <div
+                    class="idioma-menu"
+                    role="menu"
+                    hidden
                 >
-                    PT
-                </button>
 
-                <button
-                    type="button"
-                    data-idioma="en"
-                >
-                    EN
-                </button>
+                    <button
+                        type="button"
+                        role="menuitem"
+                        data-idioma="ko"
+                    >
+                        한국어
+                    </button>
+
+                    <button
+                        type="button"
+                        role="menuitem"
+                        data-idioma="pt"
+                    >
+                        Português
+                    </button>
+
+                    <button
+                        type="button"
+                        role="menuitem"
+                        data-idioma="en"
+                    >
+                        English
+                    </button>
+
+                </div>
 
             </div>
 

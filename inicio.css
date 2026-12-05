@@ -100,15 +100,18 @@ body {
     gap: 4px;
 }
 
-.inicio-idiomas button {
-    min-width: 28px;
-    height: 24px;
+.idioma-botao {
+    display: flex;
+    align-items: center;
+    gap: 6px;
 
-    padding: 0 6px;
+    height: 26px;
+
+    padding: 0 10px;
 
     border: 1px solid var(--dourado);
 
-    border-radius: 12px;
+    border-radius: 13px;
 
     background: transparent;
 
@@ -116,17 +119,92 @@ body {
 
     font-family: inherit;
 
-    font-size: 11px;
+    font-size: 12px;
 
     letter-spacing: 0.5px;
 
     cursor: pointer;
 }
 
-.inicio-idiomas button.ativo {
-    background: var(--dourado);
+.idioma-botao:hover {
+    background: rgba(201, 164, 106, 0.12);
+}
 
-    color: var(--preto);
+.idioma-seta {
+    display: inline-block;
+
+    font-size: 9px;
+
+    transition: transform 0.2s ease;
+}
+
+.idioma-botao[aria-expanded="true"] .idioma-seta {
+    transform: rotate(180deg);
+}
+
+.idioma-menu {
+    position: absolute;
+
+    top: calc(100% + 8px);
+    right: 0;
+
+    z-index: 30;
+
+    display: flex;
+    flex-direction: column;
+
+    min-width: 150px;
+
+    padding: 4px;
+
+    border: 1px solid var(--dourado);
+
+    border-radius: 10px;
+
+    background: rgba(3, 3, 3, 0.97);
+
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+.idioma-menu[hidden] {
+    display: none;
+}
+
+.idioma-menu button {
+    display: block;
+
+    width: 100%;
+
+    padding: 9px 12px;
+
+    border: 0;
+    border-radius: 6px;
+
+    background: transparent;
+
+    color: var(--creme);
+
+    font-family: inherit;
+
+    font-size: 13px;
+
+    text-align: left;
+
+    cursor: pointer;
+}
+
+.idioma-menu button:hover {
+    background: rgba(201, 164, 106, 0.12);
+}
+
+.idioma-menu button.ativo {
+    color: var(--dourado);
+}
+
+.idioma-menu button.ativo::before {
+    content: "✓ ";
+
+    color: var(--dourado);
 }
 
 
@@ -611,11 +689,18 @@ body {
         right: 21px;
     }
 
-    .inicio-idiomas button {
-        min-width: 24px;
-        height: 22px;
+    .idioma-botao {
+        height: 24px;
 
-        font-size: 10px;
+        font-size: 11px;
+    }
+
+    .idioma-menu {
+        min-width: 140px;
+    }
+
+    .idioma-menu button {
+        font-size: 12px;
     }
 
 

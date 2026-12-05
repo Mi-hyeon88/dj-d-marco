@@ -243,9 +243,7 @@ body {
 
 
 .mensagens-idiomas {
-    display: flex;
-
-    gap: 4px;
+    position: relative;
 
     flex-shrink: 0;
 
@@ -253,11 +251,14 @@ body {
     margin-right: 10px;
 }
 
-.mensagens-idiomas button {
-    min-width: 28px;
+.idioma-botao {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
     height: 26px;
 
-    padding: 0 6px;
+    padding: 0 10px;
 
     border: 1px solid var(--dourado);
 
@@ -269,17 +270,92 @@ body {
 
     font-family: inherit;
 
-    font-size: 11px;
+    font-size: 12px;
 
     letter-spacing: 0.5px;
 
     cursor: pointer;
 }
 
-.mensagens-idiomas button.ativo {
-    background: var(--dourado);
+.idioma-botao:hover {
+    background: rgba(201, 164, 106, 0.12);
+}
 
-    color: #17120e;
+.idioma-seta {
+    display: inline-block;
+
+    font-size: 9px;
+
+    transition: transform 0.2s ease;
+}
+
+.idioma-botao[aria-expanded="true"] .idioma-seta {
+    transform: rotate(180deg);
+}
+
+.idioma-menu {
+    position: absolute;
+
+    top: calc(100% + 8px);
+    right: 0;
+
+    z-index: 30;
+
+    display: flex;
+    flex-direction: column;
+
+    min-width: 150px;
+
+    padding: 4px;
+
+    border: 1px solid var(--dourado);
+
+    border-radius: 10px;
+
+    background: rgba(3, 3, 3, 0.97);
+
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+.idioma-menu[hidden] {
+    display: none;
+}
+
+.idioma-menu button {
+    display: block;
+
+    width: 100%;
+
+    padding: 9px 12px;
+
+    border: 0;
+    border-radius: 6px;
+
+    background: transparent;
+
+    color: var(--creme);
+
+    font-family: inherit;
+
+    font-size: 13px;
+
+    text-align: left;
+
+    cursor: pointer;
+}
+
+.idioma-menu button:hover {
+    background: rgba(201, 164, 106, 0.12);
+}
+
+.idioma-menu button.ativo {
+    color: var(--dourado);
+}
+
+.idioma-menu button.ativo::before {
+    content: "✓ ";
+
+    color: var(--dourado);
 }
 
 
@@ -1517,18 +1593,21 @@ body {
     }
 
     .mensagens-idiomas {
-        gap: 2px;
-
         margin-right: 6px;
     }
 
-    .mensagens-idiomas button {
-        min-width: 20px;
-        height: 22px;
+    .idioma-botao {
+        height: 24px;
 
-        padding: 0 3px;
+        font-size: 11px;
+    }
 
-        font-size: 9px;
+    .idioma-menu {
+        min-width: 140px;
+    }
+
+    .idioma-menu button {
+        font-size: 12px;
     }
 
    .globo-instrucao {

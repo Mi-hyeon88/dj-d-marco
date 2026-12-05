@@ -14,6 +14,9 @@ document.addEventListener("DOMContentLoaded", () => {
     memorias: "추억"
 },
 
+            idioma:
+                "언어",
+
             abertura:
     "이곳은 당신을 위해<br>만들어졌습니다.",
 
@@ -51,6 +54,9 @@ estrela:
     memorias: "MEMÓRIAS"
 },
 
+            idioma:
+                "Idioma",
+
             abertura:
     "Este lugar foi criado<br><span>para você.</span>",
 
@@ -87,6 +93,9 @@ estrela:
     mensagens: "MESSAGES",
     memorias: "MEMORIES"
 },
+
+            idioma:
+                "Language",
 
             abertura:
     "This place was created<br><span>for you.</span>",
@@ -261,10 +270,106 @@ estrela:
 
                 marcarBotaoIdioma();
 
+                fecharMenuIdioma();
+
             }
         );
 
     });
+
+
+    /* ---------- ABRIR / FECHAR O MENU ---------- */
+
+    const botaoIdioma =
+        document.querySelector(
+            "[data-idioma-botao]"
+        );
+
+    const menuIdioma =
+        document.querySelector(
+            ".idioma-menu"
+        );
+
+
+    function fecharMenuIdioma() {
+
+        if (!menuIdioma) {
+            return;
+        }
+
+        menuIdioma.hidden = true;
+
+        if (botaoIdioma) {
+
+            botaoIdioma.setAttribute(
+                "aria-expanded",
+                "false"
+            );
+
+        }
+
+    }
+
+
+    if (botaoIdioma && menuIdioma) {
+
+        botaoIdioma.addEventListener(
+            "click",
+            evento => {
+
+                evento.stopPropagation();
+
+                const aberto =
+                    !menuIdioma.hidden;
+
+                menuIdioma.hidden =
+                    aberto;
+
+                botaoIdioma.setAttribute(
+                    "aria-expanded",
+                    String(!aberto)
+                );
+
+            }
+        );
+
+
+        document.addEventListener(
+            "click",
+            evento => {
+
+                if (
+                    !menuIdioma.hidden &&
+                    !menuIdioma.contains(
+                        evento.target
+                    ) &&
+                    !botaoIdioma.contains(
+                        evento.target
+                    )
+                ) {
+
+                    fecharMenuIdioma();
+
+                }
+
+            }
+        );
+
+
+        document.addEventListener(
+            "keydown",
+            evento => {
+
+                if (evento.key === "Escape") {
+
+                    fecharMenuIdioma();
+
+                }
+
+            }
+        );
+
+    }
 
 
     marcarBotaoIdioma();

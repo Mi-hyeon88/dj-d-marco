@@ -176,7 +176,10 @@ let animacaoMensagemId = 0;
                 "{total}개 중 {lidas}개 읽음",
 
             todasLidas:
-                "모든 메시지를 다 읽었어요 ✦"
+                "모든 메시지를 다 읽었어요 ✦",
+
+            idioma:
+                "언어"
 
         },
 
@@ -247,7 +250,10 @@ let animacaoMensagemId = 0;
                 "{lidas} de {total} lidas",
 
             todasLidas:
-                "Você leu todas as mensagens ✦"
+                "Você leu todas as mensagens ✦",
+
+            idioma:
+                "Idioma"
 
         },
 
@@ -318,7 +324,10 @@ let animacaoMensagemId = 0;
                 "{lidas} of {total} read",
 
             todasLidas:
-                "You've read all the messages ✦"
+                "You've read all the messages ✦",
+
+            idioma:
+                "Language"
 
         }
 
@@ -439,6 +448,8 @@ let animacaoMensagemId = 0;
 
         marcarBotaoIdioma();
 
+        fecharMenuIdioma();
+
     }
 
 
@@ -472,6 +483,100 @@ let animacaoMensagemId = 0;
         );
 
     });
+
+
+    /* ---------- ABRIR / FECHAR O MENU ---------- */
+
+    const botaoIdioma =
+        document.querySelector(
+            "[data-idioma-botao]"
+        );
+
+    const menuIdioma =
+        document.querySelector(
+            ".idioma-menu"
+        );
+
+
+    function fecharMenuIdioma() {
+
+        if (!menuIdioma) {
+            return;
+        }
+
+        menuIdioma.hidden = true;
+
+        if (botaoIdioma) {
+
+            botaoIdioma.setAttribute(
+                "aria-expanded",
+                "false"
+            );
+
+        }
+
+    }
+
+
+    if (botaoIdioma && menuIdioma) {
+
+        botaoIdioma.addEventListener(
+            "click",
+            evento => {
+
+                evento.stopPropagation();
+
+                const aberto =
+                    !menuIdioma.hidden;
+
+                menuIdioma.hidden =
+                    aberto;
+
+                botaoIdioma.setAttribute(
+                    "aria-expanded",
+                    String(!aberto)
+                );
+
+            }
+        );
+
+
+        document.addEventListener(
+            "click",
+            evento => {
+
+                if (
+                    !menuIdioma.hidden &&
+                    !menuIdioma.contains(
+                        evento.target
+                    ) &&
+                    !botaoIdioma.contains(
+                        evento.target
+                    )
+                ) {
+
+                    fecharMenuIdioma();
+
+                }
+
+            }
+        );
+
+
+        document.addEventListener(
+            "keydown",
+            evento => {
+
+                if (evento.key === "Escape") {
+
+                    fecharMenuIdioma();
+
+                }
+
+            }
+        );
+
+    }
 
 
     /* =====================================================
