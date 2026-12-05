@@ -212,14 +212,13 @@ estrela:
 
 
             if (
-    destino === "mensagens" ||
     destino === "memorias"
 ) {
 
                 event.preventDefault();
 
                 /*
-                 * Essas páginas serão conectadas
+                 * Essa página será conectada
                  * quando criarmos as próximas sessões.
                  */
 
