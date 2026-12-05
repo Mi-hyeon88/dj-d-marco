@@ -1,0 +1,1087 @@
+/* =========================================================
+   D.MARCO — SESSÃO MEMÓRIAS
+   Baseada na Para Você (inicio.css), com lista de momentos
+   e músicas em duas colunas.
+========================================================= */
+
+:root {
+    --dourado: #c9a46a;
+    --dourado-claro: #e1b36d;
+    --creme: #eee4d8;
+    --preto: #030303;
+}
+
+
+/* =========================================================
+   BASE
+========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+
+    width: 100%;
+    min-height: 100%;
+
+    background: var(--preto);
+}
+
+body {
+    color: var(--creme);
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    overflow-x: hidden;
+}
+
+
+/* =========================================================
+   PÁGINA
+========================================================= */
+
+.memorias-page {
+    position: relative;
+
+    width: 100%;
+    min-height: 100svh;
+
+    background-image:
+        url("cards-bg.jpg");
+
+    background-size: cover;
+    background-position: center top;
+    background-repeat: no-repeat;
+
+    overflow: hidden;
+}
+
+
+/* =========================================================
+   TOPO
+========================================================= */
+
+.memorias-topo {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    z-index: 10;
+
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding:
+        58px
+        clamp(45px, 7vw, 95px)
+        0;
+}
+
+
+.memorias-idiomas {
+    position: absolute;
+
+    top: 104px;
+    right: clamp(45px, 7vw, 95px);
+
+    z-index: 11;
+
+    display: flex;
+
+    gap: 4px;
+}
+
+.idioma-botao {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    height: 26px;
+
+    padding: 0 10px;
+
+    border: 1px solid var(--dourado);
+
+    border-radius: 13px;
+
+    background: transparent;
+
+    color: var(--dourado);
+
+    font-family: inherit;
+
+    font-size: 12px;
+
+    letter-spacing: 0.5px;
+
+    cursor: pointer;
+}
+
+.idioma-botao:hover {
+    background: rgba(201, 164, 106, 0.12);
+}
+
+.idioma-seta {
+    display: inline-block;
+
+    font-size: 9px;
+
+    transition: transform 0.2s ease;
+}
+
+.idioma-botao[aria-expanded="true"] .idioma-seta {
+    transform: rotate(180deg);
+}
+
+.idioma-menu {
+    position: absolute;
+
+    top: calc(100% + 4px);
+    right: 0;
+
+    z-index: 30;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+
+    padding: 0;
+
+    border: 0;
+
+    background: transparent;
+
+    box-shadow: none;
+}
+
+.idioma-menu[hidden] {
+    display: none;
+}
+
+.idioma-menu button {
+    display: block;
+
+    padding: 5px 2px;
+
+    border: 0;
+
+    background: transparent;
+
+    color: var(--creme);
+
+    font-family: inherit;
+
+    font-size: 13px;
+
+    text-align: right;
+
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8);
+
+    cursor: pointer;
+}
+
+.idioma-menu button:hover {
+    color: var(--dourado);
+
+    background: transparent;
+}
+
+.idioma-menu button.ativo {
+    color: var(--dourado);
+}
+
+.idioma-menu button.ativo::before {
+    content: "✓ ";
+
+    color: var(--dourado);
+}
+
+
+/* =========================================================
+   NAVEGAÇÃO
+========================================================= */
+
+.memorias-navegacao {
+    display: flex;
+    align-items: center;
+
+    gap: clamp(28px, 4vw, 52px);
+}
+
+.memorias-link {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    padding-bottom: 11px;
+
+    color: rgba(238, 228, 216, 0.85);
+
+    text-decoration: none;
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    font-size: 11px;
+
+    letter-spacing: 2px;
+
+    transition:
+        color 0.25s ease,
+        opacity 0.25s ease;
+}
+
+.memorias-link:hover {
+    color: var(--creme);
+}
+
+.memorias-link.ativo {
+    color: var(--dourado);
+}
+
+
+/* =========================================================
+   ÍCONE HOME
+========================================================= */
+
+.icone-home {
+    display: block;
+
+    width: 18px;
+    height: 18px;
+
+    color: var(--dourado);
+
+    flex-shrink: 0;
+}
+
+
+/* =========================================================
+   BRILHO DO ITEM ATIVO
+========================================================= */
+
+.memorias-link.ativo::before {
+    content: "✦";
+
+    position: absolute;
+
+    top: -18px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    color: var(--dourado);
+
+    font-size: 9px;
+
+    text-shadow:
+        0 0 7px
+        rgba(201, 164, 106, 0.9);
+}
+
+
+/* =========================================================
+   LINHA DO ITEM ATIVO
+========================================================= */
+
+.memorias-link.ativo::after {
+    content: "";
+
+    position: absolute;
+
+    left: -8px;
+    right: -8px;
+    bottom: 0;
+
+    height: 1px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            var(--dourado),
+            transparent
+        );
+
+    box-shadow:
+        0 0 8px
+        rgba(201, 164, 106, 0.7);
+}
+
+
+/* =========================================================
+   MÚSICA
+========================================================= */
+
+.memorias-musica {
+    width: 38px;
+    height: 38px;
+
+    padding: 0;
+
+    border: 0;
+
+    background: transparent;
+
+    color: var(--dourado);
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size: 29px;
+
+    line-height: 1;
+
+    cursor: pointer;
+
+    flex-shrink: 0;
+}
+
+
+/* =========================================================
+   CONTEÚDO
+========================================================= */
+
+.memorias-conteudo {
+    position: relative;
+
+    z-index: 5;
+
+    width: min(880px, 92%);
+
+    margin: 0 auto;
+
+    padding:
+        150px
+        0
+        90px;
+}
+
+
+/* =========================================================
+   TÍTULO
+========================================================= */
+
+.memorias-titulo {
+    margin: 0 0 14px;
+
+    color: var(--dourado-claro);
+
+    font-size:
+        clamp(38px, 5vw, 58px);
+
+    font-weight: 400;
+
+    text-align: center;
+
+    letter-spacing: 1px;
+}
+
+.memorias-subtitulo {
+    margin: 0 auto 26px;
+
+    max-width: 620px;
+
+    color: var(--creme);
+
+    font-size:
+        clamp(15px, 1.6vw, 19px);
+
+    line-height: 1.7;
+
+    text-align: center;
+}
+
+
+/* =========================================================
+   PROGRESSO (vistos)
+========================================================= */
+
+.memorias-progresso {
+    max-width: 620px;
+
+    margin: 0 auto 44px;
+
+    text-align: center;
+}
+
+.memorias-progresso-linha {
+    display: block;
+
+    width: 100%;
+    height: 2px;
+
+    margin-bottom: 10px;
+
+    background: rgba(201, 164, 106, 0.25);
+
+    border-radius: 2px;
+
+    overflow: hidden;
+
+    position: relative;
+}
+
+.memorias-progresso-linha::after {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    height: 100%;
+
+    width: var(--progresso, 0%);
+
+    background: var(--dourado);
+
+    border-radius: 2px;
+
+    transition: width 0.4s ease;
+}
+
+.memorias-progresso-texto {
+    color: var(--dourado);
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    font-size: 12px;
+
+    letter-spacing: 1.5px;
+}
+
+
+/* =========================================================
+   SEÇÕES
+========================================================= */
+
+.memorias-secao {
+    margin: 0 0 22px;
+
+    color: var(--dourado-claro);
+
+    font-size:
+        clamp(26px, 3vw, 34px);
+
+    font-weight: 400;
+
+    letter-spacing: 0.5px;
+}
+
+.memorias-secao::after {
+    content: "";
+
+    display: block;
+
+    width: 60px;
+    height: 1px;
+
+    margin-top: 10px;
+
+    background: var(--dourado);
+}
+
+
+/* =========================================================
+   MOMENTOS — LISTA
+========================================================= */
+
+.memorias-lista {
+    display: flex;
+    flex-direction: column;
+
+    gap: 18px;
+
+    margin-bottom: 56px;
+}
+
+.momento-cartao {
+    position: relative;
+
+    display: flex;
+    gap: 20px;
+
+    padding: 18px;
+
+    border: 1px solid rgba(201, 164, 106, 0.45);
+
+    border-radius: 14px;
+
+    background: rgba(3, 3, 3, 0.55);
+
+    cursor: pointer;
+}
+
+.momento-cartao.visto {
+    border-color: rgba(201, 164, 106, 0.22);
+}
+
+.momento-ponto {
+    position: absolute;
+
+    top: 14px;
+    right: 14px;
+
+    width: 9px;
+    height: 9px;
+
+    border-radius: 50%;
+
+    background: var(--dourado);
+
+    box-shadow:
+        0 0 8px
+        rgba(201, 164, 106, 0.9);
+}
+
+.momento-cartao.visto .momento-ponto {
+    display: none;
+}
+
+.momento-midia {
+    flex-shrink: 0;
+
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    width: 210px;
+}
+
+.momento-midia:empty {
+    display: none;
+}
+
+.momento-foto,
+.momento-video {
+    position: relative;
+
+    display: block;
+
+    width: 100px;
+    height: 130px;
+
+    border: 1px solid rgba(201, 164, 106, 0.6);
+
+    border-radius: 8px;
+
+    overflow: hidden;
+
+    background: #0a0a12;
+
+    text-decoration: none;
+}
+
+.momento-foto img,
+.momento-video img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+.momento-video-icone {
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    color: #fff;
+
+    font-size: 26px;
+
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9);
+}
+
+.momento-video-sem-foto {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 100%;
+
+    color: var(--dourado);
+
+    font-size: 30px;
+}
+
+.momento-texto {
+    flex: 1;
+
+    min-width: 0;
+}
+
+.momento-nome {
+    margin: 0 24px 8px 0;
+
+    color: var(--dourado-claro);
+
+    font-size: 20px;
+
+    font-weight: 700;
+}
+
+.momento-pais {
+    color: rgba(238, 228, 216, 0.6);
+
+    font-size: 14px;
+
+    font-weight: 400;
+}
+
+.momento-descricao {
+    margin: 0;
+
+    color: var(--creme);
+
+    font-size: 16px;
+
+    line-height: 1.65;
+}
+
+.momento-ver-mais {
+    margin-top: 8px;
+
+    padding: 0;
+
+    border: 0;
+
+    background: transparent;
+
+    color: var(--dourado);
+
+    font-family: inherit;
+
+    font-size: 14px;
+
+    cursor: pointer;
+}
+
+.momento-etiqueta {
+    margin-top: 12px;
+
+    color: rgba(238, 228, 216, 0.55);
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    font-size: 12px;
+
+    letter-spacing: 0.5px;
+}
+
+
+/* =========================================================
+   MÚSICAS — DUAS COLUNAS
+========================================================= */
+
+.musicas-colunas {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 30px;
+}
+
+.musica-coluna-titulo {
+    margin: 0 0 18px;
+
+    color: var(--dourado-claro);
+
+    font-size: 19px;
+
+    font-weight: 400;
+}
+
+.musica-lista {
+    margin: 0;
+
+    padding: 0;
+
+    list-style: none;
+}
+
+.musica-item {
+    position: relative;
+
+    padding: 0 0 16px 22px;
+
+    margin-bottom: 16px;
+
+    border-bottom: 1px solid rgba(201, 164, 106, 0.18);
+}
+
+.musica-item:last-child {
+    border-bottom: 0;
+}
+
+.musica-ponto {
+    position: absolute;
+
+    top: 6px;
+    left: 0;
+
+    width: 8px;
+    height: 8px;
+
+    border-radius: 50%;
+
+    background: var(--dourado);
+
+    box-shadow:
+        0 0 7px
+        rgba(201, 164, 106, 0.9);
+}
+
+.musica-item.visto .musica-ponto {
+    display: none;
+}
+
+.musica-numero {
+    color: var(--dourado);
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    font-size: 12px;
+
+    letter-spacing: 1px;
+}
+
+.musica-nome {
+    display: block;
+
+    margin: 4px 0 6px;
+
+    color: var(--creme);
+
+    font-size: 16px;
+
+    line-height: 1.45;
+}
+
+.musica-plataformas {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 12px;
+}
+
+.musica-plataformas a {
+    color: var(--dourado);
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    font-size: 12px;
+
+    letter-spacing: 0.5px;
+
+    text-decoration: none;
+}
+
+.musica-plataformas a:hover {
+    color: var(--dourado-claro);
+
+    text-decoration: underline;
+}
+
+.musica-quem {
+    display: block;
+
+    margin-top: 6px;
+
+    color: rgba(238, 228, 216, 0.55);
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   ASSINATURA
+========================================================= */
+
+.memorias-assinatura {
+    position: relative;
+
+    z-index: 8;
+
+    width: 100%;
+
+    padding-bottom: 42px;
+
+    text-align: center;
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    color: var(--dourado);
+}
+
+.linha-assinatura {
+    display: block;
+
+    width: 125px;
+    height: 1px;
+
+    margin:
+        0 auto 18px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            var(--dourado),
+            transparent
+        );
+}
+
+.memorias-assinatura p {
+    margin: 0 0 7px;
+
+    font-size: 9px;
+
+    letter-spacing: 2px;
+}
+
+.memorias-assinatura strong {
+    display: block;
+
+    font-size: 9px;
+
+    font-weight: 400;
+
+    letter-spacing: 1.4px;
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 700px) {
+
+    .memorias-topo {
+        top: 0;
+
+        padding:
+            18px
+            21px
+            0;
+    }
+
+    .memorias-navegacao {
+        gap: 16px;
+    }
+
+    .memorias-link {
+        padding-bottom: 5px;
+
+        font-size: 7px;
+
+        letter-spacing: 1px;
+
+        white-space: nowrap;
+    }
+
+    .icone-home {
+        width: 16px;
+        height: 16px;
+    }
+
+    .memorias-link.ativo::before {
+        top: -10px;
+
+        font-size: 6px;
+    }
+
+    .memorias-link.ativo::after {
+        left: -5px;
+        right: -5px;
+    }
+
+    .memorias-musica {
+        width: 24px;
+        height: 24px;
+
+        font-size: 20px;
+    }
+
+    .memorias-idiomas {
+        top: 50px;
+        right: 21px;
+    }
+
+    .idioma-botao {
+        height: 24px;
+
+        font-size: 11px;
+    }
+
+    .idioma-menu button {
+        font-size: 12px;
+    }
+
+
+    .memorias-conteudo {
+        width: calc(100% - 42px);
+
+        padding:
+            96px
+            0
+            70px;
+    }
+
+    .memorias-titulo {
+        font-size: 34px;
+    }
+
+    .memorias-subtitulo {
+        font-size: 14px;
+    }
+
+    .memorias-progresso {
+        margin-bottom: 34px;
+    }
+
+    .memorias-secao {
+        font-size: 25px;
+    }
+
+    .momento-cartao {
+        flex-direction: column;
+
+        gap: 14px;
+
+        padding: 14px;
+    }
+
+    .momento-midia {
+        width: 100%;
+    }
+
+    .momento-foto,
+    .momento-video {
+        width: 96px;
+        height: 124px;
+    }
+
+    .momento-nome {
+        font-size: 18px;
+    }
+
+    .momento-descricao {
+        font-size: 15px;
+    }
+
+    .musicas-colunas {
+        gap: 18px;
+    }
+
+    .musica-coluna-titulo {
+        font-size: 15px;
+    }
+
+    .musica-nome {
+        font-size: 13px;
+    }
+
+    .musica-plataformas a {
+        font-size: 11px;
+    }
+
+    .musica-quem {
+        font-size: 11px;
+    }
+
+    .memorias-assinatura p,
+    .memorias-assinatura strong {
+        font-size: 5px;
+    }
+}
+
+
+/* =========================================================
+   TELAS MUITO PEQUENAS
+========================================================= */
+
+@media (max-width: 380px) {
+
+    .memorias-topo {
+        padding-left: 17px;
+        padding-right: 17px;
+    }
+
+    .memorias-navegacao {
+        gap: 12px;
+    }
+
+    .memorias-link {
+        font-size: 6.5px;
+
+        letter-spacing: 0.8px;
+    }
+
+    .icone-home {
+        width: 15px;
+        height: 15px;
+    }
+
+    .memorias-musica {
+        width: 22px;
+        height: 22px;
+
+        font-size: 19px;
+    }
+
+    .memorias-conteudo {
+        width: calc(100% - 34px);
+
+        padding-top: 88px;
+    }
+
+    .momento-foto,
+    .momento-video {
+        width: 88px;
+        height: 114px;
+    }
+}

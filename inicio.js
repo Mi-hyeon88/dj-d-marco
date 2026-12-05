@@ -393,21 +393,6 @@ estrela:
                 link.dataset.nav;
 
 
-            if (
-    destino === "memorias"
-) {
-
-                event.preventDefault();
-
-                /*
-                 * Essa página será conectada
-                 * quando criarmos as próximas sessões.
-                 */
-
-                return;
-            }
-
-
             links.forEach(outro => {
                 outro.classList.remove("ativo");
             });

@@ -3403,17 +3403,9 @@ function animarFada() {
         .querySelectorAll(".mensagem-link")
         .forEach(link => {
 
-            link.addEventListener("click", event => {
+            link.addEventListener("click", () => {
 
-                if (
-                    link.dataset.nav === "memorias"
-                ) {
-
-                    event.preventDefault();
-
-                    return;
-
-                }
+                /* O link Memórias agora leva à página. */
 
             });
 

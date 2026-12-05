@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>D.MARCO — Memórias</title>
+
+    <link rel="stylesheet" href="memorias.css">
+</head>
+
+<body>
+
+    <main class="memorias-page">
+
+        <!-- =====================================================
+             NAVEGAÇÃO
+        ====================================================== -->
+
+        <header class="memorias-topo">
+
+            <nav class="memorias-navegacao">
+                <a
+                    href="index.html"
+                    class="memorias-link"
+                    data-nav="home"
+                    aria-label="Home"
+                >
+                    <svg
+                        class="icone-home"
+                        viewBox="0 0 24 24"
+                        xmlns="http://www.w3.org/2000/svg"
+                        aria-hidden="true"
+                    >
+                        <path
+                            d="M4 10.5
+                               L12 4
+                               L20 10.5
+                               V19
+                               H4
+                               V10.5Z"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.35"
+                            stroke-linejoin="round"
+                        />
+
+                        <path
+                            d="M9.5 19
+                               V13.5
+                               H14.5
+                               V19"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.35"
+                            stroke-linejoin="round"
+                        />
+                    </svg>
+                </a>
+
+                <a
+                    href="inicio.html"
+                    class="memorias-link"
+                    data-nav="paraVoce"
+                >
+                    <span data-i18n="nav.paraVoce">
+                        PARA VOCÊ
+                    </span>
+                </a>
+
+                <a
+                    href="mensagem.html"
+                    class="memorias-link"
+                    data-nav="mensagens"
+                >
+                    <span data-i18n="nav.mensagens">
+                        MENSAGENS
+                    </span>
+                </a>
+
+                <a
+                    href="memorias.html"
+                    class="memorias-link ativo"
+                    data-nav="memorias"
+                >
+                    <span data-i18n="nav.memorias">
+                        MEMÓRIAS
+                    </span>
+                </a>
+
+            </nav>
+
+
+            <!-- =================================================
+                 IDIOMA
+            ================================================== -->
+
+            <div class="memorias-idiomas">
+
+                <button
+                    type="button"
+                    class="idioma-botao"
+                    data-idioma-botao
+                    aria-haspopup="true"
+                    aria-expanded="false"
+                >
+                    <span data-i18n="idioma">Idioma</span>
+                    <span class="idioma-seta" aria-hidden="true">▾</span>
+                </button>
+
+                <div
+                    class="idioma-menu"
+                    role="menu"
+                    hidden
+                >
+
+                    <button
+                        type="button"
+                        role="menuitem"
+                        data-idioma="ko"
+                    >
+                        한국어
+                    </button>
+
+                    <button
+                        type="button"
+                        role="menuitem"
+                        data-idioma="pt"
+                    >
+                        Português
+                    </button>
+
+                    <button
+                        type="button"
+                        role="menuitem"
+                        data-idioma="en"
+                    >
+                        English
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 MÚSICA
+            ================================================== -->
+
+            <button
+                class="memorias-musica"
+                type="button"
+                aria-label="Música"
+            >
+                ♫
+            </button>
+
+        </header>
+
+
+        <!-- =====================================================
+             CONTEÚDO
+        ====================================================== -->
+
+        <section class="memorias-conteudo">
+
+            <h1 class="memorias-titulo" data-i18n="titulo">
+                Memórias
+            </h1>
+
+            <p class="memorias-subtitulo" data-i18n="subtitulo">
+                O que queremos relembrar: momentos, fotos, vídeos e músicas que nos fazem lembrar de você.
+            </p>
+
+            <div class="memorias-progresso" aria-live="polite">
+                <span class="memorias-progresso-linha" data-progresso-linha></span>
+                <span class="memorias-progresso-texto" data-progresso-texto></span>
+            </div>
+
+
+            <!-- =============================================
+                 MOMENTOS
+            ============================================== -->
+
+            <h2 class="memorias-secao" data-i18n="momentos">
+                Momentos
+            </h2>
+
+            <div class="memorias-lista" data-lista-momentos></div>
+
+
+            <!-- =============================================
+                 MÚSICAS
+            ============================================== -->
+
+            <h2 class="memorias-secao" data-i18n="musicas">
+                Músicas
+            </h2>
+
+            <div class="musicas-colunas">
+
+                <div class="musica-coluna">
+                    <h3 class="musica-coluna-titulo" data-i18n="musicasLembram">
+                        Músicas que lembram o Marco
+                    </h3>
+                    <ul class="musica-lista" data-lista-lembram></ul>
+                </div>
+
+                <div class="musica-coluna">
+                    <h3 class="musica-coluna-titulo" data-i18n="musicasIndicadas">
+                        Músicas indicadas para ele ouvir
+                    </h3>
+                    <ul class="musica-lista" data-lista-indicadas></ul>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             ASSINATURA
+        ====================================================== -->
+
+        <footer class="memorias-assinatura">
+
+            <span class="linha-assinatura"></span>
+
+            <p data-i18n="assinatura1">
+                PROJETO IDEALIZADO PELA
+            </p>
+
+            <strong data-i18n="assinatura2">
+                ADM DA @FANPAGE_D.MARCOEFFECT
+            </strong>
+
+        </footer>
+
+    </main>
+
+
+    <script src="memorias.js"></script>
+
+</body>
+</html>
