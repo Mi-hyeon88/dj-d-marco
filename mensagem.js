@@ -1878,11 +1878,11 @@ Nunca deixe de ser você mesmo!`
        some (fadaPalavraSome), e as letras são reescritas
        na próxima ida, quando a animação da palavra
        completa um ciclo.
-       NO CELULAR cada letra aparece quando o pó de fada
-       (que voa com ela, no centro da fadinha) passa por
-       cima dela: o voo é linear de 16 s e o atraso de
-       cada letra é medido da posição real dela na faixa.
-       NO PC a escrita segue o tempo fixo de antes.
+       Cada letra aparece quando o pó de fada (que voa
+       com ela, no centro da fadinha) passa por cima
+       dela: o voo é linear de 16 s e o atraso de cada
+       letra é medido da posição real dela na faixa
+       (vale para o celular e para o PC).
     ====================================================== */
 
     const fadaFaixa =
@@ -1926,13 +1926,6 @@ Nunca deixe de ser você mesmo!`
         const letras =
             [...palavra];
 
-        const noCelular =
-            window.matchMedia &&
-            window.matchMedia(
-                "(max-width: 700px)"
-            ).matches;
-
-
         const spans = [];
 
 
@@ -1973,32 +1966,8 @@ Nunca deixe de ser você mesmo!`
         );
 
 
-        /* PC: escrita em tempo fixo (como antes). */
-        if (!noCelular) {
-
-            spans.forEach(({ span, indice }) => {
-
-                const atraso =
-                    0.3 +
-                    indice *
-                    (3.4 / Math.max(
-                        1,
-                        letras.length - 1
-                    ));
-
-                span.style.animationDelay =
-                    atraso.toFixed(2) +
-                    "s";
-
-            });
-
-            return;
-
-        }
-
-
-        /* Celular: cada letra aparece quando o pó de fada
-           passa por cima dela. Voo linear de 16 s: ida de
+        /* Cada letra aparece quando o pó de fada passa
+           por cima dela. Voo linear de 16 s: ida de
            0 a 7,68 s, da esquerda 2% até 74% da faixa. */
         const faixaEl =
             document.querySelector(

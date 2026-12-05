@@ -462,6 +462,8 @@ body {
 
 
 .fada-faixa-rastro {
+    display: none;
+
     position: absolute;
 
     left: 0;
@@ -487,7 +489,7 @@ body {
 
     width: 72px;
 
-    animation: fadaFaixaVoo 10s ease-in-out infinite;
+    animation: fadaFaixaVoo 16s linear infinite;
 }
 
 
@@ -525,7 +527,7 @@ body {
 
     text-align: center;
 
-    animation: fadaPalavraSome 10s ease-in-out infinite;
+    animation: fadaPalavraSome 16s ease-in-out infinite;
 }
 
 
@@ -535,7 +537,7 @@ body {
     opacity: 0;
 
     animation-name: fadaLetra;
-    animation-duration: 0.6s;
+    animation-duration: 0.4s;
     animation-timing-function: ease;
     animation-fill-mode: both;
 
@@ -588,10 +590,36 @@ body {
 }
 
 
-/* O pó de fada não é um rastro no celular: ele viaja
-   com ela (um brilho que pisca de leve). */
+/* O pó de fada não é um rastro: ele viaja com ela
+   (um brilho que pisca de leve), no celular e no PC. */
 .fada-faixa-po {
-    display: none;
+    display: block;
+
+    position: absolute;
+
+    left: 50%;
+    bottom: -2px;
+
+    width: 56px;
+    height: 38px;
+
+    transform: translateX(-50%);
+
+    background-image: url("poedefada.png");
+    background-size: cover;
+    background-position: center;
+
+    border-radius: 50%;
+
+    opacity: 0.9;
+
+    filter:
+        drop-shadow(
+            0 0 6px
+            rgba(201, 164, 106, 0.8)
+        );
+
+    animation: fadaPoPisca 1.6s ease-in-out infinite alternate;
 }
 
 
@@ -602,9 +630,87 @@ body {
 
 
 /* Partículas de pó que escorrem dela enquanto ela voa
-   (só no celular por enquanto). */
+   (estrelinhas de quatro pontas, no celular e no PC). */
 .fada-po-particula {
-    display: none;
+    display: block;
+
+    position: absolute;
+
+    left: 8px;
+    bottom: 10px;
+
+    width: 15px;
+    height: 15px;
+
+    /* Estrela de quatro pontas: po de fada, nao bolinha. */
+    clip-path: polygon(
+        50% 0%,
+        62% 38%,
+        100% 50%,
+        62% 62%,
+        50% 100%,
+        38% 62%,
+        0% 50%,
+        38% 38%
+    );
+
+    background:
+        radial-gradient(
+            circle,
+            #fffbe8 0%,
+            #f0d48a 45%,
+            #c9a46a 75%,
+            rgba(201, 164, 106, 0) 100%
+        );
+
+    opacity: 0;
+
+    filter:
+        drop-shadow(0 0 4px rgba(232, 200, 119, 0.9));
+
+    animation:
+        fadaPoFluxo 1.8s ease-out infinite,
+        fadaPoBrilho 0.9s ease-in-out infinite alternate;
+}
+
+.fada-po-particula.p2 {
+    width: 12px;
+    height: 12px;
+
+    left: 15px;
+    bottom: 18px;
+
+    animation-delay: 0.36s, 0.36s;
+}
+
+.fada-po-particula.p3 {
+    width: 18px;
+    height: 18px;
+
+    left: 3px;
+    bottom: 3px;
+
+    animation-delay: 0.72s, 0.72s;
+}
+
+.fada-po-particula.p4 {
+    width: 10px;
+    height: 10px;
+
+    left: 13px;
+    bottom: 5px;
+
+    animation-delay: 1.08s, 1.08s;
+}
+
+.fada-po-particula.p5 {
+    width: 14px;
+    height: 14px;
+
+    left: 5px;
+    bottom: 20px;
+
+    animation-delay: 1.44s, 1.44s;
 }
 
 
