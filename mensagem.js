@@ -104,7 +104,7 @@ let animacaoMensagemId = 0;
        IDIOMA
     ====================================================== */
 
-    const idiomaAtual =
+    let idiomaAtual =
         localStorage.getItem("idiomaDMarco") || "ko";
 
 
@@ -385,6 +385,93 @@ let animacaoMensagemId = 0;
         atualizarProgresso();
 
     }
+
+
+    /* =====================================================
+       TROCAR DE IDIOMA NA HORA
+       -----------------------------------------------------
+       O seletor do topo muda o idioma em qualquer página
+       e em qualquer tela, sem precisar voltar para a
+       inicial. Além dos textos fixos, as listas, os
+       rótulos do globo e a mensagem aberta também
+       acompanham o idioma novo.
+    ====================================================== */
+
+    function trocarIdioma(novoIdioma) {
+
+        if (
+            !traducoes[novoIdioma] ||
+            novoIdioma === idiomaAtual
+        ) {
+
+            return;
+
+        }
+
+
+        idiomaAtual =
+            novoIdioma;
+
+
+        try {
+
+            localStorage.setItem(
+                "idiomaDMarco",
+                novoIdioma
+            );
+
+        } catch (error) {
+
+            /* Sem armazenamento: segue sem guardar. */
+
+        }
+
+
+        aplicarIdioma();
+
+        criarListaPaises();
+
+        criarListaMensagens();
+
+        atualizarPontosGlobo();
+
+        atualizarCartaAberta();
+
+        marcarBotaoIdioma();
+
+    }
+
+
+    const botoesIdioma =
+        document.querySelectorAll(
+            "[data-idioma]"
+        );
+
+
+    function marcarBotaoIdioma() {
+
+        botoesIdioma.forEach(botao => {
+
+            botao.classList.toggle(
+                "ativo",
+                botao.dataset.idioma === idiomaAtual
+            );
+
+        });
+
+    }
+
+
+    botoesIdioma.forEach(botao => {
+
+        botao.addEventListener(
+            "click",
+            () => trocarIdioma(
+                botao.dataset.idioma
+            )
+        );
+
+    });
 
 
     /* =====================================================
@@ -1464,7 +1551,9 @@ Nunca deixe de ser você mesmo!`
        PREPARAR MENSAGEM
     ====================================================== */
 
-    function prepararMensagem() {
+    /* Atualiza só os textos da mensagem aberta,
+       sem recomeçar a animação da fada. */
+    function atualizarCartaAberta() {
 
         const mensagem =
             mensagensPais[indiceMensagem];
@@ -1473,15 +1562,6 @@ Nunca deixe de ser você mesmo!`
         if (!mensagem) {
             return;
         }
-
-
-        /* Abrir a mensagem marca ela como lida e
-           atualiza os pontos das listas. */
-        marcarComoLida(mensagem.id);
-
-        criarListaMensagens();
-
-        criarListaPaises();
 
 
         if (cartaPais) {
@@ -1521,6 +1601,31 @@ Nunca deixe de ser você mesmo!`
                 `${indiceMensagem + 1} / ${mensagensPais.length}`;
 
         }
+
+    }
+
+
+    function prepararMensagem() {
+
+        const mensagem =
+            mensagensPais[indiceMensagem];
+
+
+        if (!mensagem) {
+            return;
+        }
+
+
+        /* Abrir a mensagem marca ela como lida e
+           atualiza os pontos das listas. */
+        marcarComoLida(mensagem.id);
+
+        criarListaMensagens();
+
+        criarListaPaises();
+
+
+        atualizarCartaAberta();
 
 
         mostrarEstado(
@@ -2999,6 +3104,8 @@ function animarFada() {
     ====================================================== */
 
     aplicarIdioma();
+
+    marcarBotaoIdioma();
 
     carregarFramesFada();
 

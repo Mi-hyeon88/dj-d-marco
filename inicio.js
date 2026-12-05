@@ -188,11 +188,86 @@ estrela:
        IDIOMA ESCOLHIDO NO SITE
     ====================================================== */
 
-    const idiomaSalvo =
+    let idiomaAtual =
         localStorage.getItem("idiomaDMarco") || "ko";
 
 
-    aplicarIdioma(idiomaSalvo);
+    aplicarIdioma(idiomaAtual);
+
+
+    /* =====================================================
+       SELETOR DE IDIOMA
+    ====================================================== */
+
+    const botoesIdioma =
+        document.querySelectorAll(
+            "[data-idioma]"
+        );
+
+
+    function marcarBotaoIdioma() {
+
+        botoesIdioma.forEach(botao => {
+
+            botao.classList.toggle(
+                "ativo",
+                botao.dataset.idioma === idiomaAtual
+            );
+
+        });
+
+    }
+
+
+    botoesIdioma.forEach(botao => {
+
+        botao.addEventListener(
+            "click",
+            () => {
+
+                const idioma =
+                    botao.dataset.idioma;
+
+
+                if (
+                    !traducoes[idioma] ||
+                    idioma === idiomaAtual
+                ) {
+
+                    return;
+
+                }
+
+
+                idiomaAtual =
+                    idioma;
+
+
+                try {
+
+                    localStorage.setItem(
+                        "idiomaDMarco",
+                        idioma
+                    );
+
+                } catch (error) {
+
+                    /* Sem armazenamento: segue sem guardar. */
+
+                }
+
+
+                aplicarIdioma(idioma);
+
+                marcarBotaoIdioma();
+
+            }
+        );
+
+    });
+
+
+    marcarBotaoIdioma();
 
 
     /* =====================================================

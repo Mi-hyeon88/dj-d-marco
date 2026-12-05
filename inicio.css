@@ -87,6 +87,49 @@ body {
 }
 
 
+.inicio-idiomas {
+    position: absolute;
+
+    top: 18px;
+    right: clamp(45px, 7vw, 95px);
+
+    z-index: 11;
+
+    display: flex;
+
+    gap: 4px;
+}
+
+.inicio-idiomas button {
+    min-width: 28px;
+    height: 24px;
+
+    padding: 0 6px;
+
+    border: 1px solid var(--dourado);
+
+    border-radius: 12px;
+
+    background: transparent;
+
+    color: var(--dourado);
+
+    font-family: inherit;
+
+    font-size: 11px;
+
+    letter-spacing: 0.5px;
+
+    cursor: pointer;
+}
+
+.inicio-idiomas button.ativo {
+    background: var(--dourado);
+
+    color: var(--preto);
+}
+
+
 /* =========================================================
    NAVEGAÇÃO
 ========================================================= */
@@ -561,6 +604,18 @@ body {
         height: 24px;
 
         font-size: 20px;
+    }
+
+    .inicio-idiomas {
+        top: 50px;
+        right: 21px;
+    }
+
+    .inicio-idiomas button {
+        min-width: 24px;
+        height: 22px;
+
+        font-size: 10px;
     }
 
 
