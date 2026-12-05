@@ -2040,7 +2040,7 @@ function animarFada() {
                 )
 
                 .globeImageUrl(
-                    "https://unpkg.com/three-globe/example/img/earth-night.jpg"
+                    "https://unpkg.com/three-globe/example/img/earth-day.jpg"
                 )
 
                 .bumpImageUrl(
@@ -2368,8 +2368,72 @@ function animarFada() {
             false;
 
 
+        /* O globo gira sozinho, como a Terra: uma volta
+           lenta e contínua. Enquanto a pessoa arrasta o
+           globo, a rotação pausa e volta sozinha depois
+           de 3 segundos parada. */
         controles.autoRotate =
-            false;
+            true;
+
+
+        controles.autoRotateSpeed =
+            0.6;
+
+
+        let temporizadorRotacao =
+            null;
+
+
+        controles.addEventListener(
+            "start",
+            () => {
+
+                controles.autoRotate =
+                    false;
+
+                if (temporizadorRotacao) {
+
+                    clearTimeout(
+                        temporizadorRotacao
+                    );
+
+                    temporizadorRotacao =
+                        null;
+
+                }
+
+            }
+        );
+
+
+        controles.addEventListener(
+            "end",
+            () => {
+
+                if (temporizadorRotacao) {
+
+                    clearTimeout(
+                        temporizadorRotacao
+                    );
+
+                }
+
+                temporizadorRotacao =
+                    setTimeout(
+                        () => {
+
+                            controles.autoRotate =
+                                true;
+
+                            temporizadorRotacao =
+                                null;
+
+                        },
+                        3000
+                    );
+
+            }
+        );
 
 
         controles.enableDamping =
