@@ -2494,6 +2494,20 @@ body {
 }
 
 
+/* A imagem da fada precisa caber dentro do .fada-voo
+   (125px no PC, 105px no celular): sem essa regra ela
+   renderizava no tamanho natural do arquivo (384px),
+   ficando gigante e cortada nas bordas da tela. */
+.fada-voo img {
+
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+}
+
+
 /* =========================================================
    ENTRADA DA FADA
 ========================================================= */
