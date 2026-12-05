@@ -671,6 +671,17 @@ body {
 }
 
 
+.lista-cabecalho .progresso-leitura {
+    margin-top: 10px;
+
+    color: var(--dourado);
+
+    font-size: 12px;
+
+    letter-spacing: 0.3px;
+}
+
+
 /* =========================================================
    LISTA
 ========================================================= */
@@ -761,6 +772,22 @@ body {
     font-size: 23px;
 
     font-weight: 300;
+}
+
+
+.pais-nao-lida,
+.mensagem-nao-lida {
+    width: 8px;
+    height: 8px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: var(--dourado);
+
+    box-shadow:
+        0 0 6px rgba(225, 179, 109, 0.9);
 }
 
 
@@ -1544,6 +1571,10 @@ body {
 
     .lista-cabecalho p {
         font-size: 9px;
+    }
+
+    .lista-cabecalho .progresso-leitura {
+        font-size: 11px;
     }
 
     .lista-paises {

@@ -170,7 +170,13 @@ let animacaoMensagemId = 0;
                 "메시지로 돌아가기",
 
             navegacao:
-                "탐색"
+                "탐색",
+
+            progresso:
+                "{total}개 중 {lidas}개 읽음",
+
+            todasLidas:
+                "모든 메시지를 다 읽었어요 ✦"
 
         },
 
@@ -235,7 +241,13 @@ let animacaoMensagemId = 0;
                 "Voltar às mensagens",
 
             navegacao:
-                "Navegação"
+                "Navegação",
+
+            progresso:
+                "{lidas} de {total} lidas",
+
+            todasLidas:
+                "Você leu todas as mensagens ✦"
 
         },
 
@@ -300,7 +312,13 @@ let animacaoMensagemId = 0;
                 "Back to messages",
 
             navegacao:
-                "Navigation"
+                "Navigation",
+
+            progresso:
+                "{lidas} of {total} read",
+
+            todasLidas:
+                "You've read all the messages ✦"
 
         }
 
@@ -362,6 +380,9 @@ let animacaoMensagemId = 0;
                 }
 
             });
+
+
+        atualizarProgresso();
 
     }
 
@@ -1054,6 +1075,153 @@ Nunca deixe de ser você mesmo!`
 
 
     /* =====================================================
+       MENSAGENS LIDAS
+       -----------------------------------------------------
+       Quando ele abre uma mensagem, ela fica marcada
+       como lida e guardada no aparelho dele, para ele
+       saber o que ainda falta ler. Mensagens novas
+       que chegarem depois começam como não lidas.
+    ====================================================== */
+
+    const CHAVE_LIDAS =
+        "mensagensLidasDMarco";
+
+
+    let mensagensLidas =
+        new Set();
+
+    try {
+
+        mensagensLidas =
+            new Set(
+                JSON.parse(
+                    localStorage.getItem(
+                        CHAVE_LIDAS
+                    ) || "[]"
+                )
+            );
+
+    } catch (error) {
+
+        mensagensLidas =
+            new Set();
+
+    }
+
+
+    function salvarLidas() {
+
+        try {
+
+            localStorage.setItem(
+                CHAVE_LIDAS,
+                JSON.stringify(
+                    [...mensagensLidas]
+                )
+            );
+
+        } catch (error) {
+
+            /* Sem armazenamento: segue sem guardar. */
+
+        }
+
+    }
+
+
+    function quantidadeLidas() {
+
+        return mensagens.filter(
+            mensagem =>
+                mensagensLidas.has(
+                    mensagem.id
+                )
+        ).length;
+
+    }
+
+
+    function atualizarProgresso() {
+
+        const elemento =
+            document.querySelector(
+                "#progressoLeitura"
+            );
+
+
+        if (!elemento) {
+            return;
+        }
+
+
+        const total =
+            mensagens.length;
+
+
+        if (!total) {
+
+            elemento.textContent =
+                "";
+
+            return;
+
+        }
+
+
+        const lidas =
+            quantidadeLidas();
+
+
+        const traducao =
+            traducoes[idiomaAtual] ||
+            traducoes.ko;
+
+
+        if (lidas >= total) {
+
+            elemento.textContent =
+                traducao.todasLidas;
+
+        } else {
+
+            elemento.textContent =
+                (traducao.progresso || "")
+                    .replace(
+                        "{lidas}",
+                        String(lidas)
+                    )
+                    .replace(
+                        "{total}",
+                        String(total)
+                    );
+
+        }
+
+    }
+
+
+    function marcarComoLida(id) {
+
+        if (
+            !id ||
+            mensagensLidas.has(id)
+        ) {
+
+            return;
+
+        }
+
+
+        mensagensLidas.add(id);
+
+        salvarLidas();
+
+        atualizarProgresso();
+
+    }
+
+
+    /* =====================================================
        LISTA DE PAÍSES
     ====================================================== */
 
@@ -1097,6 +1265,15 @@ Nunca deixe de ser você mesmo!`
                 "pais-item";
 
 
+            const temNaoLida =
+                grupos[pais].some(
+                    mensagem =>
+                        !mensagensLidas.has(
+                            mensagem.id
+                        )
+                );
+
+
             botao.innerHTML = `
 
                 <span class="pais-pin">
@@ -1106,6 +1283,8 @@ Nunca deixe de ser você mesmo!`
                 <span class="pais-nome">
                     ${nomePais(pais)}
                 </span>
+
+                ${temNaoLida ? '<span class="pais-nao-lida" aria-hidden="true"></span>' : ""}
 
                 <span class="pais-contagem">
                     ${String(
@@ -1169,6 +1348,12 @@ Nunca deixe de ser você mesmo!`
                         .padStart(2, "0");
 
 
+                const naoLida =
+                    !mensagensLidas.has(
+                        mensagem.id
+                    );
+
+
                 const nome =
                     mensagem.nome ||
                     (
@@ -1185,6 +1370,8 @@ Nunca deixe de ser você mesmo!`
                     <span class="mensagem-numero">
                         ${numero}
                     </span>
+
+                    ${naoLida ? '<span class="mensagem-nao-lida" aria-hidden="true"></span>' : ""}
 
                     <span class="mensagem-item-conteudo">
 
@@ -1286,6 +1473,15 @@ Nunca deixe de ser você mesmo!`
         if (!mensagem) {
             return;
         }
+
+
+        /* Abrir a mensagem marca ela como lida e
+           atualiza os pontos das listas. */
+        marcarComoLida(mensagem.id);
+
+        criarListaMensagens();
+
+        criarListaPaises();
 
 
         if (cartaPais) {
@@ -2641,6 +2837,9 @@ function animarFada() {
 
 
                     criarListaPaises();
+
+
+                    atualizarProgresso();
 
 
                     atualizarPontosGlobo();
