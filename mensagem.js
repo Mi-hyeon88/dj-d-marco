@@ -789,6 +789,145 @@ let animacaoMensagemId = 0;
 
 
     /* =====================================================
+       TRADUÇÕES DAS MENSAGENS DOS FÃS
+       -----------------------------------------------------
+       A API traz cada mensagem no idioma original e em
+       coreano (mensagem_original / mensagem_coreano).
+       Para o idioma escolhido acompanhar a página inteira,
+       as traduções que faltam ficam aqui, por id:
+       - pt: tradução para português (ausente = o original
+         já está em português e é usado como está)
+       - en: tradução para inglês (ausente = o original
+         já está em inglês e é usado como está)
+       O coreano sempre vem da API (mensagem_coreano).
+       Mensagens novas, sem tradução aqui, mostram o
+       original — nada quebra.
+    ====================================================== */
+
+    const traducoesMensagens = {
+
+        "brasil-1": {
+            en: "I just want to thank you for your performance here in Rio. I left there feeling stronger and excited about life again, enchanted by your dedication, lightness, affection, and fun!"
+        },
+
+        "brasil-2": {
+            en: "Hi! I met DJ Marco when he came on the El Capitxn tour and passed through Rio de Janeiro. I fell in love with him at first sight and became a fan... He is a very cheerful, kind-hearted, and lovely person... I hope he comes back to Brazil. We are waiting... ✨🫰🏽"
+        },
+
+        "brasil-3": {
+            pt: "Queria que ele soubesse o quanto ele é incrível e talentoso, uma pessoa cheia de alegria e carisma. Por onde ele passa, ele ilumina o caminho; as pessoas têm muita sorte de ter o Marco na vida delas."
+        },
+
+        "brasil-4": {
+            pt: `Para o querido Marco,
+Quando você ler esta carta, espero que esteja sorrindo e com o coração feliz.
+Nunca se esqueça de que, em todos os cantos do mundo, há muitas pessoas que amam você e pensam em você com carinho.
+Obrigada de coração por compartilhar conosco o seu esforço, o seu talento e o seu coração caloroso. Você talvez não saiba, mas já foi consolo e força para muitas pessoas, e para mim também. ❤️‍🩹
+Pense sempre na sua saúde em primeiro lugar e, quando precisar, descanse bastante. Estaremos sempre aqui, torcendo por você em todos os momentos, e estaremos com você.
+Espero que a sua vida seja cheia de paz e felicidade, e que nunca faltem motivos para sorrir. Você é uma pessoa que merece todo o amor do mundo.
+Amo você. ❤️`,
+            en: `To my beloved Marco,
+When you read this letter, I hope you are smiling brightly and feeling happy.
+Please never forget that there are so many people all over the world who love you and hold you dear.
+Thank you from the bottom of my heart for sharing your hard work, your talent, and your warm heart with us. You may not know it, but you have already been a comfort and a strength to so many people — and to me as well. ❤️‍🩹
+Please always put your health first, and when you need to, rest as much as you need. We will always be here, cheering you on at every moment, and we will be with you.
+I hope your life is filled with peace and happiness, and that you never run out of reasons to smile. You are someone who deserves all the love in the world.
+I love you. ❤️`
+        },
+
+        "brasil-5": {
+            en: `For two years I have been following this fun and funny person that you are. You are exactly the kind of person I want to have close by — someone with good energy, who knows how to enjoy the moments, and with whom I can feel comfortable showing this side of me too. Thank you for being this way. 🫶🏻🇧🇷
+
+I wish you lots of health, happiness, success, and many achievements in all your dreams and goals. 🫶🏻🇧🇷
+
+I hope that, at the end of a hard day, tiredness and sadness find no room in your heart, and that all your trials give way to full bloom. 🫶🏻🇧🇷`
+        },
+
+        "brasil-6": {
+            pt: "Para o menino que fez o show mais incrível e inesquecível de que já participei: sem dúvida, você arrasou em Porto Alegre. Espero que volte sempre, e que tenha gostado do doce que te dei no fim do show. Sinto a sua falta. Volte sempre 🖤🦈",
+            en: "To the boy who made the most amazing and unforgettable show I have ever been to — without a doubt, you rocked Porto Alegre. I hope you always come back, and I hope you liked the candy I gave you at the end of the show. I miss you. Always come back 🖤🦈"
+        },
+
+        "brasil-7": {
+            en: "We will always be with you. Thank you for so much love. I love you! 🖤✨️"
+        },
+
+        "brasil-8": {
+            en: "Dear Marco, first of all I want to thank God for your existence, for the person you are, for your effort, your work, your dedication, and the attention you always give us! Thank you for always being so caring and hardworking. Your joy is contagious, and I am so happy to have met you."
+        },
+
+        "brasil-9": {
+            en: "Keep on being this special person you are for everyone who admires you."
+        },
+
+        "brasil-10": {
+            pt: "As palavras mais sinceras são ditas todos os dias por quem mais nos ama. Mesmo longe, você nunca estará sozinho. Em todos os lugares deste planeta enorme, há pessoas que gostam da sua personalidade e do seu trabalho. Parabéns por ser um exemplo e por sempre se esforçar tanto, e obrigada. Nunca se esqueça do amor que sentimos por você! Esse amor é sincero, caloroso e cheio de respeito. Nunca desista.",
+            en: "The most heartfelt words are shared every day by the people who love us most. Even far away, you will never be alone. Everywhere on this huge planet, there are people who love your personality and your work. Congratulations on being a role model and for always putting in so much effort — and thank you. Never forget the love we feel for you! That love is sincere, warm, and full of respect. Never give up."
+        },
+
+        "brasil-11": {
+            en: "Marco, may your journey be filled with achievements, joy, and lots of health. You deserve all the love in the world. Keep being this wonderful person!"
+        },
+
+        "brasil-12": {
+            en: "I first got to know PLZ1MORETEQUILA at the El Capitxn show here in São Paulo, and I was completely amazed — it was an incredible show. I hope Marco and Arte get much more recognition, because they are amazing, and the energy they bring to their performance is surreal. And I definitely want to get to know much more of their work 🥰🫶🏻"
+        },
+
+        "brasil-13": {
+            pt: "Foi a minha primeira vez interagindo com você, e eu gostei muito do seu trabalho e da energia que você transmite. Percebi que, além de ser um artista talentoso, você é um amigo e uma fonte de apoio — e eu te admiro ainda mais por isso."
+        },
+
+        "brasil-14": {
+            en: "I would like to thank you for coming to Recife, for your attention to the audience and for interacting with us — my heart overflowed with joy. Keep being this way, a charismatic and engaging person. I wish you all the best. I will never forget you. Even from far away, I will be praying for you. I love you 💙"
+        },
+
+        "brasil-15": {
+            en: `I loved your vibe so much, the way you are with people, and especially the love you share. I also think it is so beautiful how you receive all the love the fans give you. To me, that says a lot about the incredible human being you are. ❤️
+
+We fans are so, so, so grateful for all the love you share with us and for making every moment feel so special.
+
+And I hope that soon we can be talking in Spanish too! It would be so special to speak with you in my own language.
+
+Thank you for being exactly who you are. Muack!`
+        },
+
+        "brasil-16": {
+            pt: "A música nos faz esquecer as preocupações e, graças a ela, podemos libertar o coração. Continue trazendo alegria às pessoas com a música e volte ao Brasil em breve!!! Amo você!",
+            en: "Music makes us forget our worries, and thanks to it, we can set our hearts free. Please keep bringing joy to people through music, and come back to Brazil soon!!! I love you!"
+        },
+
+        "internacional-1": {
+            pt: "Quero que ele saiba que a energia dele fez o show do ElCapitxn ser ainda mais incrível para mim ♡"
+        },
+
+        "internacional-2": {
+            pt: "Amo você, Marco, você é incrível. Desejo tudo de melhor para você."
+        },
+
+        "internacional-3": {
+            pt: "Para. MARCO. Heo Jun ssi, sou muito grata por conhecer uma pessoa como você. Você é muito iluminado e tem muita positividade dentro de você. Toda vez que vejo suas postagens ou assisto às suas lives no TikTok, esses seus olhos brilham muito, muito forte. Você tem senso de diversão e profissionalismo ao mesmo tempo. Apesar da sua agenda cheia, você nunca esquece as pessoas que estão esperando por você e sempre faz o possível para vir. Todos os seus esforços valeram muito a pena, e espero que você saiba que todos nós apreciamos isso ao máximo. Você tem muito talento no DJ e tem uma voz muito boa. Espero que você continue fazendo o que ama e o que te faz bem. Estamos sempre aqui, torcendo por você. Hwaiting!"
+        },
+
+        "internacional-4": {
+            pt: `Querido Marco, além das suas habilidades incríveis atrás das pick-ups, você carrega uma aura e uma performance incríveis! É divertido estar com você, e você com certeza sabe como uma festa deve ser! Estou muito feliz por ter visto o seu talento três vezes, em Munique e em Bochum, e espero que um dia você volte para nós, na Alemanha! Estou muito feliz por ter conseguido curtir uma festa com você em Bochum, e vou guardar essa memória para sempre!
+
+Nunca deixe de ser você mesmo!`
+        },
+
+        "internacional-5": {
+            pt: "Foi incrível, me diverti muito. É incrível como pessoas de outro lugar podem fazer você se sentir tão bem. Obrigada.",
+            en: "It was amazing, I had a great time. It is amazing how people from another place can make you feel so good. Thank you."
+        },
+
+        "internacional-6": {
+            pt: "Querido Marco, a sua dedicação ao que você faz é muito visível e cativante. Obrigada por dar o melhor de você em cada show. Você não tem ideia do bem que faz ouvir você. Você tem uma personalidade linda. É um verdadeiro prazer ter conhecido você, você é uma pessoa calorosa e linda. Espero poder ver você de novo na Argentina, e quero fazer com que mais pessoas possam conhecer você e sintam o que eu senti ao ver você. Estarei esperando você no próximo ano 🫰",
+            en: "Dear Marco, your dedication to what you do is very noticeable and captivating. Thank you for giving your best at every show. You have no idea how good it feels to listen to you. You have a beautiful personality. It is a real pleasure to have met you — you are a warm and beautiful person. I hope I can see you again in Argentina, and I want more people to meet you and feel what I felt when I saw you. I will be waiting for you next year 🫰"
+        }
+
+    };
+
+
+    /* =====================================================
        TEXTO DA MENSAGEM
     ====================================================== */
 
@@ -806,6 +945,23 @@ let animacaoMensagemId = 0;
                 mensagem.mensagem_original ||
                 mensagem.mensagem ||
                 ""
+            ).trim();
+
+        }
+
+
+        /* Tradução fiel no idioma escolhido, quando existe.
+           Sem tradução, mostra o original. */
+        const traducaoMensagem =
+            traducoesMensagens[mensagem.id];
+
+        if (
+            traducaoMensagem &&
+            traducaoMensagem[idiomaAtual]
+        ) {
+
+            return String(
+                traducaoMensagem[idiomaAtual]
             ).trim();
 
         }
@@ -2019,31 +2175,21 @@ function animarFada() {
                         "globo-nome";
 
 
-                    nome.textContent =
-                        config.en;
-
-
-                    const nomeCoreano =
-                        document.createElement(
-                            "div"
-                        );
-
-
-                    nomeCoreano.className =
-                        "globo-nome-coreano";
-
-
-                    nomeCoreano.textContent =
-                        config.ko;
+                    /* O nome no globo segue o idioma escolhido,
+                       como todo o resto da página: PT usa o
+                       nome em português, EN o nome em inglês,
+                       KO o nome em coreano. */
+                    nome.textContent = (
+                        idiomaAtual === "ko"
+                            ? config.ko
+                            : idiomaAtual === "pt"
+                                ? (nomePais(chavePais(ponto.pais)) || config.en)
+                                : config.en
+                    ).toUpperCase();
 
 
                     textos.appendChild(
                         nome
-                    );
-
-
-                    textos.appendChild(
-                        nomeCoreano
                     );
 
 
