@@ -1451,7 +1451,7 @@ body {
    .globo-instrucao {
     position: absolute;
 
-    top: 168px;
+    top: 128px;
     left: 50%;
 
     transform: translateX(-50%);
@@ -1488,7 +1488,7 @@ body {
     width: 88vw;
     height: 88vw;
 
-    margin-top: 50px;
+    margin-top: 64px;
 
     overflow: visible;
 }
