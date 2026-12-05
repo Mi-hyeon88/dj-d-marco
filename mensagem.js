@@ -149,7 +149,10 @@ let animacaoMensagemId = 0;
                 "메시지",
 
             navMemorias:
-                "추억"
+                "추억",
+
+            fadaFala:
+                "메시지를 가져왔어요."
 
         },
 
@@ -193,7 +196,10 @@ let animacaoMensagemId = 0;
                 "MENSAGENS",
 
             navMemorias:
-                "MEMÓRIAS"
+                "MEMÓRIAS",
+
+            fadaFala:
+                "Trouxe uma mensagem para você."
 
         },
 
@@ -237,7 +243,10 @@ let animacaoMensagemId = 0;
                 "MESSAGES",
 
             navMemorias:
-                "MEMORIES"
+                "MEMORIES",
+
+            fadaFala:
+                "I brought you a message."
 
         }
 
