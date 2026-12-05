@@ -2531,78 +2531,79 @@ body {
 
         transform:
             translate3d(
-                calc(-50% - 44vw),
-                12vh,
+                -50%,
+                6vh,
                 -180px
             )
-            rotate(-6deg)
-            scale(.28);
+            rotate(0deg)
+            scale(.15);
 
     }
 
 
-    10% {
+    12% {
 
         opacity: 1;
 
     }
 
 
-    /* Como a Sininho: ela flutua devagar, numa curva
-       suave, subindo e descendo de leve, sem pressa
-       e sem mudanças bruscas de direção. */
+    /* Ela vem do fundo do site: surge como um pontinho
+       distante no meio da cena e voa em nossa direção,
+       crescendo aos poucos, flutuando de leve como a
+       Sininho — e não mais entrando pelo canto. */
     25% {
 
         transform:
             translate3d(
-                calc(-50% - 30vw),
-                7vh,
+                calc(-50% - 5vw),
+                3vh,
                 -100px
             )
             rotate(-2deg)
-            scale(.40);
+            scale(.30);
 
     }
 
 
-    45% {
+    50% {
 
         transform:
             translate3d(
-                calc(-50% - 18vw),
-                11vh,
+                calc(-50% + 4vw),
+                6vh,
                 -20px
             )
-            rotate(1deg)
-            scale(.52);
+            rotate(2deg)
+            scale(.45);
 
     }
 
 
-    65% {
-
-        transform:
-            translate3d(
-                calc(-50% - 8vw),
-                6vh,
-                90px
-            )
-            rotate(-1deg)
-            scale(.62);
-
-    }
-
-
-    85% {
+    70% {
 
         transform:
             translate3d(
                 calc(-50% - 2vw),
-                4vh,
+                3vh,
+                90px
+            )
+            rotate(-1deg)
+            scale(.58);
+
+    }
+
+
+    88% {
+
+        transform:
+            translate3d(
+                calc(-50% + 1vw),
+                1vh,
                 140px
             )
             rotate(0deg)
-            scale(.70);
+            scale(.68);
 
     }
 
