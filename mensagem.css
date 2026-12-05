@@ -93,6 +93,15 @@ body {
     padding:
         0
         clamp(30px, 6vw, 70px);
+
+    /* O topo transparente não pode bloquear a seta de voltar
+       da mensagem aberta, que fica por baixo dele. */
+    pointer-events: none;
+}
+
+.mensagens-topo a,
+.mensagens-topo button {
+    pointer-events: auto;
 }
 
 
