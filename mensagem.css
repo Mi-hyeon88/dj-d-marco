@@ -2177,11 +2177,11 @@ body {
 
     left: 50%;
     /* Centro da área útil abaixo do menu (o topo + navegação
-       ocupam ~14% da tela): 57% centraliza o cartão nesse
+       ocupam ~14% da tela): 58% centraliza o cartão nesse
        espaço, e não na tela inteira. O translate(-50%,-50%)
        mantém o centro fixo qualquer que seja a altura do
        cartão, por isso vale para qualquer país e idioma. */
-    top: 57%;
+    top: 58%;
 
     width:
         min(650px, 88vw);
@@ -2269,9 +2269,11 @@ body {
 
     .mensagem-carta-final {
 
-        /* No celular o topo + navegação ocupam ~18% da tela,
-           por isso o centro da área útil fica em ~59%. */
-        top: 59%;
+        /* No celular o topo + navegação ocupam ~20% da tela,
+           por isso o centro da área útil fica em ~60%.
+           Medido no print do celular: com 59% o cartão
+           ficava ~2% acima do centro da área útil. */
+        top: 61%;
 
         width: 95vw;
 
