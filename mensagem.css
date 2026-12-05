@@ -603,8 +603,22 @@ body {
 
 @keyframes fadaPoFluxo {
     0%   { opacity: 0; transform: translate(0, 0) scale(0.5); }
-    18%  { opacity: 1; transform: translate(-8px, 3px) scale(1); }
-    100% { opacity: 0; transform: translate(-40px, 20px) scale(1.5); }
+    18%  { opacity: 1; transform: translate(-10px, 4px) scale(1); }
+    100% { opacity: 0; transform: translate(-48px, 24px) scale(1.5); }
+}
+
+
+@keyframes fadaPoBrilho {
+    from {
+        filter:
+            drop-shadow(0 0 3px rgba(232, 200, 119, 0.6))
+            brightness(0.85);
+    }
+    to {
+        filter:
+            drop-shadow(0 0 7px rgba(255, 220, 140, 1))
+            brightness(1.15);
+    }
 }
 
 
@@ -1862,46 +1876,78 @@ body {
         left: 6px;
         bottom: 8px;
 
-        width: 8px;
-        height: 8px;
+        width: 12px;
+        height: 12px;
 
-        border-radius: 50%;
+        /* Estrela de quatro pontas: po de fada, nao bolinha. */
+        clip-path: polygon(
+            50% 0%,
+            62% 38%,
+            100% 50%,
+            62% 62%,
+            50% 100%,
+            38% 62%,
+            0% 50%,
+            38% 38%
+        );
 
         background:
             radial-gradient(
                 circle,
-                #fff6d8 0%,
-                #e8c877 45%,
-                rgba(201, 164, 106, 0) 70%
+                #fffbe8 0%,
+                #f0d48a 45%,
+                #c9a46a 75%,
+                rgba(201, 164, 106, 0) 100%
             );
-
-        box-shadow:
-            0 0 8px 2px
-            rgba(201, 164, 106, 0.7);
 
         opacity: 0;
 
-        animation: fadaPoFluxo 1.8s ease-out infinite;
+        filter:
+            drop-shadow(0 0 4px rgba(232, 200, 119, 0.9));
+
+        animation:
+            fadaPoFluxo 1.8s ease-out infinite,
+            fadaPoBrilho 0.9s ease-in-out infinite alternate;
     }
 
     .fada-po-particula.p2 {
-        width: 6px;
-        height: 6px;
+        width: 9px;
+        height: 9px;
 
         left: 12px;
         bottom: 14px;
 
-        animation-delay: 0.6s;
+        animation-delay: 0.36s, 0.36s;
     }
 
     .fada-po-particula.p3 {
-        width: 10px;
-        height: 10px;
+        width: 14px;
+        height: 14px;
 
         left: 2px;
         bottom: 2px;
 
-        animation-delay: 1.2s;
+        animation-delay: 0.72s, 0.72s;
+    }
+
+    .fada-po-particula.p4 {
+        width: 8px;
+        height: 8px;
+
+        left: 10px;
+        bottom: 4px;
+
+        animation-delay: 1.08s, 1.08s;
+    }
+
+    .fada-po-particula.p5 {
+        width: 11px;
+        height: 11px;
+
+        left: 4px;
+        bottom: 16px;
+
+        animation-delay: 1.44s, 1.44s;
     }
 
     .fada-faixa-voo {
