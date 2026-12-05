@@ -602,9 +602,10 @@ body {
     }
 
     .inicio-texto {
-        width: calc(100% - 28px);
+        width: calc(100% - 48px);
 
-        margin-left: 38px;
+        margin-left: auto;
+        margin-right: auto;
     }
 
 
@@ -851,9 +852,10 @@ body {
     }
 
     .inicio-texto {
-        width: calc(100% - 27px);
+        width: calc(100% - 48px);
 
-        margin-left: 38px;
+        margin-left: auto;
+        margin-right: auto;
     }
 
 
