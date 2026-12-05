@@ -140,7 +140,16 @@ let animacaoMensagemId = 0;
                 "다시 시도",
 
             de:
-                "보낸 사람"
+                "보낸 사람",
+
+            navParaVoce:
+                "당신을 위해",
+
+            navMensagens:
+                "메시지",
+
+            navMemorias:
+                "추억"
 
         },
 
@@ -175,7 +184,16 @@ let animacaoMensagemId = 0;
                 "Tentar novamente",
 
             de:
-                "De"
+                "De",
+
+            navParaVoce:
+                "PARA VOCÊ",
+
+            navMensagens:
+                "MENSAGENS",
+
+            navMemorias:
+                "MEMÓRIAS"
 
         },
 
@@ -210,7 +228,16 @@ let animacaoMensagemId = 0;
                 "Try again",
 
             de:
-                "From"
+                "From",
+
+            navParaVoce:
+                "FOR YOU",
+
+            navMensagens:
+                "MESSAGES",
+
+            navMemorias:
+                "MEMORIES"
 
         }
 
@@ -2445,6 +2472,31 @@ function animarFada() {
         );
 
     }
+
+
+    /* =====================================================
+       NAVEGAÇÃO — só na mensagem aberta
+    ====================================================== */
+
+    document
+        .querySelectorAll(".mensagem-link")
+        .forEach(link => {
+
+            link.addEventListener("click", event => {
+
+                if (
+                    link.dataset.nav === "memorias"
+                ) {
+
+                    event.preventDefault();
+
+                    return;
+
+                }
+
+            });
+
+        });
 
 
     /* =====================================================
