@@ -581,6 +581,19 @@ body {
 }
 
 
+/* O pó de fada não é um rastro no celular: ele viaja
+   com ela (um brilho que pisca de leve). */
+.fada-faixa-po {
+    display: none;
+}
+
+
+@keyframes fadaPoPisca {
+    0%   { opacity: 0.65; transform: translateX(-50%) scale(0.92); }
+    100% { opacity: 1;    transform: translateX(-50%) scale(1.05); }
+}
+
+
 /* =====================================================
    MARCADORES DO GLOBO
 ===================================================== */
@@ -1785,6 +1798,8 @@ body {
 
     /* =====================================================
        FADINHA DA FAIXA — TAMANHOS NO CELULAR
+       Voo mais lento e sutil (16 s), pó junto com ela
+       (sem rastro), letras em sincronia com o pó.
     ====================================================== */
 
     .fada-faixa {
@@ -1792,11 +1807,44 @@ body {
     }
 
     .fada-faixa-rastro {
-        height: 48px;
+        display: none;
+    }
+
+    .fada-faixa-po {
+        display: block;
+
+        position: absolute;
+
+        left: 50%;
+        bottom: -2px;
+
+        width: 44px;
+        height: 30px;
+
+        transform: translateX(-50%);
+
+        background-image: url("poedefada.png");
+        background-size: cover;
+        background-position: center;
+
+        border-radius: 50%;
+
+        opacity: 0.9;
+
+        filter:
+            drop-shadow(
+                0 0 6px
+                rgba(201, 164, 106, 0.8)
+            );
+
+        animation: fadaPoPisca 1.6s ease-in-out infinite alternate;
     }
 
     .fada-faixa-voo {
         width: 56px;
+
+        animation-duration: 16s;
+        animation-timing-function: linear;
     }
 
     .fada-faixa-voo img {
@@ -1805,6 +1853,12 @@ body {
 
     .fada-palavra {
         font-size: 15px;
+
+        animation-duration: 16s;
+    }
+
+    .fada-palavra span {
+        animation-duration: 0.4s;
     }
 
 .globo {

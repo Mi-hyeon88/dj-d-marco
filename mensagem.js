@@ -1869,15 +1869,20 @@ Nunca deixe de ser você mesmo!`
 
     /* =====================================================
        FADINHA DA FAIXA (CELULAR E PC)
-       Voa no espaço entre o título e o globo, e o rastro
-       de pó de fada escreve a palavra no idioma atual.
+       Voa no espaço entre o título e o globo, e o pó de
+       fada escreve a palavra no idioma atual.
        A palavra NÃO tem data-i18n: ela é montada aqui,
        letra por letra, e segue o idioma escolhido.
        (Apelidos não se traduzem; "Eu te amo" sim.)
        Na ida ela escreve a palavra; na volta a palavra
-       e o rastro somem (fadaPalavraSome / fadaRastro),
-       e as letras são reescritas na próxima ida, quando
-       a animação da palavra completa um ciclo.
+       some (fadaPalavraSome), e as letras são reescritas
+       na próxima ida, quando a animação da palavra
+       completa um ciclo.
+       NO CELULAR cada letra aparece quando o pó de fada
+       (que voa com ela, no centro da fadinha) passa por
+       cima dela: o voo é linear de 16 s e o atraso de
+       cada letra é medido da posição real dela na faixa.
+       NO PC a escrita segue o tempo fixo de antes.
     ====================================================== */
 
     const fadaFaixa =
@@ -1921,6 +1926,15 @@ Nunca deixe de ser você mesmo!`
         const letras =
             [...palavra];
 
+        const noCelular =
+            window.matchMedia &&
+            window.matchMedia(
+                "(max-width: 700px)"
+            ).matches;
+
+
+        const spans = [];
+
 
         letras.forEach(
             (letra, indice) => {
@@ -1946,6 +1960,23 @@ Nunca deixe de ser você mesmo!`
                 span.textContent =
                     letra;
 
+                palavraFadaEl.appendChild(
+                    span
+                );
+
+                spans.push({
+                    span,
+                    indice
+                });
+
+            }
+        );
+
+
+        /* PC: escrita em tempo fixo (como antes). */
+        if (!noCelular) {
+
+            spans.forEach(({ span, indice }) => {
 
                 const atraso =
                     0.3 +
@@ -1955,18 +1986,79 @@ Nunca deixe de ser você mesmo!`
                         letras.length - 1
                     ));
 
-
                 span.style.animationDelay =
                     atraso.toFixed(2) +
                     "s";
 
+            });
 
-                palavraFadaEl.appendChild(
-                    span
-                );
+            return;
 
-            }
-        );
+        }
+
+
+        /* Celular: cada letra aparece quando o pó de fada
+           passa por cima dela. Voo linear de 16 s: ida de
+           0 a 7,68 s, da esquerda 2% até 74% da faixa. */
+        const faixaEl =
+            document.querySelector(
+                ".fada-faixa"
+            );
+
+        const vooEl =
+            document.querySelector(
+                ".fada-faixa-voo"
+            );
+
+        if (!faixaEl || !vooEl) {
+            return;
+        }
+
+
+        const faixaRet =
+            faixaEl.getBoundingClientRect();
+
+        const larguraFaixa =
+            faixaRet.width;
+
+        if (!larguraFaixa) {
+            return;
+        }
+
+
+        const deslocamentoPo =
+            (vooEl.offsetWidth / 2) /
+            larguraFaixa *
+            100;
+
+        const duracaoIda =
+            0.48 * 16;
+
+
+        spans.forEach(({ span }) => {
+
+            const letraRet =
+                span.getBoundingClientRect();
+
+            const centroLetra =
+                (letraRet.left + letraRet.width / 2 -
+                    faixaRet.left) /
+                larguraFaixa *
+                100;
+
+            const tempo =
+                duracaoIda *
+                (centroLetra - deslocamentoPo - 2) /
+                72;
+
+            const atraso =
+                Math.max(0.1, tempo - 0.2);
+
+            span.style.animationDelay =
+                atraso.toFixed(2) +
+                "s";
+
+        });
 
     }
 
