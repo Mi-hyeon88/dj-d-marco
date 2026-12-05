@@ -440,6 +440,8 @@ let animacaoMensagemId = 0;
 
         aplicarIdioma();
 
+        renderizarPalavraFada();
+
         criarListaPaises();
 
         criarListaMensagens();
@@ -1866,6 +1868,171 @@ Nunca deixe de ser você mesmo!`
 
 
     /* =====================================================
+       FADINHA DA FAIXA (SÓ NO CELULAR)
+       Voa no espaço entre o título e o globo, e o rastro
+       de pó de fada escreve a palavra no idioma atual.
+       A palavra NÃO tem data-i18n: ela é montada aqui,
+       letra por letra, e segue o idioma escolhido.
+       (Apelidos não se traduzem; "Eu te amo" sim.)
+    ====================================================== */
+
+    const fadaFaixa =
+        document.querySelector("#fadaFaixa");
+
+    const palavraFadaEl =
+        document.querySelector("#fadaPalavra");
+
+
+    const palavrasFada = {
+
+        ko: "사랑해",
+        pt: "Eu te amo",
+        en: "I love you"
+
+    };
+
+
+    let intervaloFadaFaixa =
+        null;
+
+    let frameFadaFaixa =
+        0;
+
+
+    function renderizarPalavraFada() {
+
+        if (!palavraFadaEl) {
+            return;
+        }
+
+
+        const palavra =
+            palavrasFada[idiomaAtual] ||
+            palavrasFada.ko;
+
+
+        palavraFadaEl.textContent = "";
+
+
+        const letras =
+            [...palavra];
+
+        const duracao =
+            10;
+
+
+        letras.forEach(
+            (letra, indice) => {
+
+                if (letra === " ") {
+
+                    palavraFadaEl.appendChild(
+                        document.createTextNode(
+                            "\u00A0"
+                        )
+                    );
+
+                    return;
+
+                }
+
+
+                const span =
+                    document.createElement(
+                        "span"
+                    );
+
+                span.textContent =
+                    letra;
+
+
+                const atraso =
+                    0.4 +
+                    indice *
+                    (4.0 / Math.max(
+                        1,
+                        letras.length - 1
+                    ));
+
+
+                span.style.animationDelay =
+                    atraso.toFixed(2) +
+                    "s";
+
+                span.style.animationDuration =
+                    (duracao - atraso).toFixed(2) +
+                    "s";
+
+
+                palavraFadaEl.appendChild(
+                    span
+                );
+
+            }
+        );
+
+    }
+
+
+    function iniciarFramesFadaFaixa() {
+
+        if (
+            !fadaFaixa ||
+            intervaloFadaFaixa
+        ) {
+            return;
+        }
+
+
+        /* Só no celular: no PC não há vácuo. */
+        if (
+            window.matchMedia &&
+            !window.matchMedia(
+                "(max-width: 700px)"
+            ).matches
+        ) {
+            return;
+        }
+
+
+        frameFadaFaixa =
+            0;
+
+
+        fadaFaixa.src =
+            framesFada[0];
+
+
+        intervaloFadaFaixa =
+            setInterval(
+                () => {
+
+                    frameFadaFaixa++;
+
+                    if (
+                        frameFadaFaixa >=
+                        framesFada.length
+                    ) {
+
+                        frameFadaFaixa =
+                            0;
+
+                    }
+
+
+                    fadaFaixa.src =
+                        framesFada[
+                            frameFadaFaixa
+                        ];
+
+                },
+                90
+            );
+
+    }
+
+
+    /* =====================================================
        LIMPAR ANIMAÇÃO
     ====================================================== */
 
@@ -3212,9 +3379,13 @@ function animarFada() {
 
     aplicarIdioma();
 
+    renderizarPalavraFada();
+
     marcarBotaoIdioma();
 
     carregarFramesFada();
+
+    iniciarFramesFadaFaixa();
 
 
     if (erro) {

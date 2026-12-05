@@ -124,6 +124,41 @@
         data-estado="mural"
     >
 
+        <!-- =====================================================
+             FADINHA — SÓ NO CELULAR
+             Voa no espaço entre o título e o globo, e o rastro
+             de pó de fada escreve "Eu te amo" no idioma atual.
+             (No PC não há esse vácuo.)
+        ====================================================== -->
+
+        <div
+            class="fada-faixa"
+            aria-hidden="true"
+        >
+
+            <img
+                class="fada-faixa-rastro"
+                src="poedefada.png"
+                alt=""
+            >
+
+            <div class="fada-faixa-voo">
+
+                <img
+                    id="fadaFaixa"
+                    src="fada-01.png"
+                    alt=""
+                >
+
+            </div>
+
+            <p
+                class="fada-palavra"
+                id="fadaPalavra"
+            ></p>
+
+        </div>
+
         <div
             id="globo"
             class="globo"

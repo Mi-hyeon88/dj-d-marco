@@ -444,6 +444,45 @@ body {
 
 
 /* =====================================================
+   FADINHA DA FAIXA — SÓ NO CELULAR
+   (No PC não há vácuo entre o título e o globo.)
+===================================================== */
+
+.fada-faixa {
+    display: none;
+}
+
+
+@keyframes fadaFaixaVoo {
+    0%   { left: 2%;  transform: scaleX(1) translateY(0); }
+    25%  { left: 38%; transform: scaleX(1) translateY(-7px); }
+    48%  { left: 74%; transform: scaleX(1) translateY(2px); }
+    50%  { left: 74%; transform: scaleX(-1) translateY(2px); }
+    75%  { left: 38%; transform: scaleX(-1) translateY(-7px); }
+    98%  { left: 2%;  transform: scaleX(-1) translateY(0); }
+    100% { left: 2%;  transform: scaleX(1) translateY(0); }
+}
+
+
+@keyframes fadaRastro {
+    0%   { opacity: 0; clip-path: inset(0 100% 0 0); }
+    8%   { opacity: 1; clip-path: inset(0 100% 0 0); }
+    48%  { opacity: 1; clip-path: inset(0 0% 0 0); }
+    55%  { opacity: 1; clip-path: inset(0 0% 0 0); }
+    75%  { opacity: 0; clip-path: inset(0 0% 0 0); }
+    100% { opacity: 0; clip-path: inset(0 100% 0 0); }
+}
+
+
+@keyframes fadaLetra {
+    0%   { opacity: 0; }
+    10%  { opacity: 1; }
+    85%  { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+
+/* =====================================================
    MARCADORES DO GLOBO
 ===================================================== */
 
@@ -1641,14 +1680,109 @@ body {
     ====================================================== */
 
   .estado-mural {
-    padding-top: 80px;
+    padding-top: 76px;
 }
+
+
+    /* =====================================================
+       FADINHA DA FAIXA — SÓ NO CELULAR
+    ====================================================== */
+
+    .fada-faixa {
+        display: block;
+
+        position: relative;
+
+        width: 100%;
+        height: 76px;
+
+        pointer-events: none;
+
+        overflow: visible;
+    }
+
+    .fada-faixa-rastro {
+        position: absolute;
+
+        left: 0;
+        bottom: 8px;
+
+        width: 100%;
+        height: 48px;
+
+        object-fit: cover;
+        object-position: center;
+
+        opacity: 0;
+
+        animation: fadaRastro 10s ease-in-out infinite;
+    }
+
+    .fada-faixa-voo {
+        position: absolute;
+
+        top: 0;
+        left: 2%;
+
+        width: 56px;
+
+        animation: fadaFaixaVoo 10s ease-in-out infinite;
+    }
+
+    .fada-faixa-voo img {
+        display: block;
+
+        width: 56px;
+        height: auto;
+
+        filter:
+            drop-shadow(
+                0 0 6px
+                rgba(201, 164, 106, 0.6)
+            );
+    }
+
+    .fada-palavra {
+        position: absolute;
+
+        bottom: 2px;
+        left: 50%;
+
+        transform: translateX(-50%);
+
+        margin: 0;
+
+        color: var(--dourado);
+
+        font-size: 15px;
+
+        letter-spacing: 2px;
+
+        white-space: nowrap;
+
+        text-align: center;
+    }
+
+    .fada-palavra span {
+        display: inline-block;
+
+        opacity: 0;
+
+        animation-name: fadaLetra;
+        animation-duration: 10s;
+        animation-timing-function: ease;
+        animation-iteration-count: infinite;
+
+        text-shadow:
+            0 0 12px
+            rgba(201, 164, 106, 0.9);
+    }
 
 .globo {
     width: 88vw;
     height: 88vw;
 
-    margin-top: 50px;
+    margin-top: 16px;
 
     overflow: visible;
 }
