@@ -1228,7 +1228,10 @@ body {
 ========================================================= */
 
 .mensagem-controles {
-    width: min(650px, 88vw);
+    /* 100% da largura interna do cartão (650px - paddings):
+       a largura fixa de 650px transbordava e criava uma
+       barra de rolagem horizontal na base do cartão. */
+    width: 100%;
 
     display: flex;
 
@@ -2173,7 +2176,12 @@ body {
     position: absolute;
 
     left: 50%;
-    top: 50%;
+    /* Centro da área útil abaixo do menu (o topo + navegação
+       ocupam ~14% da tela): 57% centraliza o cartão nesse
+       espaço, e não na tela inteira. O translate(-50%,-50%)
+       mantém o centro fixo qualquer que seja a altura do
+       cartão, por isso vale para qualquer país e idioma. */
+    top: 57%;
 
     width:
         min(650px, 88vw);
@@ -2261,7 +2269,9 @@ body {
 
     .mensagem-carta-final {
 
-        top: 50%;
+        /* No celular o topo + navegação ocupam ~18% da tela,
+           por isso o centro da área útil fica em ~59%. */
+        top: 59%;
 
         width: 95vw;
 
