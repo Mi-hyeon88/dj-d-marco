@@ -2532,10 +2532,10 @@ body {
         transform:
             translate3d(
                 calc(-50% - 44vw),
-                16vh,
+                12vh,
                 -180px
             )
-            rotate(-8deg)
+            rotate(-6deg)
             scale(.28);
 
     }
@@ -2548,87 +2548,60 @@ body {
     }
 
 
-    /* Zigue-zague: ela vai e volta na horizontal
-       (e sobe e desce) enquanto se aproxima. */
-    14% {
+    /* Como a Sininho: ela flutua devagar, numa curva
+       suave, subindo e descendo de leve, sem pressa
+       e sem mudanças bruscas de direção. */
+    25% {
 
         transform:
             translate3d(
                 calc(-50% - 30vw),
-                8vh,
-                -140px
-            )
-            rotate(5deg)
-            scale(.36);
-
-    }
-
-
-    28% {
-
-        transform:
-            translate3d(
-                calc(-50% - 38vw),
-                15vh,
+                7vh,
                 -100px
             )
-            rotate(-6deg)
-            scale(.44);
+            rotate(-2deg)
+            scale(.40);
 
     }
 
 
-    42% {
+    45% {
 
         transform:
             translate3d(
-                calc(-50% - 22vw),
-                7vh,
-                -50px
+                calc(-50% - 18vw),
+                11vh,
+                -20px
             )
-            rotate(4deg)
+            rotate(1deg)
             scale(.52);
 
     }
 
 
-    56% {
+    65% {
 
         transform:
             translate3d(
-                calc(-50% - 30vw),
-                13vh,
-                0px
-            )
-            rotate(-4deg)
-            scale(.60);
-
-    }
-
-
-    70% {
-
-        transform:
-            translate3d(
-                calc(-50% - 12vw),
+                calc(-50% - 8vw),
                 6vh,
                 90px
             )
-            rotate(2deg)
-            scale(.66);
+            rotate(-1deg)
+            scale(.62);
 
     }
 
 
-    84% {
+    85% {
 
         transform:
             translate3d(
                 calc(-50% - 2vw),
-                1vh,
+                4vh,
                 140px
             )
-            rotate(-1deg)
+            rotate(0deg)
             scale(.70);
 
     }
