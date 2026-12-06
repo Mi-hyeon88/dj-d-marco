@@ -1046,6 +1046,17 @@ let animacaoMensagemId = 0;
             offsetY: 0
         },
 
+        colombia: {
+            en: "COLOMBIA",
+            ko: "콜롬비아",
+            bandeira: "🇨🇴",
+            lado: "esquerda",
+            linha: 50,
+            angulo: 12,
+            offsetX: 0,
+            offsetY: 0
+        },
+
         alemanha: {
             en: "GERMANY",
             ko: "독일",
