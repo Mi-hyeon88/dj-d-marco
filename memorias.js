@@ -374,8 +374,8 @@ document.addEventListener("DOMContentLoaded", () => {
             assinatura2:
                 "ADM DA @FANPAGE_D.MARCOEFFECT",
 
-            dicaSom:
-                "소리가 안 나면 영상 속 스피커 아이콘을 눌러주세요."
+            alertaDownload:
+                "파일을 다운로드해서 갤러리에 저장하고 최고의 화질로 보세요. 사이트에서 일부 비디오를 압축하지만, 다운로드하면 원래 화질 그대로입니다."
         },
 
 
@@ -420,8 +420,8 @@ document.addEventListener("DOMContentLoaded", () => {
             progressoTodos:
                 "Você viu todos os momentos ✦",
 
-            dicaSom:
-                "Sem som? Toque no ícone de alto-falante no vídeo.",
+            alertaDownload:
+                "Baixe o arquivo para guardar na sua galeria e ver com a melhor qualidade. Alguns vídeos o site comprime, mas no download a qualidade é a original.",
 
             verMais:
                 "ver mais",
@@ -493,8 +493,8 @@ document.addEventListener("DOMContentLoaded", () => {
             progressoTodos:
                 "You've seen all the moments ✦",
 
-            dicaSom:
-                "No sound? Tap the speaker icon on the video.",
+            alertaDownload:
+                "Download the file to save it in your gallery and watch it in the best quality. The site compresses some videos, but the download keeps the original quality.",
 
             verMais:
                 "see more",
@@ -930,7 +930,7 @@ document.addEventListener("DOMContentLoaded", () => {
     let galeriaModal = null;
     let galeriaConteudo = null;
     let galeriaContador = null;
-    let galeriaDicaSom = null;
+    let galeriaAlertaDownload = null;
     let galeriaSetaAnt = null;
     let galeriaSetaProx = null;
     let galeriaMidia = [];
@@ -982,8 +982,8 @@ document.addEventListener("DOMContentLoaded", () => {
         galeriaContador = document.createElement("div");
         galeriaContador.className = "galeria-contador";
 
-        galeriaDicaSom = document.createElement("div");
-        galeriaDicaSom.className = "galeria-dica-som";
+        galeriaAlertaDownload = document.createElement("div");
+        galeriaAlertaDownload.className = "galeria-alerta-download";
 
         const nav = document.createElement("div");
         nav.className = "galeria-nav";
@@ -994,7 +994,7 @@ document.addEventListener("DOMContentLoaded", () => {
         caixa.appendChild(topo);
         caixa.appendChild(galeriaConteudo);
         caixa.appendChild(nav);
-        caixa.appendChild(galeriaDicaSom);
+        caixa.appendChild(galeriaAlertaDownload);
         galeriaModal.appendChild(caixa);
 
         galeriaModal.addEventListener("click", evento => {
@@ -1056,12 +1056,12 @@ document.addEventListener("DOMContentLoaded", () => {
         galeriaContador.textContent =
             (galeriaIndice + 1) + " de " + galeriaMidia.length;
 
-        if (galeriaDicaSom) {
+        if (galeriaAlertaDownload) {
             const ehVideo = item.tipo !== "foto";
-            galeriaDicaSom.style.display = ehVideo ? "" : "none";
+            galeriaAlertaDownload.style.display = ehVideo ? "" : "none";
             if (ehVideo) {
                 const t = traducoes[idiomaAtual];
-                galeriaDicaSom.textContent = t?.dicaSom || "";
+                galeriaAlertaDownload.textContent = t?.alertaDownload || "";
             }
         }
 

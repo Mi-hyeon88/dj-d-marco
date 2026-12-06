@@ -1355,12 +1355,15 @@ button.momento-video {
     cursor: pointer;
 }
 
-.galeria-dica-som {
-    margin-top: 8px;
+.galeria-alerta-download {
+    margin-top: 10px;
     text-align: center;
-    font-size: 11px;
-    color: var(--dourado);
-    opacity: 0.85;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--dourado-claro);
+    border: 1px solid rgba(201, 164, 106, 0.5);
+    border-radius: 8px;
+    padding: 8px 10px;
 }
 
 .galeria-contador {
