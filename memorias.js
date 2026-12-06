@@ -277,6 +277,91 @@ document.addEventListener("DOMContentLoaded", () => {
         },
 
 
+    };
+
+
+    /* =====================================================
+       TRADUÇÕES
+    ====================================================== */
+
+    const traducoes = {
+
+        ko: {
+
+            nav: {
+                paraVoce: "당신을 위해",
+                mensagens: "메시지",
+                memorias: "추억"
+            },
+
+            idioma:
+                "언어",
+
+            titulo:
+                "추억",
+
+            subtitulo:
+                "기억하고 싶은 것: 당신을 떠올리게 하는 순간, 사진, 영상, 그리고 음악.",
+
+            momentos:
+                "순간들",
+
+            musicas:
+                "음악",
+
+            musicasLembram:
+                "당신을 떠올리게 하는 노래",
+
+            musicasIndicadas:
+                "당신에게 추천하는 노래",
+
+            playlists:
+                "플레이리스트",
+
+            musicaAnterior:
+                "‹ 이전",
+
+            musicaProxima:
+                "다음 ›",
+
+            progresso:
+                "추억 {total}개 중 {vistos}개 봄",
+
+            progressoTodos:
+                "모든 추억을 보았어요 ✦",
+
+            verMais:
+                "더 보기",
+
+            verMenos:
+                "접기",
+
+            soTexto:
+                "텍스트만",
+
+            foto:
+                "사진",
+
+            fotos:
+                "사진",
+
+            video:
+                "영상",
+
+            videos:
+                "영상",
+
+            assinatura1:
+                "프로젝트 기획",
+
+            assinatura2:
+                "ADM DA @FANPAGE_D.MARCOEFFECT",
+
+            alertaDownload:
+                "파일을 다운로드해서 갤러리에 저장하고 최고의 화질로 보세요. 사이트에서 일부 비디오를 압축하지만, 다운로드하면 원래 화질 그대로입니다."
+        },
+
+
         pt: {
 
             nav: {
