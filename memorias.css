@@ -853,17 +853,15 @@ body {
     align-items: center;
     justify-content: center;
 
-    gap: 8px;
+    gap: 10px;
 
-    margin: 4px 0 10px;
+    margin: 2px 0 8px;
 }
 
 .musica-paginacao-botao {
-    padding: 6px 12px;
+    padding: 2px 4px;
 
-    border: 1px solid rgba(201, 164, 106, 0.55);
-
-    border-radius: 20px;
+    border: 0;
 
     background: transparent;
 
@@ -877,6 +875,8 @@ body {
     font-size: 12px;
 
     letter-spacing: 1px;
+
+    white-space: nowrap;
 
     cursor: pointer;
 }
@@ -898,6 +898,8 @@ body {
     font-size: 12px;
 
     letter-spacing: 1px;
+
+    white-space: nowrap;
 }
 
 
@@ -1118,8 +1120,12 @@ body {
         font-size: 12px;
     }
 
+    .musica-paginacao {
+        gap: 8px;
+    }
+
     .musica-paginacao-botao {
-        padding: 5px 9px;
+        padding: 2px 3px;
 
         font-size: 11px;
     }
