@@ -1,13 +1,18 @@
 /* =====================================================
-   MÚSICA DO SITE — playlist instrumental no Spotify
-   ("D.Marco Instrumental": Beautiful goodbye, Love from
-   a Real Heart, If You). O botão ♫ liga e desliga.
-   O player do Spotify fica numa barra que desliza de
-   baixo quando toca; sem áudio hospedado no site.
+   MÚSICA DO SITE — instrumentais no Spotify, sem
+   playlist. As músicas tocam direto no site (sem
+   abrir o Spotify), só com o botão ♫.
+   O player fica fora da tela: não aparece nenhuma
+   barrinha. Sem áudio hospedado no site.
    ====================================================== */
 (function () {
 
-    var PLAYLIST_URI = "spotify:playlist:74ib4KdWZGby8vswCR1JTo";
+    /* We Like 2 Party e Fantastic Baby (BigBang),
+       versões instrumentais (Piano Dreamers). */
+    var FAIXAS = [
+        "spotify:track:7HW3Zhzy28koR5wUY96KCh",
+        "spotify:track:3NP98W4OQaPdu0tgoW7NvA"
+    ];
 
     var botao = document.querySelector(
         ".inicio-musica, .mensagens-musica, .memorias-musica"
@@ -16,28 +21,11 @@
     if (!botao) return;
 
 
-    /* ---------- estilo da barra e do botão tocando ---------- */
+    /* ---------- estilo do botão tocando ---------- */
 
     var estilo = document.createElement("style");
 
     estilo.textContent = [
-        "#spotify-player-bar {",
-        "    position: fixed;",
-        "    left: 50%;",
-        "    transform: translateX(-50%);",
-        "    bottom: -140px;",
-        "    z-index: 9999;",
-        "    width: min(420px, 94vw);",
-        "    transition: bottom .35s ease;",
-        "}",
-        "#spotify-player-bar.visivel {",
-        "    bottom: 12px;",
-        "}",
-        "#spotify-player-bar iframe {",
-        "    border: 0;",
-        "    border-radius: 12px;",
-        "    display: block;",
-        "}",
         ".inicio-musica.tocando,",
         ".mensagens-musica.tocando,",
         ".memorias-musica.tocando {",
@@ -49,15 +37,25 @@
     document.head.appendChild(estilo);
 
 
-    /* ---------- barra do player (fora da tela até tocar) ---------- */
+    /* ---------- player fora da tela (não aparece) ---------- */
 
-    var barra = document.createElement("div");
-    barra.id = "spotify-player-bar";
-    document.body.appendChild(barra);
+    var quadro = document.createElement("div");
+    quadro.id = "spotify-player";
+    quadro.setAttribute("aria-hidden", "true");
+    quadro.style.cssText = [
+        "position: fixed;",
+        "width: 300px;",
+        "height: 80px;",
+        "left: -9999px;",
+        "top: 0;",
+        "overflow: hidden;"
+    ].join(" ");
+    document.body.appendChild(quadro);
 
 
     var tocando = false;
     var controller = null;
+    var faixaAtual = 0;
 
 
     function atualizarBotao() {
@@ -69,8 +67,18 @@
     }
 
 
-    function mostrarBarra(mostrar) {
-        barra.classList.toggle("visivel", mostrar);
+    function tocarFaixa(indice) {
+        faixaAtual = indice;
+        if (!controller) return;
+        controller.loadUri(FAIXAS[faixaAtual]);
+        controller.play();
+        tocando = true;
+        atualizarBotao();
+    }
+
+
+    function proximaFaixa() {
+        tocarFaixa((faixaAtual + 1) % FAIXAS.length);
     }
 
 
@@ -80,11 +88,9 @@
         if (tocando) {
             controller.pause();
             tocando = false;
-            mostrarBarra(false);
         } else {
             controller.play();
             tocando = true;
-            mostrarBarra(true);
         }
 
         atualizarBotao();
@@ -100,40 +106,46 @@
         if (!controller || !tocando) return;
         controller.pause();
         tocando = false;
-        mostrarBarra(false);
         atualizarBotao();
     };
 
 
     /* ---------- API de iframe do Spotify ---------- */
 
-    function criarControlador(IFrameAPI) {
-        IFrameAPI.createController(barra, {
-            uri: PLAYLIST_URI,
-            width: "100%",
+    window.onSpotifyIframeApiReady = function (IFrameAPI) {
+        IFrameAPI.createController(quadro, {
+            uri: FAIXAS[0],
+            width: 300,
             height: 80
         }, function (c) {
             controller = c;
 
-            /* Sincroniza o botão se a pausa vier do
-               próprio player (ou a faixa terminar). */
+            /* Quando a faixa termina, toca a próxima
+               (e volta para a primeira no fim). */
             c.addListener("playback_update", function (e) {
+                if (!e || !e.data) return;
+
+                var pausado = e.data.isPaused;
+                var posicao = e.data.position || 0;
+                var duracao = e.data.duration || 0;
+
+                if (!tocando) return;
+
+                /* Faixa terminou: pausado e no fim. */
                 if (
-                    e && e.data &&
-                    typeof e.data.isPaused === "boolean"
+                    pausado && duracao > 0 &&
+                    posicao >= duracao - 2
                 ) {
-                    tocando = !e.data.isPaused;
-                    mostrarBarra(tocando);
-                    atualizarBotao();
+                    proximaFaixa();
+                    return;
                 }
+
+                tocando = !pausado;
+                atualizarBotao();
             });
         });
-    }
-
-
-    window.onSpotifyIframeApiReady = function (IFrameAPI) {
-        criarControlador(IFrameAPI);
     };
+
 
     var s = document.createElement("script");
     s.src = "https://open.spotify.com/embed/iframe-api/v1";
