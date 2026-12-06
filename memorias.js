@@ -20,6 +20,18 @@ document.addEventListener("DOMContentLoaded", () => {
     const LIMITE_TEXTO = 180;
 
 
+    /* Fotos hospedadas no site (qualidade original).
+       id do arquivo no Drive -> caminho no repositorio. */
+    const FOTOS_LOCAIS = {
+        "1HpP66vTwrfCX4ywlMPNqk7sw5-llvbjM": "memorias/fotos/aninha.jpg",
+        "1VtNY1ZWWVLxOcO_hDHMymSmz000XO1OT": "memorias/fotos/shirley.jpg",
+        "1XiNxNPJKmqqJjIzp7D7xWAUKIEeHBs1c": "memorias/fotos/moura.jpg",
+        "14xXwhzauPD6aOWbtHSiSGjxhGk5CQdfL": "memorias/fotos/emilly-rosa.webp",
+        "1F7-spqwBc9XO5snFMVnbaPjBt2EihXsz": "memorias/fotos/aline-1.jpg",
+        "1RjcfE70_QwBp6B-HAY3Rshul-C0K1ndX": "memorias/fotos/aline-2.jpg"
+    };
+
+
     /* =====================================================
        TRADUÇÕES
     ====================================================== */
@@ -768,9 +780,32 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 const img = document.createElement("img");
 
-                img.src =
-                    "https://drive.google.com/thumbnail?id=" +
-                    item.id + "&sz=w800";
+                const fotoLocal = FOTOS_LOCAIS[item.id];
+
+                if (fotoLocal) {
+
+                    /* Foto hospedada no site, qualidade original. */
+                    img.src = fotoLocal;
+
+                    link.href = fotoLocal;
+
+                    /* Se o arquivo ainda nao estiver no repo,
+                       volta para a miniatura do Drive. */
+                    img.onerror = () => {
+                        img.onerror = null;
+                        img.src =
+                            "https://drive.google.com/thumbnail?id=" +
+                            item.id + "&sz=w800";
+                        link.href = urlArquivo;
+                    };
+
+                } else {
+
+                    img.src =
+                        "https://drive.google.com/thumbnail?id=" +
+                        item.id + "&sz=w800";
+
+                }
 
                 img.alt = "";
 
