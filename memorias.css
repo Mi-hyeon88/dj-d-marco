@@ -825,16 +825,22 @@ body {
 
 /* Playlists (links para ouvir as músicas). */
 
+h2[data-i18n="playlists"] {
+    margin-top: 56px;
+}
+
 .playlists-lista {
     display: flex;
 
     flex-direction: column;
 
-    gap: 14px;
+    gap: 12px;
+
+    margin-bottom: 48px;
 }
 
 .playlist-item {
-    padding: 14px;
+    padding: 12px;
 
     border: 1px solid rgba(201, 164, 106, 0.35);
 
@@ -844,11 +850,11 @@ body {
 }
 
 .playlist-titulo {
-    margin: 0 0 10px;
+    margin: 0 0 8px;
 
     color: var(--dourado-claro);
 
-    font-size: 15px;
+    font-size: 13px;
 
     font-weight: 400;
 }
@@ -858,7 +864,7 @@ body {
 
     flex-wrap: wrap;
 
-    gap: 12px;
+    gap: 10px;
 }
 
 .playlist-plataformas a {
@@ -869,7 +875,7 @@ body {
         Helvetica,
         sans-serif;
 
-    font-size: 12px;
+    font-size: 11px;
 
     letter-spacing: 0.5px;
 
