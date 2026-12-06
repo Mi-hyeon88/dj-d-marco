@@ -384,7 +384,7 @@ body {
     color: var(--dourado-claro);
 
     font-size:
-        clamp(38px, 5vw, 58px);
+        clamp(30px, 4vw, 44px);
 
     font-weight: 400;
 
@@ -394,16 +394,16 @@ body {
 }
 
 .memorias-subtitulo {
-    margin: 0 auto 26px;
+    margin: 0 auto 20px;
 
     max-width: 620px;
 
     color: var(--creme);
 
     font-size:
-        clamp(15px, 1.6vw, 19px);
+        clamp(13px, 1.4vw, 16px);
 
-    line-height: 1.7;
+    line-height: 1.6;
 
     text-align: center;
 }
@@ -476,12 +476,12 @@ body {
 ========================================================= */
 
 .memorias-secao {
-    margin: 0 0 22px;
+    margin: 0 0 16px;
 
     color: var(--dourado-claro);
 
     font-size:
-        clamp(26px, 3vw, 34px);
+        clamp(21px, 2.5vw, 27px);
 
     font-weight: 400;
 
@@ -519,9 +519,9 @@ body {
     position: relative;
 
     display: flex;
-    gap: 16px;
+    gap: 12px;
 
-    padding: 16px;
+    padding: 12px;
 
     border: 1px solid rgba(201, 164, 106, 0.45);
 
@@ -566,7 +566,7 @@ body {
 
     gap: 8px;
 
-    width: 210px;
+    width: 170px;
 }
 
 .momento-midia:empty {
@@ -579,8 +579,8 @@ body {
 
     display: block;
 
-    width: 100px;
-    height: 130px;
+    width: 84px;
+    height: 110px;
 
     border: 1px solid rgba(201, 164, 106, 0.6);
 
@@ -642,7 +642,7 @@ body {
 
     color: var(--dourado-claro);
 
-    font-size: 18px;
+    font-size: 16px;
 
     font-weight: 700;
 }
@@ -660,9 +660,9 @@ body {
 
     color: var(--creme);
 
-    font-size: 15px;
+    font-size: 14px;
 
-    line-height: 1.55;
+    line-height: 1.5;
 }
 
 .momento-ver-mais {
@@ -714,7 +714,7 @@ body {
 }
 
 .musica-coluna {
-    padding: 20px 20px 8px;
+    padding: 16px 16px 6px;
 
     border: 1px solid rgba(201, 164, 106, 0.35);
 
@@ -726,11 +726,11 @@ body {
 }
 
 .musica-coluna-titulo {
-    margin: 0 0 18px;
+    margin: 0 0 14px;
 
     color: var(--dourado-claro);
 
-    font-size: 19px;
+    font-size: 16px;
 
     font-weight: 400;
 }
@@ -746,9 +746,9 @@ body {
 .musica-item {
     position: relative;
 
-    padding: 0 0 16px 22px;
+    padding: 0 0 12px 20px;
 
-    margin-bottom: 16px;
+    margin-bottom: 12px;
 
     border-bottom: 1px solid rgba(201, 164, 106, 0.18);
 }
@@ -799,7 +799,7 @@ body {
 
     color: var(--creme);
 
-    font-size: 16px;
+    font-size: 14px;
 
     line-height: 1.45;
 }
@@ -812,7 +812,7 @@ body {
 
     color: rgba(238, 228, 216, 0.65);
 
-    font-size: 13px;
+    font-size: 12px;
 
     line-height: 1.5;
 }
@@ -872,7 +872,7 @@ body {
         Helvetica,
         sans-serif;
 
-    font-size: 12px;
+    font-size: 11px;
 
     letter-spacing: 1px;
 
@@ -1057,27 +1057,27 @@ body {
     }
 
     .memorias-titulo {
-        font-size: 34px;
+        font-size: 28px;
     }
 
     .memorias-subtitulo {
-        font-size: 14px;
+        font-size: 13px;
     }
 
     .memorias-progresso {
-        margin-bottom: 34px;
+        margin-bottom: 26px;
     }
 
     .memorias-secao {
-        font-size: 25px;
+        font-size: 20px;
     }
 
     .momento-cartao {
         flex-direction: column;
 
-        gap: 12px;
+        gap: 10px;
 
-        padding: 12px;
+        padding: 10px;
     }
 
     .momento-midia {
@@ -1086,16 +1086,16 @@ body {
 
     .momento-foto,
     .momento-video {
-        width: 96px;
-        height: 124px;
+        width: 80px;
+        height: 104px;
     }
 
     .momento-nome {
-        font-size: 18px;
+        font-size: 16px;
     }
 
     .momento-descricao {
-        font-size: 15px;
+        font-size: 14px;
 
         line-height: 1.5;
     }
@@ -1107,7 +1107,7 @@ body {
     }
 
     .musica-coluna {
-        padding: 12px 10px 6px;
+        padding: 10px 8px 4px;
 
         min-width: 0;
     }
