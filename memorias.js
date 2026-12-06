@@ -372,7 +372,10 @@ document.addEventListener("DOMContentLoaded", () => {
                 "프로젝트 기획",
 
             assinatura2:
-                "ADM DA @FANPAGE_D.MARCOEFFECT"
+                "ADM DA @FANPAGE_D.MARCOEFFECT",
+
+            dicaSom:
+                "소리가 안 나면 영상 속 스피커 아이콘을 눌러주세요."
         },
 
 
@@ -416,6 +419,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
             progressoTodos:
                 "Você viu todos os momentos ✦",
+
+            dicaSom:
+                "Sem som? Toque no ícone de alto-falante no vídeo.",
 
             verMais:
                 "ver mais",
@@ -486,6 +492,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
             progressoTodos:
                 "You've seen all the moments ✦",
+
+            dicaSom:
+                "No sound? Tap the speaker icon on the video.",
 
             verMais:
                 "see more",
@@ -921,6 +930,7 @@ document.addEventListener("DOMContentLoaded", () => {
     let galeriaModal = null;
     let galeriaConteudo = null;
     let galeriaContador = null;
+    let galeriaDicaSom = null;
     let galeriaSetaAnt = null;
     let galeriaSetaProx = null;
     let galeriaMidia = [];
@@ -967,11 +977,15 @@ document.addEventListener("DOMContentLoaded", () => {
         galeriaContador = document.createElement("div");
         galeriaContador.className = "galeria-contador";
 
+        galeriaDicaSom = document.createElement("div");
+        galeriaDicaSom.className = "galeria-dica-som";
+
         caixa.appendChild(fechar);
         caixa.appendChild(galeriaConteudo);
         caixa.appendChild(galeriaSetaAnt);
         caixa.appendChild(galeriaSetaProx);
         caixa.appendChild(galeriaContador);
+        caixa.appendChild(galeriaDicaSom);
         galeriaModal.appendChild(caixa);
 
         galeriaModal.addEventListener("click", evento => {
@@ -1032,6 +1046,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
         galeriaContador.textContent =
             (galeriaIndice + 1) + " de " + galeriaMidia.length;
+
+        if (galeriaDicaSom) {
+            const ehVideo = item.tipo !== "foto";
+            galeriaDicaSom.style.display = ehVideo ? "" : "none";
+            if (ehVideo) {
+                const t = traducoes[idiomaAtual];
+                galeriaDicaSom.textContent = t?.dicaSom || "";
+            }
+        }
 
         const varios = galeriaMidia.length > 1;
         galeriaSetaAnt.style.display = varios ? "" : "none";

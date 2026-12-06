@@ -1359,6 +1359,14 @@ button.momento-video {
     right: -8px;
 }
 
+.galeria-dica-som {
+    margin-top: 8px;
+    text-align: center;
+    font-size: 11px;
+    color: var(--dourado);
+    opacity: 0.85;
+}
+
 .galeria-contador {
     margin-top: 12px;
 
