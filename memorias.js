@@ -714,7 +714,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 "https://drive.google.com/file/d/" +
                 item.id + "/preview";
             frame.setAttribute("allowfullscreen", "");
-            frame.setAttribute("allow", "autoplay; fullscreen");
+            frame.setAttribute("allow", "fullscreen");
             galeriaConteudo.appendChild(frame);
         }
 
