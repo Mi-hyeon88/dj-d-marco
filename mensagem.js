@@ -91,6 +91,29 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let indiceCoordenadasGlobo = {};
 
+
+    /* Países fixos (fallback): os marcadores do globo aparecem
+       imediatamente, mesmo antes das APIs responderem.
+       A API atualiza os dados depois. */
+    const COORDENADAS_FIXAS = [
+        { name: "Brazil", lat: -10, lng: -55 },
+        { name: "Argentina", lat: -34, lng: -64 },
+        { name: "Poland", lat: 52, lng: 20 },
+        { name: "Philippines", lat: 13, lng: 122 },
+        { name: "Germany", lat: 51, lng: 9 },
+        { name: "Colombia", lat: 4, lng: -72 }
+    ];
+
+    /* Quantidade de mensagens por país (fallback). */
+    const PAISES_FIXOS = {
+        brasil: 16,
+        argentina: 2,
+        polonia: 1,
+        colombia: 1,
+        filipinas: 1,
+        alemanha: 1
+    };
+
     let intervaloFada = null;
 
     let frameFada = 0;
@@ -1440,8 +1463,16 @@ Nunca deixe de ser você mesmo!`
         listaPaises.innerHTML = "";
 
 
-        const grupos =
+        let grupos =
             agruparPaises();
+
+        /* Sem dados da API ainda: usa os países fixos. */
+        if (Object.keys(grupos).length === 0) {
+            grupos = {};
+            Object.keys(PAISES_FIXOS).forEach(chave => {
+                grupos[chave] = new Array(PAISES_FIXOS[chave]).fill({});
+            });
+        }
 
 
         const paises =
@@ -3462,7 +3493,19 @@ function animarFada() {
     );
 
 
+    /* Coordenadas fixas: o globo já sabe onde colocar os países. */
+    COORDENADAS_FIXAS.forEach(item => {
+        indiceCoordenadasGlobo[chavePais(item.name)] = {
+            lat: item.lat,
+            lng: item.lng
+        };
+    });
+
+
     criarGlobo();
+
+    /* Marcadores imediatos (dados fixos); a API atualiza depois. */
+    atualizarPontosGlobo();
 
 
     carregarMensagens();
