@@ -603,6 +603,78 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     /* =====================================================
+       PLAYER DE VIDEO (embutido)
+    ====================================================== */
+
+    /* URL direta do arquivo no Drive (qualidade original).
+       O dominio usercontent serve o video mesmo acima de
+       100 MB, onde o link comum cai na pagina de aviso. */
+    function urlVideoDrive(id) {
+        return "https://drive.usercontent.google.com/download?id=" +
+            id + "&export=download&confirm=t";
+    }
+
+    let videoModal = null;
+    let videoEl = null;
+
+    function criarVideoModal() {
+        videoModal = document.createElement("div");
+        videoModal.className = "video-modal";
+        videoModal.setAttribute("aria-hidden", "true");
+
+        const caixa = document.createElement("div");
+        caixa.className = "video-modal-caixa";
+
+        const fechar = document.createElement("button");
+        fechar.type = "button";
+        fechar.className = "video-modal-fechar";
+        fechar.textContent = "\u2715";
+        fechar.setAttribute("aria-label", "Fechar vídeo");
+        fechar.addEventListener("click", fecharVideoModal);
+
+        videoEl = document.createElement("video");
+        videoEl.className = "video-modal-player";
+        videoEl.controls = true;
+        videoEl.playsInline = true;
+        videoEl.preload = "metadata";
+
+        caixa.appendChild(fechar);
+        caixa.appendChild(videoEl);
+        videoModal.appendChild(caixa);
+
+        videoModal.addEventListener("click", evento => {
+            if (evento.target === videoModal) fecharVideoModal();
+        });
+
+        document.addEventListener("keydown", evento => {
+            if (evento.key === "Escape" && videoModal.classList.contains("aberto")) {
+                fecharVideoModal();
+            }
+        });
+
+        document.body.appendChild(videoModal);
+    }
+
+    function abrirVideoModal(id, momentoId, cartao) {
+        if (!videoModal) criarVideoModal();
+        videoEl.src = urlVideoDrive(id);
+        videoModal.classList.add("aberto");
+        videoModal.setAttribute("aria-hidden", "false");
+        videoEl.play();
+        if (momentoId) marcarMomentoVisto(momentoId, cartao);
+    }
+
+    function fecharVideoModal() {
+        if (!videoModal) return;
+        videoEl.pause();
+        videoEl.removeAttribute("src");
+        videoEl.load();
+        videoModal.classList.remove("aberto");
+        videoModal.setAttribute("aria-hidden", "true");
+    }
+
+
+    /* =====================================================
        PROGRESSO
     ====================================================== */
 
@@ -757,6 +829,50 @@ document.addEventListener("DOMContentLoaded", () => {
                 "https://drive.google.com/file/d/" +
                 item.id + "/view";
 
+            /* Video brasileiro: toca direto na pagina
+               (player embutido), sem abrir o Drive. */
+            if (item.tipo === "video" && !internacional) {
+
+                const botao = document.createElement("button");
+
+                botao.type = "button";
+
+                botao.className = "momento-video";
+
+                const img = document.createElement("img");
+
+                img.src =
+                    "https://drive.google.com/thumbnail?id=" +
+                    item.id + "&sz=w800";
+
+                img.alt = "";
+
+                img.loading = "lazy";
+
+                botao.appendChild(img);
+
+                const icone = document.createElement("span");
+
+                icone.className = "momento-video-icone";
+
+                icone.textContent = "\u25b6";
+
+                botao.appendChild(icone);
+
+                botao.addEventListener("click", evento => {
+
+                    evento.stopPropagation();
+
+                    abrirVideoModal(item.id, momento.id, cartao);
+
+                });
+
+                midia.appendChild(botao);
+
+                return;
+
+            }
+
             const link = document.createElement("a");
 
             link.href = urlArquivo;
@@ -813,7 +929,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 link.appendChild(img);
 
-            } else if (internacional) {
+            } else {
 
                 /* Arquivos internacionais ainda sem
                    miniatura confirmada: tile com play. */
@@ -824,31 +940,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 icone.className = "momento-video-sem-foto";
 
-                icone.textContent = "▶";
-
-                link.appendChild(icone);
-
-            } else {
-
-                link.className = "momento-video";
-
-                const img = document.createElement("img");
-
-                img.src =
-                    "https://drive.google.com/thumbnail?id=" +
-                    item.id + "&sz=w800";
-
-                img.alt = "";
-
-                img.loading = "lazy";
-
-                link.appendChild(img);
-
-                const icone = document.createElement("span");
-
-                icone.className = "momento-video-icone";
-
-                icone.textContent = "▶";
+                icone.textContent = "\u25b6";
 
                 link.appendChild(icone);
 
