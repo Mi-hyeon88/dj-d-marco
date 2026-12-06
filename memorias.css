@@ -1087,7 +1087,15 @@ body {
 }
 
 
-/* ---------- PLAYER DE VIDEO (modal embutido) ---------- */
+/* ---------- GALERIA DE MIDIA (fotos e videos) ---------- */
+
+button.momento-foto {
+    padding: 0;
+
+    font: inherit;
+
+    cursor: pointer;
+}
 
 button.momento-video {
     padding: 0;
@@ -1097,7 +1105,7 @@ button.momento-video {
     cursor: pointer;
 }
 
-.video-modal {
+.galeria-modal {
     position: fixed;
 
     inset: 0;
@@ -1114,34 +1122,61 @@ button.momento-video {
     background: rgba(0, 0, 0, 0.88);
 }
 
-.video-modal.aberto {
+.galeria-modal.aberto {
     display: flex;
 }
 
-.video-modal-caixa {
+.galeria-caixa {
     position: relative;
 
     width: min(92vw, 900px);
 }
 
-.video-modal-player {
-    display: block;
+.galeria-conteudo {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
 
     width: 100%;
-    max-height: 78vh;
+    height: min(75vh, 650px);
 
     background: #000;
 
     border: 1px solid rgba(201, 164, 106, 0.6);
 
     border-radius: 8px;
+
+    overflow: hidden;
 }
 
-.video-modal-fechar {
+.galeria-foto {
+    display: block;
+
+    max-width: 100%;
+    max-height: 100%;
+
+    object-fit: contain;
+}
+
+.galeria-video {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    border: none;
+
+    background: #000;
+}
+
+.galeria-fechar {
     position: absolute;
 
     top: -14px;
     right: -14px;
+
+    z-index: 2;
 
     width: 36px;
     height: 36px;
@@ -1164,4 +1199,56 @@ button.momento-video {
     font-size: 17px;
 
     cursor: pointer;
+}
+
+.galeria-seta {
+    position: absolute;
+
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    z-index: 2;
+
+    width: 40px;
+    height: 64px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+
+    color: var(--dourado);
+
+    background: rgba(0, 0, 0, 0.55);
+
+    border: 1px solid rgba(201, 164, 106, 0.5);
+
+    border-radius: 8px;
+
+    font-size: 30px;
+    line-height: 1;
+
+    cursor: pointer;
+}
+
+.galeria-anterior {
+    left: -8px;
+}
+
+.galeria-proximo {
+    right: -8px;
+}
+
+.galeria-contador {
+    margin-top: 12px;
+
+    text-align: center;
+
+    color: var(--dourado-claro);
+
+    font-size: 13px;
+    letter-spacing: 0.08em;
 }

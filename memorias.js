@@ -603,74 +603,153 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     /* =====================================================
-       PLAYER DE VIDEO (embutido)
+       GALERIA DE MIDIA (fotos e videos, com swipe)
     ====================================================== */
 
-    /* URL direta do arquivo no Drive (qualidade original).
-       O dominio usercontent serve o video mesmo acima de
-       100 MB, onde o link comum cai na pagina de aviso. */
-    function urlVideoDrive(id) {
-        return "https://drive.usercontent.google.com/download?id=" +
-            id + "&export=download&confirm=t";
-    }
+    let galeriaModal = null;
+    let galeriaConteudo = null;
+    let galeriaContador = null;
+    let galeriaSetaAnt = null;
+    let galeriaSetaProx = null;
+    let galeriaMidia = [];
+    let galeriaIndice = 0;
 
-    let videoModal = null;
-    let videoEl = null;
-
-    function criarVideoModal() {
-        videoModal = document.createElement("div");
-        videoModal.className = "video-modal";
-        videoModal.setAttribute("aria-hidden", "true");
+    function criarGaleria() {
+        galeriaModal = document.createElement("div");
+        galeriaModal.className = "galeria-modal";
+        galeriaModal.setAttribute("aria-hidden", "true");
 
         const caixa = document.createElement("div");
-        caixa.className = "video-modal-caixa";
+        caixa.className = "galeria-caixa";
 
         const fechar = document.createElement("button");
         fechar.type = "button";
-        fechar.className = "video-modal-fechar";
+        fechar.className = "galeria-fechar";
         fechar.textContent = "\u2715";
-        fechar.setAttribute("aria-label", "Fechar vídeo");
-        fechar.addEventListener("click", fecharVideoModal);
+        fechar.setAttribute("aria-label", "Fechar");
+        fechar.addEventListener("click", fecharGaleria);
 
-        videoEl = document.createElement("video");
-        videoEl.className = "video-modal-player";
-        videoEl.controls = true;
-        videoEl.playsInline = true;
-        videoEl.preload = "metadata";
+        galeriaConteudo = document.createElement("div");
+        galeriaConteudo.className = "galeria-conteudo";
+
+        galeriaSetaAnt = document.createElement("button");
+        galeriaSetaAnt.type = "button";
+        galeriaSetaAnt.className = "galeria-seta galeria-anterior";
+        galeriaSetaAnt.textContent = "\u2039";
+        galeriaSetaAnt.setAttribute("aria-label", "Anterior");
+        galeriaSetaAnt.addEventListener("click", evento => {
+            evento.stopPropagation();
+            navegarGaleria(-1);
+        });
+
+        galeriaSetaProx = document.createElement("button");
+        galeriaSetaProx.type = "button";
+        galeriaSetaProx.className = "galeria-seta galeria-proximo";
+        galeriaSetaProx.textContent = "\u203a";
+        galeriaSetaProx.setAttribute("aria-label", "Pr\u00f3ximo");
+        galeriaSetaProx.addEventListener("click", evento => {
+            evento.stopPropagation();
+            navegarGaleria(1);
+        });
+
+        galeriaContador = document.createElement("div");
+        galeriaContador.className = "galeria-contador";
 
         caixa.appendChild(fechar);
-        caixa.appendChild(videoEl);
-        videoModal.appendChild(caixa);
+        caixa.appendChild(galeriaConteudo);
+        caixa.appendChild(galeriaSetaAnt);
+        caixa.appendChild(galeriaSetaProx);
+        caixa.appendChild(galeriaContador);
+        galeriaModal.appendChild(caixa);
 
-        videoModal.addEventListener("click", evento => {
-            if (evento.target === videoModal) fecharVideoModal();
+        galeriaModal.addEventListener("click", evento => {
+            if (evento.target === galeriaModal) fecharGaleria();
         });
 
         document.addEventListener("keydown", evento => {
-            if (evento.key === "Escape" && videoModal.classList.contains("aberto")) {
-                fecharVideoModal();
-            }
+            if (!galeriaModal.classList.contains("aberto")) return;
+            if (evento.key === "Escape") fecharGaleria();
+            if (evento.key === "ArrowLeft") navegarGaleria(-1);
+            if (evento.key === "ArrowRight") navegarGaleria(1);
         });
 
-        document.body.appendChild(videoModal);
+        /* Arrastar para o lado (fotos). Nos videos, o toque
+           fica com o player do Drive; use as setas. */
+        let toqueX = null;
+        const comecarToque = evento => {
+            toqueX = evento.touches[0].clientX;
+        };
+        const terminarToque = evento => {
+            if (toqueX === null) return;
+            const dx = evento.changedTouches[0].clientX - toqueX;
+            if (Math.abs(dx) > 40) navegarGaleria(dx < 0 ? 1 : -1);
+            toqueX = null;
+        };
+        galeriaConteudo.addEventListener("touchstart", comecarToque, { passive: true });
+        galeriaConteudo.addEventListener("touchend", terminarToque, { passive: true });
+
+        document.body.appendChild(galeriaModal);
     }
 
-    function abrirVideoModal(id, momentoId, cartao) {
-        if (!videoModal) criarVideoModal();
-        videoEl.src = urlVideoDrive(id);
-        videoModal.classList.add("aberto");
-        videoModal.setAttribute("aria-hidden", "false");
-        videoEl.play();
+    function mostrarItemGaleria() {
+        galeriaConteudo.innerHTML = "";
+        const item = galeriaMidia[galeriaIndice];
+        if (!item) return;
+
+        if (item.tipo === "foto") {
+            const img = document.createElement("img");
+            img.className = "galeria-foto";
+            const local = FOTOS_LOCAIS[item.id];
+            img.src = local ||
+                ("https://drive.google.com/thumbnail?id=" +
+                    item.id + "&sz=w1600");
+            img.alt = "";
+            galeriaConteudo.appendChild(img);
+        } else {
+            /* Video: player do Drive embutido (reproduz .mov
+               e .mp4 em qualidade original, sem sair do site). */
+            const frame = document.createElement("iframe");
+            frame.className = "galeria-video";
+            frame.src =
+                "https://drive.google.com/file/d/" +
+                item.id + "/preview";
+            frame.setAttribute("allowfullscreen", "");
+            frame.setAttribute("allow", "autoplay; fullscreen");
+            galeriaConteudo.appendChild(frame);
+        }
+
+        galeriaContador.textContent =
+            (galeriaIndice + 1) + " de " + galeriaMidia.length;
+
+        const varios = galeriaMidia.length > 1;
+        galeriaSetaAnt.style.display = varios ? "" : "none";
+        galeriaSetaProx.style.display = varios ? "" : "none";
+        galeriaContador.style.display = varios ? "" : "none";
+    }
+
+    function navegarGaleria(delta) {
+        if (galeriaMidia.length <= 1) return;
+        galeriaIndice =
+            (galeriaIndice + delta + galeriaMidia.length) %
+            galeriaMidia.length;
+        mostrarItemGaleria();
+    }
+
+    function abrirGaleria(midia, indice, momentoId, cartao) {
+        if (!galeriaModal) criarGaleria();
+        galeriaMidia = midia;
+        galeriaIndice = indice;
+        mostrarItemGaleria();
+        galeriaModal.classList.add("aberto");
+        galeriaModal.setAttribute("aria-hidden", "false");
         if (momentoId) marcarMomentoVisto(momentoId, cartao);
     }
 
-    function fecharVideoModal() {
-        if (!videoModal) return;
-        videoEl.pause();
-        videoEl.removeAttribute("src");
-        videoEl.load();
-        videoModal.classList.remove("aberto");
-        videoModal.setAttribute("aria-hidden", "true");
+    function fecharGaleria() {
+        if (!galeriaModal) return;
+        galeriaConteudo.innerHTML = "";
+        galeriaModal.classList.remove("aberto");
+        galeriaModal.setAttribute("aria-hidden", "true");
     }
 
 
@@ -823,47 +902,79 @@ document.addEventListener("DOMContentLoaded", () => {
         const internacional =
             momento.id.indexOf("int-") === 0;
 
-        momento.midia.forEach(item => {
+        momento.midia.forEach((item, indiceItem) => {
 
             const urlArquivo =
                 "https://drive.google.com/file/d/" +
                 item.id + "/view";
 
-            /* Video brasileiro: toca direto na pagina
-               (player embutido), sem abrir o Drive. */
-            if (item.tipo === "video" && !internacional) {
+            /* Foto ou video brasileiro: abre a galeria do
+               momento (arrastar para o lado troca a midia). */
+            if (item.tipo === "foto" || !internacional) {
 
                 const botao = document.createElement("button");
 
                 botao.type = "button";
 
-                botao.className = "momento-video";
+                botao.className = item.tipo === "foto"
+                    ? "momento-foto"
+                    : "momento-video";
 
-                const img = document.createElement("img");
+                if (item.tipo === "foto") {
 
-                img.src =
-                    "https://drive.google.com/thumbnail?id=" +
-                    item.id + "&sz=w800";
+                    const img = document.createElement("img");
 
-                img.alt = "";
+                    const fotoLocal = FOTOS_LOCAIS[item.id];
 
-                img.loading = "lazy";
+                    if (fotoLocal) {
 
-                botao.appendChild(img);
+                        img.src = fotoLocal;
 
-                const icone = document.createElement("span");
+                    } else {
 
-                icone.className = "momento-video-icone";
+                        img.src =
+                            "https://drive.google.com/thumbnail?id=" +
+                            item.id + "&sz=w800";
 
-                icone.textContent = "\u25b6";
+                    }
 
-                botao.appendChild(icone);
+                    img.alt = "";
+
+                    img.loading = "lazy";
+
+                    botao.appendChild(img);
+
+                } else {
+
+                    const img = document.createElement("img");
+
+                    img.src =
+                        "https://drive.google.com/thumbnail?id=" +
+                        item.id + "&sz=w800";
+
+                    img.alt = "";
+
+                    img.loading = "lazy";
+
+                    botao.appendChild(img);
+
+                    const icone = document.createElement("span");
+
+                    icone.className = "momento-video-icone";
+
+                    icone.textContent = "\u25b6";
+
+                    botao.appendChild(icone);
+
+                }
 
                 botao.addEventListener("click", evento => {
 
                     evento.stopPropagation();
 
-                    abrirVideoModal(item.id, momento.id, cartao);
+                    abrirGaleria(
+                        momento.midia, indiceItem, momento.id, cartao
+                    );
 
                 });
 
@@ -873,6 +984,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
             }
 
+            /* Arquivos internacionais ainda sem
+               miniatura confirmada: tile com play. */
             const link = document.createElement("a");
 
             link.href = urlArquivo;
@@ -880,6 +993,8 @@ document.addEventListener("DOMContentLoaded", () => {
             link.target = "_blank";
 
             link.rel = "noopener";
+
+            link.className = "momento-video";
 
             link.addEventListener("click", evento => {
 
@@ -889,62 +1004,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
             });
 
+            const icone = document.createElement("span");
 
-            if (item.tipo === "foto") {
+            icone.className = "momento-video-sem-foto";
 
-                link.className = "momento-foto";
+            icone.textContent = "\u25b6";
 
-                const img = document.createElement("img");
-
-                const fotoLocal = FOTOS_LOCAIS[item.id];
-
-                if (fotoLocal) {
-
-                    /* Foto hospedada no site, qualidade original. */
-                    img.src = fotoLocal;
-
-                    link.href = fotoLocal;
-
-                    /* Se o arquivo ainda nao estiver no repo,
-                       volta para a miniatura do Drive. */
-                    img.onerror = () => {
-                        img.onerror = null;
-                        img.src =
-                            "https://drive.google.com/thumbnail?id=" +
-                            item.id + "&sz=w800";
-                        link.href = urlArquivo;
-                    };
-
-                } else {
-
-                    img.src =
-                        "https://drive.google.com/thumbnail?id=" +
-                        item.id + "&sz=w800";
-
-                }
-
-                img.alt = "";
-
-                img.loading = "lazy";
-
-                link.appendChild(img);
-
-            } else {
-
-                /* Arquivos internacionais ainda sem
-                   miniatura confirmada: tile com play. */
-
-                link.className = "momento-video";
-
-                const icone = document.createElement("span");
-
-                icone.className = "momento-video-sem-foto";
-
-                icone.textContent = "\u25b6";
-
-                link.appendChild(icone);
-
-            }
+            link.appendChild(icone);
 
             midia.appendChild(link);
 
