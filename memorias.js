@@ -1029,7 +1029,12 @@ document.addEventListener("DOMContentLoaded", () => {
             galeriaConteudo.appendChild(img);
         } else {
             /* Video: player do Drive embutido (reproduz .mov
-               e .mp4 em qualidade original, sem sair do site). */
+               e .mp4 em qualidade original, sem sair do site).
+               Pausa a música do site para não misturar os sons. */
+            if (typeof window.pausarMusicaSite === "function") {
+                window.pausarMusicaSite();
+            }
+
             const frame = document.createElement("iframe");
             frame.className = "galeria-video";
             frame.src =
