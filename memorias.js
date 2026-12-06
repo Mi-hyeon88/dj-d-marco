@@ -41,7 +41,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const MUSICAS_LIMPAS = {
     "lembra-br-karoool": {
         "titulo": "Todas que ele tocou como DJ no dia",
-        "youtube": null
+        "youtube": null,
+        "semMusica": true
     },
     "lembra-br-mandy-cunha": {
         "titulo": "Eternal Sunshine — Ateez",
@@ -119,7 +120,8 @@ document.addEventListener("DOMContentLoaded", () => {
     },
     "lembra-int-rominacantero200": {
         "titulo": "Cuando escucho pop me recuerdan",
-        "youtube": null
+        "youtube": null,
+        "semMusica": true
     },
     "indica-br-aline-lee": {
         "titulo": "Janeiro — Não Ao Futebol Moderno",
@@ -1485,45 +1487,49 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
 
-            const plataformas =
-                document.createElement("div");
+            /* Sem música específica: só a mensagem da fã,
+               sem links de plataforma. */
+            if (!(limpa && limpa.semMusica)) {
+                const plataformas =
+                    document.createElement("div");
 
-            plataformas.className = "musica-plataformas";
+                plataformas.className = "musica-plataformas";
 
-            [
-                ["apple", "Apple Music"],
-                ["spotify", "Spotify"],
-                ["youtube", "YouTube"]
-            ].forEach(([plataforma, rotulo]) => {
+                [
+                    ["apple", "Apple Music"],
+                    ["spotify", "Spotify"],
+                    ["youtube", "YouTube"]
+                ].forEach(([plataforma, rotulo]) => {
 
-                const link = document.createElement("a");
+                    const link = document.createElement("a");
 
-                link.href =
-                    urlPlataforma(plataforma, titulo, youtubeId);
+                    link.href =
+                        urlPlataforma(plataforma, titulo, youtubeId);
 
-                link.target = "_blank";
+                    link.target = "_blank";
 
-                link.rel = "noopener";
+                    link.rel = "noopener";
 
-                link.textContent = rotulo;
+                    link.textContent = rotulo;
 
-                link.addEventListener("click", () => {
+                    link.addEventListener("click", () => {
 
-                    if (musicasVistas.has(chave)) return;
+                        if (musicasVistas.has(chave)) return;
 
-                    musicasVistas.add(chave);
+                        musicasVistas.add(chave);
 
-                    salvarVistos(CHAVE_MUSICAS, musicasVistas);
+                        salvarVistos(CHAVE_MUSICAS, musicasVistas);
 
-                    item.classList.add("visto");
+                        item.classList.add("visto");
+
+                    });
+
+                    plataformas.appendChild(link);
 
                 });
 
-                plataformas.appendChild(link);
-
-            });
-
-            item.appendChild(plataformas);
+                item.appendChild(plataformas);
+            }
 
 
             const quem = document.createElement("span");
