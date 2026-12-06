@@ -3194,8 +3194,16 @@ function animarFada() {
         }
 
 
-        const grupos =
+        let grupos =
             agruparPaises();
+
+        /* Sem dados da API ainda: usa os países fixos. */
+        if (Object.keys(grupos).length === 0) {
+            grupos = {};
+            Object.keys(PAISES_FIXOS).forEach(chave => {
+                grupos[chave] = new Array(PAISES_FIXOS[chave]).fill({});
+            });
+        }
 
 
         const pontos = [];
