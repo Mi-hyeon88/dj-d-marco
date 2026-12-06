@@ -280,6 +280,15 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 
+    /* Momento sem texto e sem midia (ex.: Maia):
+       nao aparece na lista de Momentos. */
+    function temConteudoMomento(momento) {
+        const texto = (textoMomento(momento) || "").trim();
+        return texto !== "" ||
+            (momento.midia && momento.midia.length > 0);
+    }
+
+
     const itensMomentos = [];
 
 
@@ -774,9 +783,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function atualizarProgresso() {
 
-        const total = MOMENTOS.length;
+        const visiveis = MOMENTOS.filter(temConteudoMomento);
 
-        const vistos = MOMENTOS.filter(
+        const total = visiveis.length;
+
+        const vistos = visiveis.filter(
             momento => momentosVistos.has(momento.id)
         ).length;
 
@@ -882,6 +893,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     MOMENTOS.forEach(momento => {
+
+        if (!temConteudoMomento(momento)) return;
 
         const cartao = document.createElement("article");
 
