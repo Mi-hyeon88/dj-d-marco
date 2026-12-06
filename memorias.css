@@ -823,6 +823,65 @@ body {
     text-decoration: underline;
 }
 
+/* Playlists (links para ouvir as músicas). */
+
+.playlists-lista {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 14px;
+}
+
+.playlist-item {
+    padding: 14px;
+
+    border: 1px solid rgba(201, 164, 106, 0.35);
+
+    border-radius: 14px;
+
+    background: rgba(3, 3, 3, 0.55);
+}
+
+.playlist-titulo {
+    margin: 0 0 10px;
+
+    color: var(--dourado-claro);
+
+    font-size: 15px;
+
+    font-weight: 400;
+}
+
+.playlist-plataformas {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+}
+
+.playlist-plataformas a {
+    color: var(--dourado);
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    font-size: 12px;
+
+    letter-spacing: 0.5px;
+
+    text-decoration: none;
+}
+
+.playlist-plataformas a:hover {
+    color: var(--dourado-claro);
+
+    text-decoration: underline;
+}
+
 .musica-paginacao {
     display: flex;
 

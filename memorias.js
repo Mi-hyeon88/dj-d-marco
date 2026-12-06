@@ -335,6 +335,9 @@ document.addEventListener("DOMContentLoaded", () => {
             musicasIndicadas:
                 "당신에게 추천하는 노래",
 
+            playlists:
+                "플레이리스트",
+
             musicaAnterior:
                 "‹ 이전",
 
@@ -408,6 +411,9 @@ document.addEventListener("DOMContentLoaded", () => {
             musicasIndicadas:
                 "Músicas que indico para você",
 
+            playlists:
+                "Playlists",
+
             musicaAnterior:
                 "‹ Anterior",
 
@@ -480,6 +486,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
             musicasIndicadas:
                 "Songs I recommend for you",
+
+            playlists:
+                "Playlists",
 
             musicaAnterior:
                 "‹ Previous",
