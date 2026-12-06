@@ -33,6 +33,206 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     /* =====================================================
+       MÚSICAS — título limpo, nota traduzida, YouTube direto
+       Chave: "lembra-<id>" ou "indica-<id>".
+       youtube: id do vídeo (abre direto); null = busca.
+    ====================================================== */
+
+    const MUSICAS_LIMPAS = {
+    "lembra-br-karoool": {
+        "titulo": "Todas que ele tocou como DJ no dia",
+        "youtube": null
+    },
+    "lembra-br-mandy-cunha": {
+        "titulo": "Eternal Sunshine — Ateez",
+        "nota": {
+            "pt": "(Momentos felizes e de conversar sobre coisas boas)",
+            "en": "(Happy and talk about good moments)",
+            "ko": "(행복하고 좋은 순간들에 대해 이야기해요)"
+        },
+        "youtube": "WJgTnDAmJHc"
+    },
+    "lembra-br-taina": {
+        "titulo": "We Like 2 Party — BIGBANG",
+        "youtube": "oFmfi1vM7co"
+    },
+    "lembra-br-emilly": {
+        "titulo": "Beauty and a Beat — Justin Bieber feat. Nicki Minaj",
+        "nota": {
+            "pt": "Essa é a nossa música. Tocava na nossa primeira interação.",
+            "en": "This is our song. It was playing during our first interaction.",
+            "ko": "이건 우리 노래예요. 처음 만났을 때 흘러나오던 노래예요."
+        },
+        "youtube": "Ys7-6_t7OEQ"
+    },
+    "lembra-br-moura-natana": {
+        "titulo": "We Like 2 Party — BIGBANG",
+        "youtube": "oFmfi1vM7co"
+    },
+    "lembra-br-cacau": {
+        "titulo": "We Like 2 Party — BIGBANG",
+        "youtube": "oFmfi1vM7co"
+    },
+    "lembra-br-cissa": {
+        "titulo": "September — Earth, Wind & Fire (1978)",
+        "youtube": "Gs069dndIYk"
+    },
+    "lembra-br-shirley": {
+        "titulo": "Fuck It All",
+        "youtube": "wbkUoxBqRbQ"
+    },
+    "lembra-br-aninha": {
+        "titulo": "Chachachá — Jósean Log",
+        "youtube": "bBbTuxV0RqA"
+    },
+    "lembra-br-silvinha": {
+        "titulo": "Daechwita — Agust D (com El Capitxn)",
+        "youtube": "qGjAWJ2zWWI"
+    },
+    "lembra-br-larihmartins": {
+        "titulo": "Bang Bang Bang — BIGBANG",
+        "youtube": "2ips2mM7Zqw"
+    },
+    "lembra-br-monique-resende": {
+        "titulo": "Fucked Up",
+        "youtube": null
+    },
+    "lembra-br-maia": {
+        "titulo": "Go! — Cortis",
+        "youtube": "WXS-o57VJ5w"
+    },
+    "lembra-br-malex": {
+        "titulo": "We Like 2 Party — BIGBANG",
+        "youtube": "oFmfi1vM7co"
+    },
+    "lembra-br-bianca-m": {
+        "titulo": "We Like 2 Party — BIGBANG",
+        "youtube": "oFmfi1vM7co"
+    },
+    "lembra-int-ally": {
+        "titulo": "Heartbreak Girl — 5 Seconds of Summer",
+        "youtube": "RLLEB4Ac3Hg"
+    },
+    "lembra-int-wings-of-capitxn": {
+        "titulo": "Bad Boy — BIGBANG",
+        "youtube": "1qnV55LUFVM"
+    },
+    "lembra-int-rominacantero200": {
+        "titulo": "Cuando escucho pop me recuerdan",
+        "youtube": null
+    },
+    "indica-br-aline-lee": {
+        "titulo": "Janeiro — Não Ao Futebol Moderno",
+        "youtube": "ou3oUoqlfVo"
+    },
+    "indica-br-karoool": {
+        "titulo": "Dimple — BTS",
+        "youtube": "BGQveM9aiBM"
+    },
+    "indica-br-mandy-cunha": {
+        "titulo": "Enough — Ateez",
+        "nota": {
+            "pt": "(Lembre-se de que sempre estarei aqui por você)",
+            "en": "(Remember that I will always be here for you)",
+            "ko": "(내가 항상 네 곁에 있을 거라는 걸 기억해)"
+        },
+        "youtube": "7fg1n7KCnJg"
+    },
+    "indica-br-taina": {
+        "titulo": "Love Myself — BTS",
+        "nota": {
+            "pt": "Que essa música sempre te lembre com carinho de se amar, se cuidar e nunca esquecer o quanto você é precioso.",
+            "en": "I hope this song always gently reminds you to love yourself, take care of yourself, and never forget how precious you are.",
+            "ko": "이 노래가 언제나 당신에게 스스로를 사랑하고, 자신을 잘 돌보며, 얼마나 소중한 사람인지를 잊지 않도록 따뜻하게 일깨워 주기를 바랍니다."
+        },
+        "youtube": "o_SYttJm0SE"
+    },
+    "indica-br-emilly": {
+        "titulo": "FXXK IT — BIGBANG",
+        "nota": {
+            "pt": "Uma das minhas músicas preferidas.",
+            "en": "One of my favorite songs.",
+            "ko": "제가 가장 좋아하는 노래 중 하나예요."
+        },
+        "youtube": "iIPH8LFYFRk"
+    },
+    "indica-br-moura-natana": {
+        "titulo": "Back To Me — The Rose",
+        "youtube": "fuzLp9gDcwY"
+    },
+    "indica-br-cacau": {
+        "titulo": "Vampiro — Matuê",
+        "youtube": "TKqa-ZXGKYA"
+    },
+    "indica-br-cissa": {
+        "titulo": "24/7, 365 — Elijah Woods",
+        "youtube": "r8EVmdyJp-M"
+    },
+    "indica-br-shirley": {
+        "titulo": "10,000 Hours — Dan + Shay, Justin Bieber",
+        "youtube": "Y2E71oe0aSM"
+    },
+    "indica-br-aninha": {
+        "titulo": "Never Lot",
+        "youtube": null
+    },
+    "indica-br-silvinha": {
+        "titulo": "Way Back Into Love",
+        "youtube": "Czv03J32ho4"
+    },
+    "indica-br-larihmartins": {
+        "titulo": "Family Affair — Mary J. Blige",
+        "nota": {
+            "pt": "Adoro a vibe dessa música, levanta até defunto.",
+            "en": "I love the vibe of this song, it gets anyone going.",
+            "ko": "이 노래 분위기 정말 좋아요, 누구든 들썩이게 해요."
+        },
+        "youtube": "znlFu_lemsU"
+    },
+    "indica-br-monique-resende": {
+        "titulo": "Sequência Feiticeira",
+        "youtube": "_zKnEm9xPWw"
+    },
+    "indica-br-maia": {
+        "titulo": "Lua — Ana Castela, Alok, Hungria",
+        "youtube": "2OutJUdvwGY"
+    },
+    "indica-br-malex": {
+        "titulo": "One — Swedish House Mafia",
+        "youtube": "PkQ5rEJaTmk"
+    },
+    "indica-br-bianca-m": {
+        "titulo": "Só Os Loucos Sabem — Charlie Brown Jr.",
+        "youtube": "JRJj4z-prvM"
+    },
+    "indica-int-marcel": {
+        "titulo": "Do or Die — DPR Arctic",
+        "youtube": "fg_VkkPlPzk"
+    },
+    "indica-int-ally": {
+        "titulo": "Lost On You — LP",
+        "youtube": "hn3wJ1_1Zsg"
+    },
+    "indica-int-wings-of-capitxn": {
+        "titulo": "I'll Be Missing You",
+        "youtube": "xFGcbMmBNlg"
+    },
+    "indica-int-deobi": {
+        "titulo": "Helium Balloon — Xdinary Heroes",
+        "youtube": "rM2y-nLCWOQ"
+    },
+    "indica-int-rominacantero200": {
+        "titulo": "RKT de la Argentina",
+        "youtube": null
+    },
+    "indica-int-sara-valiente-argentina": {
+        "titulo": "Into the Sun — BTS",
+        "youtube": "Or3qjqNlseU"
+    }
+};
+
+
+    /* =====================================================
        TRADUÇÕES
     ====================================================== */
 
@@ -370,6 +570,7 @@ document.addEventListener("DOMContentLoaded", () => {
         atualizarProgresso();
         renderizarEtiquetas();
         atualizarTextosMomentos();
+        atualizarTextosMusicas();
 
     }
 
@@ -1136,7 +1337,7 @@ document.addEventListener("DOMContentLoaded", () => {
        RENDER — MÚSICAS
     ====================================================== */
 
-    function urlPlataforma(plataforma, musica) {
+    function urlPlataforma(plataforma, musica, youtubeId) {
 
         const busca = encodeURIComponent(musica);
 
@@ -1146,6 +1347,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (plataforma === "spotify") {
             return "https://open.spotify.com/search/" + busca;
+        }
+
+        /* YouTube abre direto no vídeo quando há id. */
+        if (youtubeId) {
+            return "https://www.youtube.com/watch?v=" + youtubeId;
         }
 
         return "https://www.youtube.com/results?search_query=" + busca;
@@ -1159,6 +1365,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (!lista) return;
 
+        /* Limpa para reconstruir (troca de idioma refaz as notas). */
+        lista.innerHTML = "";
+
         let numero = 0;
 
         MOMENTOS.forEach(momento => {
@@ -1170,6 +1379,13 @@ document.addEventListener("DOMContentLoaded", () => {
             numero += 1;
 
             const chave = tipo + "-" + momento.id;
+
+            const limpa = MUSICAS_LIMPAS[chave];
+
+            /* Título limpo e compacto; sem ele, usa o texto original. */
+            const titulo = limpa ? limpa.titulo : musica;
+
+            const youtubeId = limpa ? limpa.youtube : null;
 
             const item = document.createElement("li");
 
@@ -1203,9 +1419,26 @@ document.addEventListener("DOMContentLoaded", () => {
 
             nome.className = "musica-nome";
 
-            nome.textContent = musica;
+            nome.textContent = titulo;
 
             item.appendChild(nome);
+
+
+            /* Nota da fã, no idioma selecionado. */
+            if (limpa && limpa.nota) {
+                const textoNota =
+                    limpa.nota[idiomaAtual] ||
+                    limpa.nota.en ||
+                    limpa.nota.pt ||
+                    "";
+
+                if (textoNota) {
+                    const nota = document.createElement("span");
+                    nota.className = "musica-nota";
+                    nota.textContent = textoNota;
+                    item.appendChild(nota);
+                }
+            }
 
 
             const plataformas =
@@ -1222,7 +1455,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 const link = document.createElement("a");
 
                 link.href =
-                    urlPlataforma(plataforma, musica);
+                    urlPlataforma(plataforma, titulo, youtubeId);
 
                 link.target = "_blank";
 
@@ -1262,6 +1495,22 @@ document.addEventListener("DOMContentLoaded", () => {
 
         });
 
+    }
+
+
+    /* Reconstrói as duas listas (notas seguem o idioma). */
+    function atualizarTextosMusicas() {
+        montarListaMusicas(
+            "[data-lista-lembram]",
+            "lembra",
+            "musicaLembra"
+        );
+
+        montarListaMusicas(
+            "[data-lista-indicadas]",
+            "indica",
+            "musicaIndica"
+        );
     }
 
 
