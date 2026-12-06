@@ -3291,6 +3291,13 @@ function animarFada() {
 
     function carregarMensagens() {
 
+        /* Ao tentar (de novo), esconde o aviso de erro
+           enquanto carrega; se falhar, ele reaparece. */
+        if (erro) {
+            erro.hidden = true;
+            erro.style.display = "none";
+        }
+
         const callback =
             "dmMarcoMensagens_" +
             Date.now();
@@ -3442,15 +3449,18 @@ function animarFada() {
 
         /*
          * NÃO esconder o globo.
+         * Mostrar o aviso de erro com o botão
+         * "Tentar novamente" — antes o erro era
+         * escondido aqui e nunca aparecia.
          */
 
         if (erro) {
 
             erro.hidden =
-                true;
+                false;
 
             erro.style.display =
-                "none";
+                "";
 
         }
 

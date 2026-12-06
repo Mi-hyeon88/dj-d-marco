@@ -75,11 +75,14 @@
     }
 
 
-    /* Toca a música (usado pelo autoplay e pelo ♫). */
+    /* Toca a música (usado pelo autoplay e pelo ♫).
+       Não marca tocando=true aqui: só o evento PLAYING
+       do player confirma que a música realmente começou.
+       Marcar antes disso travava o autoplay na primeira
+       visita, quando o navegador bloqueia o som. */
     function tocar() {
         if (!player || !player.playVideo) return;
         player.playVideo();
-        tocando = true;
         atualizarBotao();
     }
 
@@ -152,7 +155,10 @@
                         tocar();
 
                         var comecarNoToque = function () {
-                            if (!tocando) tocar();
+                            /* Um toque real é gesto do usuário,
+                               então o play é permitido: toca
+                               mesmo se o autoplay tinha falhado. */
+                            tocar();
                             document.removeEventListener(
                                 "pointerdown", comecarNoToque
                             );
@@ -185,6 +191,13 @@
                         tocando = false;
                     }
 
+                    atualizarBotao();
+                },
+                onError: function () {
+                    /* Autoplay bloqueado ou erro do player:
+                       marca como parado para o primeiro
+                       toque poder tentar de novo. */
+                    tocando = false;
                     atualizarBotao();
                 }
             }

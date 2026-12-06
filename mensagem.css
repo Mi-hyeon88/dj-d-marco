@@ -790,6 +790,25 @@ body {
         infinite;
 }
 
+/* Área de toque maior que a luz visível (13px é
+   pequeno demais para o dedo no celular): um alvo
+   invisível de 44px em volta da luz. O clique
+   continua chegando ao marcador. */
+.globo-luz::before {
+    content: "";
+
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    width: 44px;
+    height: 44px;
+
+    transform:
+        translate(-50%, -50%);
+}
+
 .globo-luz::after {
     content: "";
 
