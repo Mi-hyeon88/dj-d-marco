@@ -267,6 +267,12 @@ document.addEventListener("DOMContentLoaded", () => {
             musicasIndicadas:
                 "당신에게 추천하는 노래",
 
+            musicaAnterior:
+                "‹ 이전",
+
+            musicaProxima:
+                "다음 ›",
+
             progresso:
                 "추억 {total}개 중 {vistos}개 봄",
 
@@ -330,6 +336,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
             musicasIndicadas:
                 "Músicas que indico para você",
+
+            musicaAnterior:
+                "‹ Anterior",
+
+            musicaProxima:
+                "Próxima ›",
 
             progresso:
                 "{vistos} de {total} momentos vistos",
@@ -395,6 +407,12 @@ document.addEventListener("DOMContentLoaded", () => {
             musicasIndicadas:
                 "Songs I recommend for you",
 
+            musicaAnterior:
+                "‹ Previous",
+
+            musicaProxima:
+                "Next ›",
+
             progresso:
                 "{vistos} of {total} moments seen",
 
@@ -429,6 +447,14 @@ document.addEventListener("DOMContentLoaded", () => {
                 "ADM DA @FANPAGE_D.MARCOEFFECT"
         }
 
+    };
+
+
+    const POR_PAGINA_MUSICAS = 6;
+
+    const paginaMusicas = {
+        lembra: 1,
+        indica: 1
     };
 
 
@@ -1365,18 +1391,36 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (!lista) return;
 
+        /* Lista completa (ordem original) para paginar. */
+        const comMusica = MOMENTOS.filter(momento =>
+            (momento[campo] || "").trim() !== ""
+        );
+
+        const totalPaginas = Math.max(
+            1,
+            Math.ceil(comMusica.length / POR_PAGINA_MUSICAS)
+        );
+
+        let pagina = paginaMusicas[tipo] || 1;
+        pagina = Math.min(Math.max(pagina, 1), totalPaginas);
+        paginaMusicas[tipo] = pagina;
+
+        const inicio = (pagina - 1) * POR_PAGINA_MUSICAS;
+
+        const itensPagina = comMusica.slice(
+            inicio,
+            inicio + POR_PAGINA_MUSICAS
+        );
+
         /* Limpa para reconstruir (troca de idioma refaz as notas). */
         lista.innerHTML = "";
 
-        let numero = 0;
+        itensPagina.forEach((momento, indice) => {
 
-        MOMENTOS.forEach(momento => {
+            /* Numeração global (não reinicia a cada página). */
+            const numero = inicio + indice + 1;
 
             const musica = (momento[campo] || "").trim();
-
-            if (!musica) return;
-
-            numero += 1;
 
             const chave = tipo + "-" + momento.id;
 
@@ -1494,6 +1538,67 @@ document.addEventListener("DOMContentLoaded", () => {
             lista.appendChild(item);
 
         });
+
+        atualizarPaginacaoMusicas(tipo, pagina, totalPaginas);
+
+    }
+
+
+    function atualizarPaginacaoMusicas(tipo, pagina, totalPaginas) {
+
+        const rodape = document.querySelector(
+            '[data-paginacao="' + tipo + '"]'
+        );
+
+        if (!rodape) return;
+
+        rodape.innerHTML = "";
+
+        if (totalPaginas <= 1) return;
+
+        const anterior = document.createElement("button");
+
+        anterior.type = "button";
+
+        anterior.className = "musica-paginacao-botao";
+
+        anterior.textContent = t("musicaAnterior");
+
+        anterior.disabled = pagina <= 1;
+
+        anterior.addEventListener("click", () => {
+            paginaMusicas[tipo] = pagina - 1;
+            atualizarTextosMusicas();
+        });
+
+        rodape.appendChild(anterior);
+
+
+        const indicador = document.createElement("span");
+
+        indicador.className = "musica-paginacao-indicador";
+
+        indicador.textContent = pagina + " / " + totalPaginas;
+
+        rodape.appendChild(indicador);
+
+
+        const proxima = document.createElement("button");
+
+        proxima.type = "button";
+
+        proxima.className = "musica-paginacao-botao";
+
+        proxima.textContent = t("musicaProxima");
+
+        proxima.disabled = pagina >= totalPaginas;
+
+        proxima.addEventListener("click", () => {
+            paginaMusicas[tipo] = pagina + 1;
+            atualizarTextosMusicas();
+        });
+
+        rodape.appendChild(proxima);
 
     }
 
