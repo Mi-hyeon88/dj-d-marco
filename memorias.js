@@ -944,12 +944,17 @@ document.addEventListener("DOMContentLoaded", () => {
         const caixa = document.createElement("div");
         caixa.className = "galeria-caixa";
 
+        const topo = document.createElement("div");
+        topo.className = "galeria-topo";
+
         const fechar = document.createElement("button");
         fechar.type = "button";
         fechar.className = "galeria-fechar";
         fechar.textContent = "\u2715";
         fechar.setAttribute("aria-label", "Fechar");
         fechar.addEventListener("click", fecharGaleria);
+
+        topo.appendChild(fechar);
 
         galeriaConteudo = document.createElement("div");
         galeriaConteudo.className = "galeria-conteudo";
@@ -980,11 +985,15 @@ document.addEventListener("DOMContentLoaded", () => {
         galeriaDicaSom = document.createElement("div");
         galeriaDicaSom.className = "galeria-dica-som";
 
-        caixa.appendChild(fechar);
+        const nav = document.createElement("div");
+        nav.className = "galeria-nav";
+        nav.appendChild(galeriaSetaAnt);
+        nav.appendChild(galeriaContador);
+        nav.appendChild(galeriaSetaProx);
+
+        caixa.appendChild(topo);
         caixa.appendChild(galeriaConteudo);
-        caixa.appendChild(galeriaSetaAnt);
-        caixa.appendChild(galeriaSetaProx);
-        caixa.appendChild(galeriaContador);
+        caixa.appendChild(nav);
         caixa.appendChild(galeriaDicaSom);
         galeriaModal.appendChild(caixa);
 
