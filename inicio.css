@@ -54,7 +54,11 @@ body {
     background-image:
         url("cards-bg.jpg");
 
-    background-size: cover;
+    /* PC/tablet: a imagem e vertical (853x1844). Com "cover" ela
+       e cortada embaixo e a margarida some. Com "contain" a imagem
+       inteira aparece (ceu, constelacao, margarida e horizonte).
+       No celular (max-width 700px) continua "cover", que ja funciona. */
+    background-size: contain;
     background-position: center top;
     background-repeat: no-repeat;
 
