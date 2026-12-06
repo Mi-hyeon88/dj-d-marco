@@ -45,8 +45,8 @@
     quadro.setAttribute("aria-hidden", "true");
     quadro.style.cssText = [
         "position: fixed;",
-        "width: 1px;",
-        "height: 1px;",
+        "width: 320px;",
+        "height: 180px;",
         "left: -9999px;",
         "top: 0;",
         "overflow: hidden;"
@@ -57,6 +57,8 @@
     var tocando = false;
     var player = null;
     var videoAtual = 0;
+    /* A usuária tocou no ♫ antes do player ficar pronto. */
+    var querTocar = false;
 
 
     function atualizarBotao() {
@@ -69,7 +71,14 @@
 
 
     function alternar() {
-        if (!player || !player.playVideo) return;
+        /* Player ainda não pronto: guarda o pedido e
+           toca assim que ele ficar pronto. */
+        if (!player || !player.playVideo) {
+            querTocar = !querTocar;
+            tocando = querTocar;
+            atualizarBotao();
+            return;
+        }
 
         if (tocando) {
             player.pauseVideo();
@@ -100,8 +109,8 @@
 
     window.onYouTubeIframeAPIReady = function () {
         player = new YT.Player(quadro, {
-            width: "1",
-            height: "1",
+            width: "320",
+            height: "180",
             videoId: VIDEOS[0],
             playerVars: {
                 autoplay: 0,
@@ -112,6 +121,15 @@
                 rel: 0
             },
             events: {
+                onReady: function () {
+                    /* Ela já tinha tocado no ♫ antes
+                       do player ficar pronto. */
+                    if (querTocar) {
+                        player.playVideo();
+                        tocando = true;
+                        atualizarBotao();
+                    }
+                },
                 onStateChange: function (evento) {
                     /* 0 = terminou, 1 = tocando, 2 = pausado. */
                     if (evento.data === YT.PlayerState.ENDED) {
