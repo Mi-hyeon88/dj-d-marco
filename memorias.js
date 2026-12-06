@@ -92,7 +92,7 @@ document.addEventListener("DOMContentLoaded", () => {
         },
         "lembra-br-shirley": {
             "titulo": "Fuck It All",
-            "youtube": "wbkUoxBqRbQ"
+            "semMusica": true
         },
         "lembra-br-aninha": {
             "titulo": "Chachachá — Jósean Log",
