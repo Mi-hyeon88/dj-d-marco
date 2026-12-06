@@ -660,7 +660,7 @@ body {
 
     color: var(--creme);
 
-    font-size: 14px;
+    font-size: 13px;
 
     line-height: 1.5;
 }
@@ -714,7 +714,7 @@ body {
 }
 
 .musica-coluna {
-    padding: 16px 16px 6px;
+    padding: 14px 14px 4px;
 
     border: 1px solid rgba(201, 164, 106, 0.35);
 
@@ -726,11 +726,11 @@ body {
 }
 
 .musica-coluna-titulo {
-    margin: 0 0 14px;
+    margin: 0 0 10px;
 
     color: var(--dourado-claro);
 
-    font-size: 16px;
+    font-size: 15px;
 
     font-weight: 400;
 }
@@ -746,9 +746,9 @@ body {
 .musica-item {
     position: relative;
 
-    padding: 0 0 12px 20px;
+    padding: 0 0 10px 18px;
 
-    margin-bottom: 12px;
+    margin-bottom: 10px;
 
     border-bottom: 1px solid rgba(201, 164, 106, 0.18);
 }
@@ -787,7 +787,7 @@ body {
         Helvetica,
         sans-serif;
 
-    font-size: 12px;
+    font-size: 11px;
 
     letter-spacing: 1px;
 }
@@ -795,7 +795,7 @@ body {
 .musica-nome {
     display: block;
 
-    margin: 4px 0 6px;
+    margin: 3px 0 4px;
 
     color: var(--creme);
 
@@ -808,11 +808,11 @@ body {
 .musica-nota {
     display: block;
 
-    margin: 0 0 6px;
+    margin: 0 0 4px;
 
     color: rgba(238, 228, 216, 0.65);
 
-    font-size: 12px;
+    font-size: 11px;
 
     line-height: 1.5;
 }
@@ -906,7 +906,7 @@ body {
 .musica-quem {
     display: block;
 
-    margin-top: 6px;
+    margin-top: 4px;
 
     color: rgba(238, 228, 216, 0.55);
 
@@ -915,7 +915,7 @@ body {
         Helvetica,
         sans-serif;
 
-    font-size: 12px;
+    font-size: 11px;
 }
 
 
@@ -1107,13 +1107,13 @@ body {
     }
 
     .musica-coluna {
-        padding: 10px 8px 4px;
+        padding: 8px 6px 4px;
 
         min-width: 0;
     }
 
     .musica-coluna-titulo {
-        font-size: 14px;
+        font-size: 12px;
     }
 
     .musica-nota {

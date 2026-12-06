@@ -452,7 +452,7 @@ document.addEventListener("DOMContentLoaded", () => {
     };
 
 
-    const POR_PAGINA_MUSICAS = 6;
+    const POR_PAGINA_MUSICAS = 3;
 
     const paginaMusicas = {
         lembra: 1,
