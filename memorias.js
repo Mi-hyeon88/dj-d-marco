@@ -38,200 +38,266 @@ document.addEventListener("DOMContentLoaded", () => {
        youtube: id do vídeo (abre direto); null = busca.
     ====================================================== */
 
-    const MUSICAS_LIMPAS = {
-    "lembra-br-karoool": {
-        "titulo": "Todas que ele tocou como DJ no dia",
-        "youtube": null,
-        "semMusica": true
-    },
-    "lembra-br-mandy-cunha": {
-        "titulo": "Eternal Sunshine — Ateez",
-        "nota": {
-            "pt": "(Momentos felizes e de conversar sobre coisas boas)",
-            "en": "(Happy and talk about good moments)",
-            "ko": "(행복하고 좋은 순간들에 대해 이야기해요)"
+    const MUSICAS_LIMPAS =     {
+        "lembra-br-karoool": {
+            "titulo": "Todas que ele tocou como DJ no dia",
+            "youtube": null,
+            "semMusica": true
         },
-        "youtube": "WJgTnDAmJHc"
-    },
-    "lembra-br-taina": {
-        "titulo": "We Like 2 Party — BIGBANG",
-        "youtube": "oFmfi1vM7co"
-    },
-    "lembra-br-emilly": {
-        "titulo": "Beauty and a Beat — Justin Bieber feat. Nicki Minaj",
-        "nota": {
-            "pt": "Essa é a nossa música. Tocava na nossa primeira interação.",
-            "en": "This is our song. It was playing during our first interaction.",
-            "ko": "이건 우리 노래예요. 처음 만났을 때 흘러나오던 노래예요."
+        "lembra-br-mandy-cunha": {
+            "titulo": "Eternal Sunshine — Ateez",
+            "nota": {
+                "pt": "(Momentos felizes e de conversar sobre coisas boas)",
+                "en": "(Happy and talk about good moments)",
+                "ko": "(행복하고 좋은 순간들에 대해 이야기해요)"
+            },
+            "youtube": "WJgTnDAmJHc",
+            "apple": "https://music.apple.com/br/album/eternal-sunshine/1584929835?i=1584929836&uo=4",
+            "spotify": "https://open.spotify.com/track/76mWY4B10RpcuxsA4nfqp3"
         },
-        "youtube": "Ys7-6_t7OEQ"
-    },
-    "lembra-br-moura-natana": {
-        "titulo": "We Like 2 Party — BIGBANG",
-        "youtube": "oFmfi1vM7co"
-    },
-    "lembra-br-cacau": {
-        "titulo": "We Like 2 Party — BIGBANG",
-        "youtube": "oFmfi1vM7co"
-    },
-    "lembra-br-cissa": {
-        "titulo": "September — Earth, Wind & Fire (1978)",
-        "youtube": "Gs069dndIYk"
-    },
-    "lembra-br-shirley": {
-        "titulo": "Fuck It All",
-        "youtube": "wbkUoxBqRbQ"
-    },
-    "lembra-br-aninha": {
-        "titulo": "Chachachá — Jósean Log",
-        "youtube": "bBbTuxV0RqA"
-    },
-    "lembra-br-silvinha": {
-        "titulo": "Daechwita — Agust D (com El Capitxn)",
-        "youtube": "qGjAWJ2zWWI"
-    },
-    "lembra-br-larihmartins": {
-        "titulo": "Bang Bang Bang — BIGBANG",
-        "youtube": "2ips2mM7Zqw"
-    },
-    "lembra-br-monique-resende": {
-        "titulo": "Fucked Up",
-        "youtube": null
-    },
-    "lembra-br-maia": {
-        "titulo": "Go! — Cortis",
-        "youtube": "WXS-o57VJ5w"
-    },
-    "lembra-br-malex": {
-        "titulo": "We Like 2 Party — BIGBANG",
-        "youtube": "oFmfi1vM7co"
-    },
-    "lembra-br-bianca-m": {
-        "titulo": "We Like 2 Party — BIGBANG",
-        "youtube": "oFmfi1vM7co"
-    },
-    "lembra-int-ally": {
-        "titulo": "Heartbreak Girl — 5 Seconds of Summer",
-        "youtube": "RLLEB4Ac3Hg"
-    },
-    "lembra-int-wings-of-capitxn": {
-        "titulo": "Bad Boy — BIGBANG",
-        "youtube": "1qnV55LUFVM"
-    },
-    "lembra-int-rominacantero200": {
-        "titulo": "Cuando escucho pop me recuerdan",
-        "youtube": null,
-        "semMusica": true
-    },
-    "indica-br-aline-lee": {
-        "titulo": "Janeiro — Não Ao Futebol Moderno",
-        "youtube": "ou3oUoqlfVo"
-    },
-    "indica-br-karoool": {
-        "titulo": "Dimple — BTS",
-        "youtube": "BGQveM9aiBM"
-    },
-    "indica-br-mandy-cunha": {
-        "titulo": "Enough — Ateez",
-        "nota": {
-            "pt": "(Lembre-se de que sempre estarei aqui por você)",
-            "en": "(Remember that I will always be here for you)",
-            "ko": "(내가 항상 네 곁에 있을 거라는 걸 기억해)"
+        "lembra-br-taina": {
+            "titulo": "We Like 2 Party — BIGBANG",
+            "youtube": "oFmfi1vM7co",
+            "apple": "https://music.apple.com/br/album/we-like-2-party/1313175579?i=1313176087&uo=4",
+            "spotify": "https://open.spotify.com/track/4mXEyvBmSPjS0SywQWWiwe"
         },
-        "youtube": "7fg1n7KCnJg"
-    },
-    "indica-br-taina": {
-        "titulo": "Love Myself — BTS",
-        "nota": {
-            "pt": "Que essa música sempre te lembre com carinho de se amar, se cuidar e nunca esquecer o quanto você é precioso.",
-            "en": "I hope this song always gently reminds you to love yourself, take care of yourself, and never forget how precious you are.",
-            "ko": "이 노래가 언제나 당신에게 스스로를 사랑하고, 자신을 잘 돌보며, 얼마나 소중한 사람인지를 잊지 않도록 따뜻하게 일깨워 주기를 바랍니다."
+        "lembra-br-emilly": {
+            "titulo": "Beauty and a Beat — Justin Bieber feat. Nicki Minaj",
+            "nota": {
+                "pt": "Essa é a nossa música. Tocava na nossa primeira interação.",
+                "en": "This is our song. It was playing during our first interaction.",
+                "ko": "이건 우리 노래예요. 처음 만났을 때 흘러나오던 노래예요."
+            },
+            "youtube": "Ys7-6_t7OEQ",
+            "apple": "https://music.apple.com/br/album/beauty-and-a-beat-feat-nicki-minaj/1440804754?i=1440805856&uo=4",
+            "spotify": "https://open.spotify.com/track/190jyVPHYjAqEaOGmMzdyk"
         },
-        "youtube": "o_SYttJm0SE"
-    },
-    "indica-br-emilly": {
-        "titulo": "FXXK IT — BIGBANG",
-        "nota": {
-            "pt": "Uma das minhas músicas preferidas.",
-            "en": "One of my favorite songs.",
-            "ko": "제가 가장 좋아하는 노래 중 하나예요."
+        "lembra-br-moura-natana": {
+            "titulo": "We Like 2 Party — BIGBANG",
+            "youtube": "oFmfi1vM7co",
+            "apple": "https://music.apple.com/br/album/we-like-2-party/1313175579?i=1313176087&uo=4",
+            "spotify": "https://open.spotify.com/track/4mXEyvBmSPjS0SywQWWiwe"
         },
-        "youtube": "iIPH8LFYFRk"
-    },
-    "indica-br-moura-natana": {
-        "titulo": "Back To Me — The Rose",
-        "youtube": "fuzLp9gDcwY"
-    },
-    "indica-br-cacau": {
-        "titulo": "Vampiro — Matuê",
-        "youtube": "TKqa-ZXGKYA"
-    },
-    "indica-br-cissa": {
-        "titulo": "24/7, 365 — Elijah Woods",
-        "youtube": "r8EVmdyJp-M"
-    },
-    "indica-br-shirley": {
-        "titulo": "10,000 Hours — Dan + Shay, Justin Bieber",
-        "youtube": "Y2E71oe0aSM"
-    },
-    "indica-br-aninha": {
-        "titulo": "Never Lot",
-        "youtube": null
-    },
-    "indica-br-silvinha": {
-        "titulo": "Way Back Into Love",
-        "youtube": "Czv03J32ho4"
-    },
-    "indica-br-larihmartins": {
-        "titulo": "Family Affair — Mary J. Blige",
-        "nota": {
-            "pt": "Adoro a vibe dessa música, levanta até defunto.",
-            "en": "I love the vibe of this song, it gets anyone going.",
-            "ko": "이 노래 분위기 정말 좋아요, 누구든 들썩이게 해요."
+        "lembra-br-cacau": {
+            "titulo": "We Like 2 Party — BIGBANG",
+            "youtube": "oFmfi1vM7co",
+            "apple": "https://music.apple.com/br/album/we-like-2-party/1313175579?i=1313176087&uo=4",
+            "spotify": "https://open.spotify.com/track/4mXEyvBmSPjS0SywQWWiwe"
         },
-        "youtube": "znlFu_lemsU"
-    },
-    "indica-br-monique-resende": {
-        "titulo": "Sequência Feiticeira",
-        "youtube": "_zKnEm9xPWw"
-    },
-    "indica-br-maia": {
-        "titulo": "Lua — Ana Castela, Alok, Hungria",
-        "youtube": "2OutJUdvwGY"
-    },
-    "indica-br-malex": {
-        "titulo": "One — Swedish House Mafia",
-        "youtube": "PkQ5rEJaTmk"
-    },
-    "indica-br-bianca-m": {
-        "titulo": "Só Os Loucos Sabem — Charlie Brown Jr.",
-        "youtube": "JRJj4z-prvM"
-    },
-    "indica-int-marcel": {
-        "titulo": "Do or Die — DPR Arctic",
-        "youtube": "fg_VkkPlPzk"
-    },
-    "indica-int-ally": {
-        "titulo": "Lost On You — LP",
-        "youtube": "hn3wJ1_1Zsg"
-    },
-    "indica-int-wings-of-capitxn": {
-        "titulo": "I'll Be Missing You",
-        "youtube": "xFGcbMmBNlg"
-    },
-    "indica-int-deobi": {
-        "titulo": "Helium Balloon — Xdinary Heroes",
-        "youtube": "rM2y-nLCWOQ"
-    },
-    "indica-int-rominacantero200": {
-        "titulo": "RKT de la Argentina",
-        "youtube": null
-    },
-    "indica-int-sara-valiente-argentina": {
-        "titulo": "Into the Sun — BTS",
-        "youtube": "Or3qjqNlseU"
-    }
-};
+        "lembra-br-cissa": {
+            "titulo": "September — Earth, Wind & Fire (1978)",
+            "youtube": "Gs069dndIYk",
+            "apple": "https://music.apple.com/br/album/september/1456444801?i=1456444818&uo=4",
+            "spotify": "https://open.spotify.com/track/3kXoKlD84c6OmIcOLfrfEs"
+        },
+        "lembra-br-shirley": {
+            "titulo": "Fuck It All",
+            "youtube": "wbkUoxBqRbQ"
+        },
+        "lembra-br-aninha": {
+            "titulo": "Chachachá — Jósean Log",
+            "youtube": "bBbTuxV0RqA",
+            "apple": "https://music.apple.com/br/album/chachach%C3%A1/1224227698?i=1224228205&uo=4",
+            "spotify": "https://open.spotify.com/track/6aommJFM8i3iT4inKuDSXh"
+        },
+        "lembra-br-silvinha": {
+            "titulo": "Daechwita — Agust D (com El Capitxn)",
+            "youtube": "qGjAWJ2zWWI",
+            "spotify": "https://open.spotify.com/track/0H4ugk6rhnXmTl47ayy9O5"
+        },
+        "lembra-br-larihmartins": {
+            "titulo": "Bang Bang Bang — BIGBANG",
+            "youtube": "2ips2mM7Zqw",
+            "apple": "https://music.apple.com/br/album/bang-bang-bang/1313175579?i=1313176083&uo=4",
+            "spotify": "https://open.spotify.com/track/6iu311jZAJFLPgoIWgrA72"
+        },
+        "lembra-br-monique-resende": {
+            "titulo": "Fucked Up",
+            "youtube": null,
+            "apple": "https://music.apple.com/br/album/f-d-up/1654248124?i=1654248125&uo=4"
+        },
+        "lembra-br-maia": {
+            "titulo": "Go! — Cortis",
+            "youtube": "WXS-o57VJ5w",
+            "apple": "https://music.apple.com/br/album/go/1832031331?i=1832031336&uo=4",
+            "spotify": "https://open.spotify.com/track/6OWWZtNQORY1McaZmOrwhc"
+        },
+        "lembra-br-malex": {
+            "titulo": "We Like 2 Party — BIGBANG",
+            "youtube": "oFmfi1vM7co",
+            "apple": "https://music.apple.com/br/album/we-like-2-party/1313175579?i=1313176087&uo=4",
+            "spotify": "https://open.spotify.com/track/4mXEyvBmSPjS0SywQWWiwe"
+        },
+        "lembra-br-bianca-m": {
+            "titulo": "We Like 2 Party — BIGBANG",
+            "youtube": "oFmfi1vM7co",
+            "apple": "https://music.apple.com/br/album/we-like-2-party/1313175579?i=1313176087&uo=4",
+            "spotify": "https://open.spotify.com/track/4mXEyvBmSPjS0SywQWWiwe"
+        },
+        "lembra-int-ally": {
+            "titulo": "Heartbreak Girl — 5 Seconds of Summer",
+            "youtube": "RLLEB4Ac3Hg",
+            "apple": "https://music.apple.com/br/album/heartbreak-girl/1440985849?i=1440985862&uo=4",
+            "spotify": "https://open.spotify.com/track/4V84hb0KLUwGgLoXfX0YMa"
+        },
+        "lembra-int-wings-of-capitxn": {
+            "titulo": "Bad Boy — BIGBANG",
+            "youtube": "1qnV55LUFVM",
+            "apple": "https://music.apple.com/br/album/bad-boy-bigbang-japan-dome-tour-2017-last-dance-the/1420399069?i=1420399075&uo=4",
+            "spotify": "https://open.spotify.com/track/79JjevZxTK4DKntcVbfrOv"
+        },
+        "lembra-int-rominacantero200": {
+            "titulo": "Cuando escucho pop me recuerdan",
+            "youtube": null,
+            "semMusica": true
+        },
+        "indica-br-aline-lee": {
+            "titulo": "Janeiro — Não Ao Futebol Moderno",
+            "youtube": "ou3oUoqlfVo",
+            "apple": "https://music.apple.com/br/album/janeiro/1139085657?i=1139085797&uo=4",
+            "spotify": "https://open.spotify.com/track/5V6bbV9ddm799GcsLUZi3r"
+        },
+        "indica-br-karoool": {
+            "titulo": "Dimple — BTS",
+            "youtube": "BGQveM9aiBM",
+            "apple": "https://music.apple.com/br/album/dimple/1598730614?i=1598730626&uo=4",
+            "spotify": "https://open.spotify.com/track/1rLkzFZdokhx6Wcs80uvnw"
+        },
+        "indica-br-mandy-cunha": {
+            "titulo": "Enough — Ateez",
+            "nota": {
+                "pt": "(Lembre-se de que sempre estarei aqui por você)",
+                "en": "(Remember that I will always be here for you)",
+                "ko": "(내가 항상 네 곁에 있을 거라는 걸 기억해)"
+            },
+            "youtube": "7fg1n7KCnJg",
+            "apple": "https://music.apple.com/br/album/enough/1778026618?i=1778027000&uo=4",
+            "spotify": "https://open.spotify.com/track/4cqRtjB3wOr1LCKiqsWJhY"
+        },
+        "indica-br-taina": {
+            "titulo": "Love Myself — BTS",
+            "nota": {
+                "pt": "Que essa música sempre te lembre com carinho de se amar, se cuidar e nunca esquecer o quanto você é precioso.",
+                "en": "I hope this song always gently reminds you to love yourself, take care of yourself, and never forget how precious you are.",
+                "ko": "이 노래가 언제나 당신에게 스스로를 사랑하고, 자신을 잘 돌보며, 얼마나 소중한 사람인지를 잊지 않도록 따뜻하게 일깨워 주기를 바랍니다."
+            },
+            "youtube": "o_SYttJm0SE",
+            "apple": "https://music.apple.com/br/album/answer-love-myself/1598730614?i=1598730982&uo=4",
+            "spotify": "https://open.spotify.com/track/4eVkn18rN4GguUWOsR6Use"
+        },
+        "indica-br-emilly": {
+            "titulo": "FXXK IT — BIGBANG",
+            "nota": {
+                "pt": "Uma das minhas músicas preferidas.",
+                "en": "One of my favorite songs.",
+                "ko": "제가 가장 좋아하는 노래 중 하나예요."
+            },
+            "youtube": "iIPH8LFYFRk",
+            "apple": "https://music.apple.com/br/album/fxxk-it/1313175579?i=1313176077&uo=4",
+            "spotify": "https://open.spotify.com/track/4qTysgid6tdondU8lf2i0P"
+        },
+        "indica-br-moura-natana": {
+            "titulo": "Back To Me — The Rose",
+            "youtube": "fuzLp9gDcwY",
+            "apple": "https://music.apple.com/br/album/back-to-me/1869441621?i=1869441622&uo=4",
+            "spotify": "https://open.spotify.com/track/4eZpe6SMJQIqAU9VJI84oD"
+        },
+        "indica-br-cacau": {
+            "titulo": "Vampiro — Matuê",
+            "youtube": "TKqa-ZXGKYA",
+            "apple": "https://music.apple.com/br/album/vampiro/1605400390?i=1605400395&uo=4",
+            "spotify": "https://open.spotify.com/track/6bTdZ7xfKp3NqqADJ8HLyj"
+        },
+        "indica-br-cissa": {
+            "titulo": "24/7, 365 — Elijah Woods",
+            "youtube": "r8EVmdyJp-M",
+            "apple": "https://music.apple.com/br/album/24-7-365/1873405964?i=1873405969&uo=4",
+            "spotify": "https://open.spotify.com/track/05QUYSOApWLr8oBbpONl7p"
+        },
+        "indica-br-shirley": {
+            "titulo": "10,000 Hours — Dan + Shay, Justin Bieber",
+            "youtube": "Y2E71oe0aSM",
+            "apple": "https://music.apple.com/br/album/10-000-hours/1481229016?i=1481229017&uo=4",
+            "spotify": "https://open.spotify.com/track/2wrJq5XKLnmhRXHIAf9xBa"
+        },
+        "indica-br-aninha": {
+            "titulo": "Never Lot",
+            "youtube": null
+        },
+        "indica-br-silvinha": {
+            "titulo": "Way Back Into Love",
+            "youtube": "Czv03J32ho4",
+            "apple": "https://music.apple.com/br/album/way-back-into-love/214509717?i=214511075&uo=4",
+            "spotify": "https://open.spotify.com/track/0zYP35FfMItfaP6c9gcQZB"
+        },
+        "indica-br-larihmartins": {
+            "titulo": "Family Affair — Mary J. Blige",
+            "nota": {
+                "pt": "Adoro a vibe dessa música, levanta até defunto.",
+                "en": "I love the vibe of this song, it gets anyone going.",
+                "ko": "이 노래 분위기 정말 좋아요, 누구든 들썩이게 해요."
+            },
+            "youtube": "znlFu_lemsU",
+            "apple": "https://music.apple.com/br/album/family-affair/1440817211?i=1440817530&uo=4",
+            "spotify": "https://open.spotify.com/track/3aw9iWUQ3VrPQltgwvN9Xu"
+        },
+        "indica-br-monique-resende": {
+            "titulo": "Sequência Feiticeira",
+            "youtube": "_zKnEm9xPWw",
+            "spotify": "https://open.spotify.com/track/1JUmsSEfVwhdJCVBG83XGU"
+        },
+        "indica-br-maia": {
+            "titulo": "Lua — Ana Castela, Alok, Hungria",
+            "youtube": "2OutJUdvwGY",
+            "apple": "https://music.apple.com/br/album/lua-feat-alok/1730017156?i=1730017368&uo=4",
+            "spotify": "https://open.spotify.com/track/6r6wTVl7sBndpdlzBSEYnF"
+        },
+        "indica-br-malex": {
+            "titulo": "One — Swedish House Mafia",
+            "youtube": "PkQ5rEJaTmk",
+            "apple": "https://music.apple.com/br/album/one/6798738561?i=6798739054&uo=4",
+            "spotify": "https://open.spotify.com/track/41KPpw0EZCytxNkmEMJVgr"
+        },
+        "indica-br-bianca-m": {
+            "titulo": "Só Os Loucos Sabem — Charlie Brown Jr.",
+            "youtube": "JRJj4z-prvM",
+            "apple": "https://music.apple.com/br/album/s%C3%B3-os-loucos-sabem/407979439?i=407979472&uo=4",
+            "spotify": "https://open.spotify.com/track/3nI0piSOxAik2RCpHGloB7"
+        },
+        "indica-int-marcel": {
+            "titulo": "Do or Die — DPR Arctic",
+            "youtube": "fg_VkkPlPzk",
+            "apple": "https://music.apple.com/br/album/do-or-die-feat-dpr-ian/1804885309?i=1804885607&uo=4"
+        },
+        "indica-int-ally": {
+            "titulo": "Lost On You — LP",
+            "youtube": "hn3wJ1_1Zsg",
+            "apple": "https://music.apple.com/br/album/lost-on-you/1710222871?i=1710222882&uo=4",
+            "spotify": "https://open.spotify.com/track/40x5K8xyIWVmSeUrYjj0os"
+        },
+        "indica-int-wings-of-capitxn": {
+            "titulo": "I'll Be Missing You",
+            "youtube": "xFGcbMmBNlg",
+            "apple": "https://music.apple.com/br/album/ill-be-missing-you-feat-faith-evans-112/80969514?i=80969486&uo=4",
+            "spotify": "https://open.spotify.com/track/1yy2DlSDtEt90d54rPDPXz"
+        },
+        "indica-int-deobi": {
+            "titulo": "Helium Balloon — Xdinary Heroes",
+            "youtube": "rM2y-nLCWOQ",
+            "apple": "https://music.apple.com/br/album/helium-balloon/1884348004?i=1884348005&uo=4",
+            "spotify": "https://open.spotify.com/track/3Vy08lBtlx6aCe4SVqAtSk"
+        },
+        "indica-int-rominacantero200": {
+            "titulo": "RKT de la Argentina",
+            "youtube": null
+        },
+        "indica-int-sara-valiente-argentina": {
+            "titulo": "Into the Sun — BTS",
+            "youtube": "Or3qjqNlseU",
+            "apple": "https://music.apple.com/br/album/into-the-sun/1868481904?i=1868482091&uo=4",
+            "spotify": "https://open.spotify.com/track/1ZNolq7VI7efGlh2hb2VVr"
+        }
+    };
 
 
     /* =====================================================
@@ -1365,15 +1431,19 @@ document.addEventListener("DOMContentLoaded", () => {
        RENDER — MÚSICAS
     ====================================================== */
 
-    function urlPlataforma(plataforma, musica, youtubeId) {
+    function urlPlataforma(plataforma, musica, youtubeId, appleUrl, spotifyUrl) {
 
         const busca = encodeURIComponent(musica);
 
+        /* Apple Music abre direto na música quando há link. */
         if (plataforma === "apple") {
+            if (appleUrl) return appleUrl;
             return "https://music.apple.com/br/search?term=" + busca;
         }
 
+        /* Spotify abre direto na música quando há link. */
         if (plataforma === "spotify") {
+            if (spotifyUrl) return spotifyUrl;
             return "https://open.spotify.com/search/" + busca;
         }
 
@@ -1432,6 +1502,10 @@ document.addEventListener("DOMContentLoaded", () => {
             const titulo = limpa ? limpa.titulo : musica;
 
             const youtubeId = limpa ? limpa.youtube : null;
+            
+            const appleUrl = limpa ? (limpa.apple || null) : null;
+            
+            const spotifyUrl = limpa ? (limpa.spotify || null) : null;
 
             const item = document.createElement("li");
 
@@ -1504,7 +1578,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     const link = document.createElement("a");
 
                     link.href =
-                        urlPlataforma(plataforma, titulo, youtubeId);
+                        urlPlataforma(plataforma, titulo, youtubeId, appleUrl, spotifyUrl);
 
                     link.target = "_blank";
 
