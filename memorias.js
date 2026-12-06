@@ -1143,6 +1143,25 @@ document.addEventListener("DOMContentLoaded", () => {
         cartao.appendChild(ponto);
 
 
+        /* ---------- NOME (acima da mídia) ---------- */
+
+        const nome = document.createElement("h3");
+
+        nome.className = "momento-nome";
+
+        nome.textContent = momento.nome;
+
+        const pais = document.createElement("span");
+
+        pais.className = "momento-pais";
+
+        pais.textContent = " • " + momento.pais;
+
+        nome.appendChild(pais);
+
+        cartao.appendChild(nome);
+
+
         /* ---------- MÍDIA ---------- */
 
         const midia = document.createElement("div");
@@ -1274,23 +1293,6 @@ document.addEventListener("DOMContentLoaded", () => {
         const texto = document.createElement("div");
 
         texto.className = "momento-texto";
-
-
-        const nome = document.createElement("h3");
-
-        nome.className = "momento-nome";
-
-        nome.textContent = momento.nome;
-
-        const pais = document.createElement("span");
-
-        pais.className = "momento-pais";
-
-        pais.textContent = " • " + momento.pais;
-
-        nome.appendChild(pais);
-
-        texto.appendChild(nome);
 
 
         const descricao = document.createElement("p");

@@ -510,7 +510,7 @@ body {
     display: flex;
     flex-direction: column;
 
-    gap: 18px;
+    gap: 32px;
 
     margin-bottom: 56px;
 }
@@ -518,29 +518,16 @@ body {
 .momento-cartao {
     position: relative;
 
-    display: flex;
-    gap: 12px;
-
-    padding: 12px;
-
-    border: 1px solid rgba(201, 164, 106, 0.45);
-
-    border-radius: 14px;
-
-    background: rgba(3, 3, 3, 0.55);
+    display: block;
 
     cursor: pointer;
-}
-
-.momento-cartao.visto {
-    border-color: rgba(201, 164, 106, 0.22);
 }
 
 .momento-ponto {
     position: absolute;
 
-    top: 14px;
-    right: 14px;
+    top: 6px;
+    right: 0;
 
     width: 9px;
     height: 9px;
@@ -566,7 +553,7 @@ body {
 
     gap: 8px;
 
-    width: 260px;
+    margin-bottom: 10px;
 }
 
 .momento-midia:empty {
@@ -579,8 +566,8 @@ body {
 
     display: block;
 
-    width: 80px;
-    height: 104px;
+    width: 64px;
+    height: 84px;
 
     border: 1px solid rgba(201, 164, 106, 0.6);
 
@@ -613,7 +600,7 @@ body {
 
     color: #fff;
 
-    font-size: 26px;
+    font-size: 20px;
 
     text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9);
 }
@@ -638,11 +625,11 @@ body {
 }
 
 .momento-nome {
-    margin: 0 24px 6px 0;
+    margin: 0 24px 10px 0;
 
     color: var(--dourado-claro);
 
-    font-size: 16px;
+    font-size: 18px;
 
     font-weight: 700;
 }
@@ -1116,11 +1103,7 @@ h2[data-i18n="playlists"] {
     }
 
     .momento-cartao {
-        flex-direction: column;
-
-        gap: 10px;
-
-        padding: 10px;
+        padding: 0;
     }
 
     .momento-midia {
@@ -1129,12 +1112,12 @@ h2[data-i18n="playlists"] {
 
     .momento-foto,
     .momento-video {
-        width: 80px;
-        height: 104px;
+        width: 64px;
+        height: 84px;
     }
 
     .momento-nome {
-        font-size: 16px;
+        font-size: 18px;
     }
 
     .momento-descricao {
