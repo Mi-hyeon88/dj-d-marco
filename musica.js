@@ -2,7 +2,9 @@
    MÚSICA DO SITE — instrumentais oficiais no YouTube,
    sem playlist e sem login. O YouTube toca a música
    inteira (o Spotify só tocava 30s sem login).
-   As músicas tocam direto no site, só com o botão ♫.
+   Nas seções (Para Você, Mensagens, Memórias) a música
+   toca com o botão ♫. Na página inicial (index.html),
+   que não tem o ícone, a música toca sozinha.
    O player fica fora da tela: não aparece nada.
    Sem áudio hospedado no site.
    ====================================================== */
@@ -19,7 +21,9 @@
         ".inicio-musica, .mensagens-musica, .memorias-musica"
     );
 
-    if (!botao) return;
+    /* Na página inicial não há botão ♫: a música
+       toca sozinha (autoplay). */
+    var autoplay = !botao;
 
 
     /* ---------- estilo do botão tocando ---------- */
@@ -62,11 +66,21 @@
 
 
     function atualizarBotao() {
+        if (!botao) return;
         botao.classList.toggle("tocando", tocando);
         botao.setAttribute(
             "aria-label",
             tocando ? "Pausar música" : "Tocar música"
         );
+    }
+
+
+    /* Toca a música (usado pelo autoplay e pelo ♫). */
+    function tocar() {
+        if (!player || !player.playVideo) return;
+        player.playVideo();
+        tocando = true;
+        atualizarBotao();
     }
 
 
@@ -84,15 +98,16 @@
             player.pauseVideo();
             tocando = false;
         } else {
-            player.playVideo();
-            tocando = true;
+            tocar();
         }
 
         atualizarBotao();
     }
 
 
-    botao.addEventListener("click", alternar);
+    if (botao) {
+        botao.addEventListener("click", alternar);
+    }
 
 
     /* Pausa a música de fora (a galeria de vídeos chama
@@ -125,9 +140,33 @@
                     /* Ela já tinha tocado no ♫ antes
                        do player ficar pronto. */
                     if (querTocar) {
-                        player.playVideo();
-                        tocando = true;
-                        atualizarBotao();
+                        tocar();
+                        return;
+                    }
+
+                    /* Página inicial: tenta tocar sozinha.
+                       Se o navegador bloquear (ainda não
+                       houve toque na página), a música
+                       começa no primeiro toque. */
+                    if (autoplay) {
+                        tocar();
+
+                        var comecarNoToque = function () {
+                            if (!tocando) tocar();
+                            document.removeEventListener(
+                                "pointerdown", comecarNoToque
+                            );
+                            document.removeEventListener(
+                                "touchstart", comecarNoToque
+                            );
+                        };
+
+                        document.addEventListener(
+                            "pointerdown", comecarNoToque
+                        );
+                        document.addEventListener(
+                            "touchstart", comecarNoToque
+                        );
                     }
                 },
                 onStateChange: function (evento) {
