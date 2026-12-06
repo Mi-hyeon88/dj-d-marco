@@ -879,7 +879,6 @@ document.addEventListener("DOMContentLoaded", () => {
     ====================================================== */
 
     const CHAVE_MOMENTOS = "memoriasVistasDMarco";
-    const CHAVE_MUSICAS = "musicasVistasDMarco";
 
 
     function carregarVistos(chave) {
@@ -920,7 +919,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     const momentosVistos = carregarVistos(CHAVE_MOMENTOS);
-    const musicasVistas = carregarVistos(CHAVE_MUSICAS);
 
 
     /* =====================================================
@@ -1543,19 +1541,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
             item.className = "musica-item";
 
-            if (musicasVistas.has(chave)) {
-                item.classList.add("visto");
-            }
-
-
-            const ponto = document.createElement("span");
-
-            ponto.className = "musica-ponto";
-
-            ponto.setAttribute("aria-hidden", "true");
-
-            item.appendChild(ponto);
-
 
             const num = document.createElement("span");
 
@@ -1617,18 +1602,6 @@ document.addEventListener("DOMContentLoaded", () => {
                     link.rel = "noopener";
 
                     link.textContent = rotulo;
-
-                    link.addEventListener("click", () => {
-
-                        if (musicasVistas.has(chave)) return;
-
-                        musicasVistas.add(chave);
-
-                        salvarVistos(CHAVE_MUSICAS, musicasVistas);
-
-                        item.classList.add("visto");
-
-                    });
 
                     plataformas.appendChild(link);
 

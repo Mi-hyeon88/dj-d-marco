@@ -757,28 +757,6 @@ body {
     border-bottom: 0;
 }
 
-.musica-ponto {
-    position: absolute;
-
-    top: 6px;
-    left: 0;
-
-    width: 8px;
-    height: 8px;
-
-    border-radius: 50%;
-
-    background: var(--dourado);
-
-    box-shadow:
-        0 0 7px
-        rgba(201, 164, 106, 0.9);
-}
-
-.musica-item.visto .musica-ponto {
-    display: none;
-}
-
 .musica-numero {
     color: var(--dourado);
 
