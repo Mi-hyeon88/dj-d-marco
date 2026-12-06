@@ -115,6 +115,9 @@ let animacaoMensagemId = 0;
             tituloMural:
                 "벽화",
 
+            carregandoPlaneta:
+                "행성을 불러오는 중…",
+
             subtitulo:
                 "세계 곳곳에서 온 메시지",
 
@@ -189,6 +192,9 @@ let animacaoMensagemId = 0;
             tituloMural:
                 "Mural",
 
+            carregandoPlaneta:
+                "Carregando o planeta…",
+
             subtitulo:
                 "Mensagens ao redor do mundo",
 
@@ -262,6 +268,9 @@ let animacaoMensagemId = 0;
 
             tituloMural:
                 "Mural",
+
+            carregandoPlaneta:
+                "Loading the planet…",
 
             subtitulo:
                 "Messages from around the world",
@@ -3444,13 +3453,6 @@ function animarFada() {
 
         erro.style.display =
             "none";
-
-    }
-
-
-    if (carregando) {
-
-        carregando.remove();
 
     }
 
