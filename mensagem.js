@@ -87,6 +87,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let paisAtual = "";
 
+
+    /* País tocado antes das mensagens carregarem. */
+    let paisPendente = null;
+
     let indiceMensagem = 0;
 
     let indiceCoordenadasGlobo = {};
@@ -1677,6 +1681,11 @@ Nunca deixe de ser você mesmo!`
 
 
         if (!mensagensPais.length) {
+
+            /* API ainda nao voltou: guarda e abre quando chegar. */
+            paisPendente =
+                chavePais(pais);
+
             return;
         }
 
@@ -3330,6 +3339,19 @@ function animarFada() {
                     atualizarPontosGlobo();
 
 
+                    if (paisPendente) {
+
+                        const pendente =
+                            paisPendente;
+
+                        paisPendente =
+                            null;
+
+                        abrirPais(pendente);
+
+                    }
+
+
                     if (carregando) {
 
                         carregando.remove();
@@ -3406,6 +3428,10 @@ function animarFada() {
     ====================================================== */
 
     function tratarFalhaAPI() {
+
+        paisPendente =
+            null;
+
 
         if (carregando) {
 
