@@ -143,7 +143,7 @@ document.addEventListener("DOMContentLoaded", () => {
         "lembra-int-wings-of-capitxn": {
             "titulo": "Bad Boy — BIGBANG",
             "youtube": "1qnV55LUFVM",
-            "apple": "https://music.apple.com/br/album/bad-boy-bigbang-japan-dome-tour-2017-last-dance-the/1420399069?i=1420399075&uo=4",
+            "apple": "https://music.apple.com/br/album/bad-boy/1337456879?i=1337456889&uo=4",
             "spotify": "https://open.spotify.com/track/79JjevZxTK4DKntcVbfrOv"
         },
         "lembra-int-rominacantero200": {
