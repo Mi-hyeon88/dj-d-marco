@@ -519,9 +519,9 @@ body {
     position: relative;
 
     display: flex;
-    gap: 20px;
+    gap: 16px;
 
-    padding: 18px;
+    padding: 16px;
 
     border: 1px solid rgba(201, 164, 106, 0.45);
 
@@ -638,11 +638,11 @@ body {
 }
 
 .momento-nome {
-    margin: 0 24px 8px 0;
+    margin: 0 24px 6px 0;
 
     color: var(--dourado-claro);
 
-    font-size: 20px;
+    font-size: 18px;
 
     font-weight: 700;
 }
@@ -660,9 +660,9 @@ body {
 
     color: var(--creme);
 
-    font-size: 16px;
+    font-size: 15px;
 
-    line-height: 1.65;
+    line-height: 1.55;
 }
 
 .momento-ver-mais {
@@ -990,9 +990,9 @@ body {
     .momento-cartao {
         flex-direction: column;
 
-        gap: 14px;
+        gap: 12px;
 
-        padding: 14px;
+        padding: 12px;
     }
 
     .momento-midia {
@@ -1011,6 +1011,8 @@ body {
 
     .momento-descricao {
         font-size: 15px;
+
+        line-height: 1.5;
     }
 
     .musicas-colunas {
