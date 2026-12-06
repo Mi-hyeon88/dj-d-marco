@@ -262,10 +262,10 @@ document.addEventListener("DOMContentLoaded", () => {
                 "음악",
 
             musicasLembram:
-                "마르코를 떠올리게 하는 노래",
+                "당신을 떠올리게 하는 노래",
 
             musicasIndicadas:
-                "마르코에게 추천하는 노래",
+                "당신에게 추천하는 노래",
 
             progresso:
                 "추억 {total}개 중 {vistos}개 봄",
@@ -326,10 +326,10 @@ document.addEventListener("DOMContentLoaded", () => {
                 "Músicas",
 
             musicasLembram:
-                "Músicas que lembram o Marco",
+                "Músicas que me lembram você",
 
             musicasIndicadas:
-                "Músicas indicadas para ele ouvir",
+                "Músicas que indico para você",
 
             progresso:
                 "{vistos} de {total} momentos vistos",
@@ -390,10 +390,10 @@ document.addEventListener("DOMContentLoaded", () => {
                 "Music",
 
             musicasLembram:
-                "Songs that remind us of Marco",
+                "Songs that remind me of you",
 
             musicasIndicadas:
-                "Songs recommended for him to listen to",
+                "Songs I recommend for you",
 
             progresso:
                 "{vistos} of {total} moments seen",

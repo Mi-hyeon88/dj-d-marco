@@ -1041,9 +1041,9 @@ body {
     }
 
     .musicas-colunas {
-        grid-template-columns: 1fr;
+        grid-template-columns: 1fr 1fr;
 
-        gap: 18px;
+        gap: 12px;
     }
 
     .musica-coluna {
