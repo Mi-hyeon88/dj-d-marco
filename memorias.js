@@ -278,9 +278,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 
-    aplicarIdioma(idiomaAtual);
-
-
     /* =====================================================
        SELETOR DE IDIOMA
     ====================================================== */
@@ -616,6 +613,11 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
     }
+
+
+    /* Aplica o idioma agora que vistos e progresso
+       já foram inicializados. */
+    aplicarIdioma(idiomaAtual);
 
 
     /* =====================================================
