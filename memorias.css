@@ -721,6 +721,8 @@ body {
     border-radius: 14px;
 
     background: rgba(3, 3, 3, 0.55);
+
+    min-width: 0;
 }
 
 .musica-coluna-titulo {
@@ -846,10 +848,12 @@ body {
 .musica-paginacao {
     display: flex;
 
+    flex-wrap: wrap;
+
     align-items: center;
     justify-content: center;
 
-    gap: 16px;
+    gap: 8px;
 
     margin: 4px 0 10px;
 }
@@ -1101,11 +1105,27 @@ body {
     }
 
     .musica-coluna {
-        padding: 16px 16px 6px;
+        padding: 12px 10px 6px;
+
+        min-width: 0;
+    }
+
+    .musica-coluna-titulo {
+        font-size: 14px;
     }
 
     .musica-nota {
         font-size: 12px;
+    }
+
+    .musica-paginacao-botao {
+        padding: 5px 9px;
+
+        font-size: 11px;
+    }
+
+    .musica-paginacao-indicador {
+        font-size: 11px;
     }
 
     .musica-coluna-titulo {
