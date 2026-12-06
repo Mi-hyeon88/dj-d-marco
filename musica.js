@@ -1,17 +1,18 @@
 /* =====================================================
-   MÚSICA DO SITE — instrumentais no Spotify, sem
-   playlist. As músicas tocam direto no site (sem
-   abrir o Spotify), só com o botão ♫.
-   O player fica fora da tela: não aparece nenhuma
-   barrinha. Sem áudio hospedado no site.
+   MÚSICA DO SITE — instrumentais oficiais no YouTube,
+   sem playlist e sem login. O YouTube toca a música
+   inteira (o Spotify só tocava 30s sem login).
+   As músicas tocam direto no site, só com o botão ♫.
+   O player fica fora da tela: não aparece nada.
+   Sem áudio hospedado no site.
    ====================================================== */
 (function () {
 
     /* We Like 2 Party e Fantastic Baby (BigBang),
-       versões instrumentais (Piano Dreamers). */
-    var FAIXAS = [
-        "spotify:track:7HW3Zhzy28koR5wUY96KCh",
-        "spotify:track:3NP98W4OQaPdu0tgoW7NvA"
+       instrumentais oficiais. */
+    var VIDEOS = [
+        "mi9omICnfTs",
+        "2_rLutXzoPY"
     ];
 
     var botao = document.querySelector(
@@ -40,12 +41,12 @@
     /* ---------- player fora da tela (não aparece) ---------- */
 
     var quadro = document.createElement("div");
-    quadro.id = "spotify-player";
+    quadro.id = "youtube-player";
     quadro.setAttribute("aria-hidden", "true");
     quadro.style.cssText = [
         "position: fixed;",
-        "width: 300px;",
-        "height: 80px;",
+        "width: 1px;",
+        "height: 1px;",
         "left: -9999px;",
         "top: 0;",
         "overflow: hidden;"
@@ -54,8 +55,8 @@
 
 
     var tocando = false;
-    var controller = null;
-    var faixaAtual = 0;
+    var player = null;
+    var videoAtual = 0;
 
 
     function atualizarBotao() {
@@ -67,29 +68,14 @@
     }
 
 
-    function tocarFaixa(indice) {
-        faixaAtual = indice;
-        if (!controller) return;
-        controller.loadUri(FAIXAS[faixaAtual]);
-        controller.play();
-        tocando = true;
-        atualizarBotao();
-    }
-
-
-    function proximaFaixa() {
-        tocarFaixa((faixaAtual + 1) % FAIXAS.length);
-    }
-
-
     function alternar() {
-        if (!controller) return;
+        if (!player || !player.playVideo) return;
 
         if (tocando) {
-            controller.pause();
+            player.pauseVideo();
             tocando = false;
         } else {
-            controller.play();
+            player.playVideo();
             tocando = true;
         }
 
@@ -103,52 +89,54 @@
     /* Pausa a música de fora (a galeria de vídeos chama
        quando um vídeo abre, para não misturar os sons). */
     window.pausarMusicaSite = function () {
-        if (!controller || !tocando) return;
-        controller.pause();
+        if (!player || !player.pauseVideo || !tocando) return;
+        player.pauseVideo();
         tocando = false;
         atualizarBotao();
     };
 
 
-    /* ---------- API de iframe do Spotify ---------- */
+    /* ---------- API de iframe do YouTube ---------- */
 
-    window.onSpotifyIframeApiReady = function (IFrameAPI) {
-        IFrameAPI.createController(quadro, {
-            uri: FAIXAS[0],
-            width: 300,
-            height: 80
-        }, function (c) {
-            controller = c;
+    window.onYouTubeIframeAPIReady = function () {
+        player = new YT.Player(quadro, {
+            width: "1",
+            height: "1",
+            videoId: VIDEOS[0],
+            playerVars: {
+                autoplay: 0,
+                controls: 0,
+                disablekb: 1,
+                fs: 0,
+                modestbranding: 1,
+                rel: 0
+            },
+            events: {
+                onStateChange: function (evento) {
+                    /* 0 = terminou, 1 = tocando, 2 = pausado. */
+                    if (evento.data === YT.PlayerState.ENDED) {
+                        videoAtual = (videoAtual + 1) % VIDEOS.length;
+                        player.loadVideoById(VIDEOS[videoAtual]);
+                        tocando = true;
+                        atualizarBotao();
+                        return;
+                    }
 
-            /* Quando a faixa termina, toca a próxima
-               (e volta para a primeira no fim). */
-            c.addListener("playback_update", function (e) {
-                if (!e || !e.data) return;
+                    if (evento.data === YT.PlayerState.PLAYING) {
+                        tocando = true;
+                    } else if (evento.data === YT.PlayerState.PAUSED) {
+                        tocando = false;
+                    }
 
-                var pausado = e.data.isPaused;
-                var posicao = e.data.position || 0;
-                var duracao = e.data.duration || 0;
-
-                if (!tocando) return;
-
-                /* Faixa terminou: pausado e no fim. */
-                if (
-                    pausado && duracao > 0 &&
-                    posicao >= duracao - 2
-                ) {
-                    proximaFaixa();
-                    return;
+                    atualizarBotao();
                 }
-
-                tocando = !pausado;
-                atualizarBotao();
-            });
+            }
         });
     };
 
 
     var s = document.createElement("script");
-    s.src = "https://open.spotify.com/embed/iframe-api/v1";
+    s.src = "https://www.youtube.com/iframe_api";
     s.async = true;
     document.head.appendChild(s);
 
