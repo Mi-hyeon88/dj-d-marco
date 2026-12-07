@@ -60,13 +60,14 @@ body {
        das outras páginas (ex.: .memorias-page):
        imagem, cover, center top, sem repetir.
        O escurecimento é só para o texto dourado/creme
-       continuar legível sobre a foto clara do parque. */
+       continuar legível sobre a foto clara da praia.
+       Arquivo enviado pela usuária com o nome original do Drive. */
     background:
         linear-gradient(
             rgba(3, 3, 3, 0.62),
             rgba(3, 3, 3, 0.62)
         ),
-        url("foto-marco-praia.jpg");
+        url("IMG_20260209_161003_009.jpg");
 
     background-size: cover;
     background-position: center top;
