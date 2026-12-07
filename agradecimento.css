@@ -587,15 +587,8 @@ body {
     display: block;
 }
 
-.balao-fala {
-    border: none;
-    padding: 0;
-    margin-bottom: 12px;
-    background: transparent;
-}
-
-.balao-fala p {
-    margin: 0;
+.ps-texto {
+    margin: 0 0 12px;
     font-size: 10px;
     line-height: 1.5;
     color: var(--creme);
@@ -992,12 +985,8 @@ body {
         width: 84px;
     }
 
-    .balao-fala {
-        padding: 0;
+    .ps-texto {
         margin-bottom: 9px;
-    }
-
-    .balao-fala p {
         font-size: 8px;
         line-height: 1.45;
     }
