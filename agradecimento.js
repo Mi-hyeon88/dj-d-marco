@@ -82,7 +82,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 "여기를 클릭하세요 →",
 
             ps:
-                "P.S. 팬들의 모든 정보는 모두의 동의를 받아 게시되었습니다.",
+                "여기에 있는 모든 메시지와 추억은 팬들이 이 공간의 일부가 되도록 허락하며 공유해 주신 것입니다.",
 
             assinatura1:
                 "프로젝트 기획",
@@ -165,7 +165,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 "Clique aqui →",
 
             ps:
-                "P.S. Todas as informações dos fãs foram publicadas com o consentimento de todos.",
+                "Cada mensagem e memória aqui presente foi compartilhada pelos fãs, com sua autorização para fazer parte deste espaço.",
 
             assinatura1:
                 "PROJETO IDEALIZADO PELA",
@@ -248,7 +248,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 "Click here →",
 
             ps:
-                "P.S. All fan information was published with everyone's consent.",
+                "Every message and memory here was shared by the fans, with their permission to be part of this space.",
 
             assinatura1:
                 "A PROJECT CREATED BY",

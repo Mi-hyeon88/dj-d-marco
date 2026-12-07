@@ -1456,3 +1456,100 @@ body {
     z-index: 1;
     pointer-events: none;
 }
+
+/* ---------- Balão em formato de flor + boneca mais para baixo ----------
+   A frase do P.S. saiu de baixo da boneca e subiu para o balão em
+   formato de flor, acima da cabeça dela. A boneca desceu (espaço
+   entre o balão e a cabeça dela). O balão é mais largo que a boneca
+   para a frase caber legível; o texto dentro dele é escuro porque
+   o fundo da flor é creme. A foto dele NÃO foi alterada. */
+.agradecimento-boneca {
+    flex: 0 0 198px;
+    justify-content: flex-start;
+}
+
+.balao-flor {
+    position: relative;
+    width: 198px;
+    min-height: 186px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 42px 38px 38px;
+    margin-bottom: 4px;
+}
+
+.flor-fundo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+}
+
+.flor-fundo path {
+    fill: rgba(247, 241, 230, .96);
+    stroke: #c9a46a;
+    stroke-width: 2;
+    stroke-linejoin: round;
+}
+
+.balao-flor::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 8px;
+    width: 12px;
+    height: 12px;
+    background: #f7f1e6;
+    border-right: 1.5px solid #c9a46a;
+    border-bottom: 1.5px solid #c9a46a;
+    transform: translateX(-50%) rotate(45deg);
+    z-index: 0;
+}
+
+.balao-flor .ps-texto {
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: 10px;
+    line-height: 1.5;
+    color: #4a3a28;
+    text-align: center;
+}
+
+.agradecimento-boneca .coracoes {
+    margin: 12px 0 0;
+}
+
+.agradecimento-boneca .boneca {
+    margin-top: 16px;
+}
+
+@media (max-width: 700px) {
+
+    .agradecimento-boneca {
+        flex: 0 0 158px;
+    }
+
+    .balao-flor {
+        width: 158px;
+        min-height: 150px;
+        padding: 32px 28px 28px;
+    }
+
+    .balao-flor .ps-texto {
+        font-size: 8.5px;
+        line-height: 1.45;
+    }
+
+    .agradecimento-boneca .boneca {
+        width: 88px;
+        margin-top: 12px;
+    }
+
+}
