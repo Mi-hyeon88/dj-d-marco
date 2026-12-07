@@ -7,14 +7,19 @@
    que não tem o ícone, a música toca sozinha.
    O player fica fora da tela: não aparece nada.
    Sem áudio hospedado no site.
+   A música continua de onde parou ao trocar de página:
+   a posição (música, tempo e se estava tocando) fica
+   salva e a página seguinte retoma do mesmo ponto.
    ====================================================== */
 (function () {
 
-    /* We Like 2 Party e Fantastic Baby (BigBang),
+    /* We Like 2 Party e Fantastic Baby (BigBang) e
+       VVS (Mirani, MUNCHMAN, Khundi Panda, MUSHVENOM),
        instrumentais oficiais. */
     var VIDEOS = [
         "mi9omICnfTs",
-        "2_rLutXzoPY"
+        "2_rLutXzoPY",
+        "-6hQExoxtO8"
     ];
 
     var botao = document.querySelector(
@@ -64,6 +69,71 @@
     var videoAtual = 0;
     /* A usuária tocou no ♫ antes do player ficar pronto. */
     var querTocar = false;
+
+
+    /* ---------- continuar de onde parou ---------- */
+
+    /* Cada página é um documento novo e o player morria
+       junto, então a música recomeçava do zero. Agora a
+       posição (música, tempo e se estava tocando) fica
+       salva e a página seguinte retoma do mesmo ponto.
+       Na troca há só a pausa curta do carregamento da
+       página nova. Se estava pausada, continua pausada. */
+    var CHAVE_ESTADO = "musicaDMarco";
+
+    function lerEstado() {
+        try {
+            var salvo = JSON.parse(
+                localStorage.getItem(CHAVE_ESTADO) || "null"
+            );
+            if (!salvo || typeof salvo !== "object") return null;
+            if (
+                typeof salvo.video !== "number" ||
+                salvo.video < 0 ||
+                salvo.video >= VIDEOS.length
+            ) return null;
+            return salvo;
+        } catch (e) {
+            return null;
+        }
+    }
+
+    function salvarEstado() {
+        if (!player || !player.getCurrentTime) return;
+        try {
+            localStorage.setItem(CHAVE_ESTADO, JSON.stringify({
+                video: videoAtual,
+                tempo: Math.max(0, player.getCurrentTime() || 0),
+                tocando: tocando
+            }));
+        } catch (e) { /* armazenamento indisponível */ }
+    }
+
+    var estadoSalvo = lerEstado();
+    if (estadoSalvo) {
+        videoAtual = estadoSalvo.video;
+    }
+    var tempoSalvo = estadoSalvo ? (estadoSalvo.tempo || 0) : 0;
+    /* Estava tocando quando saiu da página: retoma. */
+    var retomar = !!(estadoSalvo && estadoSalvo.tocando);
+
+    /* Salva a posição de 5 em 5 segundos e na saída
+       da página (é o momento da troca de página). */
+    setInterval(salvarEstado, 5000);
+    window.addEventListener("pagehide", salvarEstado);
+
+
+    /* Leitura do estado para depuração (console). */
+    window.musicaSite = {
+        estado: function () {
+            return {
+                video: VIDEOS[videoAtual],
+                tempo: player && player.getCurrentTime
+                    ? player.getCurrentTime() : 0,
+                tocando: tocando
+            };
+        }
+    };
 
 
     function atualizarBotao() {
@@ -124,13 +194,36 @@
     };
 
 
+    /* Se o navegador bloquear o som, a música começa no
+       primeiro toque: um toque real é gesto do usuário,
+       então o play é permitido. */
+    function registrarComecarNoToque() {
+        var comecarNoToque = function () {
+            tocar();
+            document.removeEventListener(
+                "pointerdown", comecarNoToque
+            );
+            document.removeEventListener(
+                "touchstart", comecarNoToque
+            );
+        };
+
+        document.addEventListener(
+            "pointerdown", comecarNoToque
+        );
+        document.addEventListener(
+            "touchstart", comecarNoToque
+        );
+    }
+
+
     /* ---------- API de iframe do YouTube ---------- */
 
     window.onYouTubeIframeAPIReady = function () {
         player = new YT.Player(quadro, {
             width: "320",
             height: "180",
-            videoId: VIDEOS[0],
+            videoId: VIDEOS[videoAtual],
             playerVars: {
                 autoplay: 0,
                 controls: 0,
@@ -148,32 +241,32 @@
                         return;
                     }
 
+                    /* Tinha música na página anterior:
+                       retoma a mesma, do mesmo ponto. */
+                    if (estadoSalvo) {
+                        if (retomar) {
+                            player.loadVideoById(
+                                VIDEOS[videoAtual], tempoSalvo
+                            );
+                            tocar();
+                            registrarComecarNoToque();
+                        } else {
+                            /* Estava pausada: deixa a mesma
+                               música no mesmo ponto, sem tocar. */
+                            player.cueVideoById(
+                                VIDEOS[videoAtual], tempoSalvo
+                            );
+                        }
+                        return;
+                    }
+
                     /* Página inicial: tenta tocar sozinha.
                        Se o navegador bloquear (ainda não
                        houve toque na página), a música
                        começa no primeiro toque. */
                     if (autoplay) {
                         tocar();
-
-                        var comecarNoToque = function () {
-                            /* Um toque real é gesto do usuário,
-                               então o play é permitido: toca
-                               mesmo se o autoplay tinha falhado. */
-                            tocar();
-                            document.removeEventListener(
-                                "pointerdown", comecarNoToque
-                            );
-                            document.removeEventListener(
-                                "touchstart", comecarNoToque
-                            );
-                        };
-
-                        document.addEventListener(
-                            "pointerdown", comecarNoToque
-                        );
-                        document.addEventListener(
-                            "touchstart", comecarNoToque
-                        );
+                        registrarComecarNoToque();
                     }
                 },
                 onStateChange: function (evento) {
@@ -183,6 +276,7 @@
                         player.loadVideoById(VIDEOS[videoAtual]);
                         tocando = true;
                         atualizarBotao();
+                        salvarEstado();
                         return;
                     }
 
@@ -193,6 +287,7 @@
                     }
 
                     atualizarBotao();
+                    salvarEstado();
                 },
                 onError: function () {
                     /* Autoplay bloqueado ou erro do player:
