@@ -1380,30 +1380,6 @@ body {
     font-style: italic;
 }
 
-/* ---------- Rodapé ---------- */
-
-.rodape-topo {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 14px;
-    margin-bottom: 7px;
-}
-
-.rodape-topo .linha-assinatura {
-    flex: 0 1 80px;
-    margin: 0;
-}
-
-.agradecimento-assinatura .rodape-topo p {
-    white-space: nowrap;
-}
-
-.flor-rodape {
-    color: var(--dourado-claro);
-    font-size: 18px;
-}
-
 /* ---------- Mobile do novo layout ---------- */
 
 @media (max-width: 700px) {

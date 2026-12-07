@@ -85,10 +85,10 @@ document.addEventListener("DOMContentLoaded", () => {
                 "P.S. 팬들의 모든 정보는 모두의 동의를 받아 게시되었습니다.",
 
             assinatura1:
-                "D. MARCO PROJECT",
+                "프로젝트 기획",
 
             assinatura2:
-                "ADM DA @ FANPAGE @D.MARCOEFFECT"
+                "ADM DA @FANPAGE_D.MARCOEFFECT"
         },
 
 
@@ -168,10 +168,10 @@ document.addEventListener("DOMContentLoaded", () => {
                 "P.S. Todas as informações dos fãs foram publicadas com o consentimento de todos.",
 
             assinatura1:
-                "D. MARCO PROJECT",
+                "PROJETO IDEALIZADO PELA",
 
             assinatura2:
-                "ADM DA @ FANPAGE @D.MARCOEFFECT"
+                "ADM DA @FANPAGE_D.MARCOEFFECT"
         },
 
 
@@ -251,10 +251,10 @@ document.addEventListener("DOMContentLoaded", () => {
                 "P.S. All fan information was published with everyone's consent.",
 
             assinatura1:
-                "D. MARCO PROJECT",
+                "A PROJECT CREATED BY",
 
             assinatura2:
-                "ADM DA @ FANPAGE @D.MARCOEFFECT"
+                "ADM DA @FANPAGE_D.MARCOEFFECT"
         }
 
     };
