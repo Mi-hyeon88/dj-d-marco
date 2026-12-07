@@ -24,6 +24,9 @@ document.addEventListener("DOMContentLoaded", () => {
             avisoAtualizacao:
                 "페이지 업데이트 중",
 
+            carregandoTexto:
+                "로딩 중…",
+
             data:
                 "2026년 12월",
 
@@ -98,6 +101,9 @@ document.addEventListener("DOMContentLoaded", () => {
             avisoAtualizacao:
                 "Página em atualização",
 
+            carregandoTexto:
+                "Carregando…",
+
             data:
                 "Dezembro de 2026",
 
@@ -171,6 +177,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
             avisoAtualizacao:
                 "Page being updated",
+
+            carregandoTexto:
+                "Loading…",
 
             data:
                 "December 2026",

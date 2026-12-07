@@ -191,6 +191,21 @@
             <div class="aviso-atualizacao" role="status" data-i18n="avisoAtualizacao">Página em atualização</div>
             <!-- FIM DO AVISO: PÁGINA EM ATUALIZAÇÃO -->
 
+            <!-- =====================================================
+                 CARREGANDO — ENQUANTO A PÁGINA ESTÁ EM ATUALIZAÇÃO
+                 Mostra só o ícone de carregando e esconde o
+                 conteúdo abaixo (está escondido no CSS, na regra
+                 ".conteudo" / ".agradecimento-assinatura" marcada
+                 como "ESCONDER CONTEÚDO").
+                 Para liberar o conteúdo depois: apague este bloco
+                 e remova o "display: none" dessas regras no CSS.
+            ====================================================== -->
+            <div class="carregando" role="status">
+                <span class="carregando-icone" aria-hidden="true"></span>
+                <p data-i18n="carregandoTexto">Carregando…</p>
+            </div>
+            <!-- FIM DO CARREGANDO -->
+
             <!--
               FOTO DE FUNDO DA SESSÃO (para depois)
               Por enquanto o fundo é preto liso, como pedido.
