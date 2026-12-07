@@ -1370,6 +1370,14 @@ body {
     text-underline-offset: 3px;
 }
 
+.perfis-oficiais {
+    text-align: center;
+    color: var(--dourado-claro);
+    font-size: 16px;
+    letter-spacing: 2px;
+    margin: 18px 0 10px;
+}
+
 .contato-ig {
     display: flex;
     align-items: center;

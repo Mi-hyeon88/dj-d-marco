@@ -75,6 +75,9 @@ document.addEventListener("DOMContentLoaded", () => {
             idealizadora:
                 "프로젝트 기획자",
 
+            perfisOficiais:
+                "공식 프로필",
+
             convite:
                 "그에게 메시지나 특별한 순간을 남기고 싶으신가요?",
 
@@ -158,6 +161,9 @@ document.addEventListener("DOMContentLoaded", () => {
             idealizadora:
                 "Idealizadora do projeto",
 
+            perfisOficiais:
+                "Perfis Oficiais",
+
             convite:
                 "Quer deixar uma mensagem, um momento especial para ele?",
 
@@ -240,6 +246,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
             idealizadora:
                 "Project creator",
+
+            perfisOficiais:
+                "Official Profiles",
 
             convite:
                 "Would you like to leave a message, a special moment for him?",
