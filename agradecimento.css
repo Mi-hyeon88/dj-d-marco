@@ -9,7 +9,6 @@
 :root {
     --dourado: #c9a46a;
     --dourado-claro: #e1b36d;
-    --dourado-forte: #d4af37;
     --creme: #eee4d8;
     --preto: #030303;
 }
@@ -362,9 +361,10 @@ body {
 
     z-index: 5;
 
-    width: min(580px, 90%);
+    width: min(560px, 62%);
 
-    margin: 0 auto;
+    margin-left: clamp(45px, 7vw, 95px);
+    margin-right: auto;
 
     padding:
         150px
@@ -382,10 +382,10 @@ body {
     background-image:
         radial-gradient(1px 1px at 12% 8%, rgba(255, 255, 255, .9) 50%, transparent 51%),
         radial-gradient(1px 1px at 78% 14%, rgba(255, 255, 255, .7) 50%, transparent 51%),
-        radial-gradient(1.5px 1.5px at 88% 42%, rgba(212, 175, 55, .9) 50%, transparent 51%),
+        radial-gradient(1.5px 1.5px at 88% 42%, rgba(201, 164, 106, .9) 50%, transparent 51%),
         radial-gradient(1px 1px at 6% 58%, rgba(255, 255, 255, .6) 50%, transparent 51%),
         radial-gradient(1px 1px at 94% 74%, rgba(255, 255, 255, .8) 50%, transparent 51%),
-        radial-gradient(1.5px 1.5px at 30% 88%, rgba(212, 175, 55, .7) 50%, transparent 51%);
+        radial-gradient(1.5px 1.5px at 30% 88%, rgba(201, 164, 106, .7) 50%, transparent 51%);
     pointer-events: none;
 }
 
@@ -413,7 +413,7 @@ body {
 
     padding: 14px 20px;
 
-    background: var(--dourado-forte);
+    background: var(--dourado);
 
     color: #050505;
 
@@ -459,8 +459,8 @@ body {
     width: 56px;
     height: 56px;
 
-    border: 3px solid rgba(212, 175, 55, 0.25);
-    border-top-color: var(--dourado-forte);
+    border: 3px solid rgba(201, 164, 106, 0.25);
+    border-top-color: var(--dourado);
 
     border-radius: 50%;
 
@@ -497,7 +497,7 @@ body {
 }
 
 .agradecimento-conteudo .flor.dourada {
-    color: rgba(212, 175, 55, .9);
+    color: rgba(201, 164, 106, .9);
 }
 
 /* moldura de flores (flores-ramos.png) — opcional, desligada
@@ -518,28 +518,28 @@ body {
 ========================================================= */
 
 .agradecimento-conteudo .data {
-    color: var(--dourado-forte);
+    color: var(--dourado-claro);
     font-size: 15px;
     letter-spacing: .04em;
 }
 
 .agradecimento-conteudo h2 {
-    color: var(--dourado-forte);
-    font-size: clamp(30px, 4vw, 44px);
+    color: var(--dourado-claro);
+    font-size: clamp(26px, 3vw, 36px);
     font-weight: 400;
     line-height: 1.05;
     margin: 6px 0 8px;
 }
 
 .agradecimento-conteudo .divisor {
-    color: var(--dourado-forte);
+    color: var(--dourado-claro);
     letter-spacing: .35em;
     font-size: 11px;
     margin: 6px 0 12px;
 }
 
 .agradecimento-conteudo p {
-    font-size: 14px;
+    font-size: 13px;
     line-height: 1.7;
 }
 
@@ -548,22 +548,22 @@ body {
 }
 
 .agradecimento-conteudo .assinatura-lugar {
-    color: #c9a86a;
+    color: var(--dourado);
     font-size: 13px;
     margin-top: 18px;
     text-align: center;
 }
 
 .agradecimento-conteudo .assinatura {
-    font-family: 'Snell Roundhand', 'Segoe Script', cursive;
-    color: var(--dourado-forte);
+    font-family: "Brush Script MT", "Segoe Script", cursive;
+    color: var(--dourado-claro);
     font-size: 22px;
     margin-top: 4px;
     text-align: center;
 }
 
 .agradecimento-conteudo h3 {
-    color: var(--dourado-forte);
+    color: var(--dourado-claro);
     font-weight: 400;
     font-size: clamp(22px, 2.6vw, 28px);
     line-height: 1.15;
@@ -573,7 +573,7 @@ body {
 .agradecimento-conteudo h3 .voce-conhece {
     display: block;
     font-size: 17px;
-    color: var(--dourado-forte);
+    color: var(--dourado-claro);
 }
 
 .agradecimento-conteudo h3 .nome-grande {
@@ -614,7 +614,7 @@ body {
 }
 
 .agradecimento-conteudo .onde-encontrar {
-    color: var(--dourado-forte);
+    color: var(--dourado-claro);
     font-size: 15px;
     margin: 20px 0 10px;
 }
@@ -637,7 +637,7 @@ body {
     height: 120px;
     object-fit: cover;
     border-radius: 50%;
-    border: 3px solid var(--dourado-forte);
+    border: 3px solid var(--dourado);
 }
 
 
@@ -646,7 +646,7 @@ body {
 ========================================================= */
 
 .agradecimento-conteudo .idealizadora {
-    color: var(--dourado-forte);
+    color: var(--dourado-claro);
     font-size: 22px;
     font-weight: 400;
     margin: 32px 0 8px;
@@ -669,8 +669,8 @@ body {
 
 .agradecimento-conteudo .botao {
     display: inline-block;
-    color: var(--dourado-forte);
-    border: 1px solid var(--dourado-forte);
+    color: var(--dourado-claro);
+    border: 1px solid var(--dourado);
     border-radius: 999px;
     padding: 12px 52px;
     font-size: 16px;
@@ -680,7 +680,7 @@ body {
 }
 
 .agradecimento-conteudo .botao:hover {
-    background: rgba(212, 175, 55, .12);
+    background: rgba(201, 164, 106, .12);
 }
 
 .agradecimento-conteudo .ps {
@@ -825,6 +825,9 @@ body {
 
     .agradecimento-conteudo {
         width: calc(100% - 42px);
+
+        margin-left: auto;
+        margin-right: auto;
 
         padding:
             96px
