@@ -60,6 +60,12 @@ document.addEventListener("DOMContentLoaded", () => {
             perfil:
                 "ENTP · 염소자리 · 닭띠",
 
+            signoCapricornio:
+                "염소자리",
+
+            signoGalo:
+                "닭띠",
+
             tipoSanguineo:
                 "혈액형: 알 수 없음",
 
@@ -79,10 +85,10 @@ document.addEventListener("DOMContentLoaded", () => {
                 "P.S. 팬들의 모든 정보는 모두의 동의를 받아 게시되었습니다.",
 
             assinatura1:
-                "프로젝트 기획",
+                "D. MARCO PROJECT",
 
             assinatura2:
-                "ADM DA @FANPAGE_D.MARCOEFFECT"
+                "ADM DA @ FANPAGE @D.MARCOEFFECT"
         },
 
 
@@ -137,6 +143,12 @@ document.addEventListener("DOMContentLoaded", () => {
             perfil:
                 "ENTP · Capricórnio · Galo",
 
+            signoCapricornio:
+                "Capricórnio",
+
+            signoGalo:
+                "Galo",
+
             tipoSanguineo:
                 "Tipo sanguíneo: desconhecido",
 
@@ -156,10 +168,10 @@ document.addEventListener("DOMContentLoaded", () => {
                 "P.S. Todas as informações dos fãs foram publicadas com o consentimento de todos.",
 
             assinatura1:
-                "PROJETO IDEALIZADO PELA",
+                "D. MARCO PROJECT",
 
             assinatura2:
-                "ADM DA @FANPAGE_D.MARCOEFFECT"
+                "ADM DA @ FANPAGE @D.MARCOEFFECT"
         },
 
 
@@ -214,6 +226,12 @@ document.addEventListener("DOMContentLoaded", () => {
             perfil:
                 "ENTP · Capricorn · Rooster",
 
+            signoCapricornio:
+                "Capricorn",
+
+            signoGalo:
+                "Rooster",
+
             tipoSanguineo:
                 "Blood type: unknown",
 
@@ -233,10 +251,10 @@ document.addEventListener("DOMContentLoaded", () => {
                 "P.S. All fan information was published with everyone's consent.",
 
             assinatura1:
-                "A PROJECT CREATED BY",
+                "D. MARCO PROJECT",
 
             assinatura2:
-                "ADM DA @FANPAGE_D.MARCOEFFECT"
+                "ADM DA @ FANPAGE @D.MARCOEFFECT"
         }
 
     };
