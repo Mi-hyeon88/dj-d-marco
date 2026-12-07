@@ -6,7 +6,7 @@
 
     <title>D.MARCO — Agradecimento</title>
 
-    <link rel="stylesheet" href="agradecimento.css?v=24">
+    <link rel="stylesheet" href="agradecimento.css?v=25">
 </head>
 
 <body>
@@ -224,7 +224,28 @@
                          entre o balão e a cabeça dela. -->
                     <div class="agradecimento-boneca">
                         <div class="balao-flor">
-                            <svg class="flor-fundo" viewBox="0 0 200 200" preserveAspectRatio="none" aria-hidden="true"><path d="M190,100 L188,111 L182,121 L174,129 L166,136 L160,143 L155,152 L151,161 L145,171 L138,180 L128,186 L117,187 L105,184 L95,179 L86,174 L77,170 L68,168 L57,167 L46,165 L36,161 L27,153 L22,143 L21,131 L23,120 L25,109 L26,100 L25,91 L23,80 L21,69 L22,57 L27,47 L36,39 L46,35 L57,33 L68,32 L77,30 L86,26 L95,21 L105,16 L117,13 L128,14 L138,20 L145,29 L151,39 L155,48 L160,57 L166,64 L174,71 L182,79 L188,89 Z" /></svg>
+                            <!-- Flor de cerejeira (sakura) de verdade: 5 pétalas,
+                                 cada uma com o entalhe na ponta, como a 🌸.
+                                 Uma pétala desenhada e repetida 5x, girando 72°. -->
+                            <svg class="flor-fundo" viewBox="0 0 200 200" preserveAspectRatio="none" aria-hidden="true">
+                                <defs>
+                                    <path id="petala-sakura" d="M100,100 C82,82 66,64 64,44 C62,26 74,12 90,16 C95,18 98,23 100,30 C102,23 105,18 110,16 C126,12 138,26 136,44 C134,64 118,82 100,100 Z" />
+                                </defs>
+                                <g fill="#c9a46a" transform="translate(100 100) scale(1.03) translate(-100 -100)">
+                                    <use href="#petala-sakura" />
+                                    <use href="#petala-sakura" transform="rotate(72 100 100)" />
+                                    <use href="#petala-sakura" transform="rotate(144 100 100)" />
+                                    <use href="#petala-sakura" transform="rotate(216 100 100)" />
+                                    <use href="#petala-sakura" transform="rotate(288 100 100)" />
+                                </g>
+                                <g fill="#fbe7ec">
+                                    <use href="#petala-sakura" />
+                                    <use href="#petala-sakura" transform="rotate(72 100 100)" />
+                                    <use href="#petala-sakura" transform="rotate(144 100 100)" />
+                                    <use href="#petala-sakura" transform="rotate(216 100 100)" />
+                                    <use href="#petala-sakura" transform="rotate(288 100 100)" />
+                                </g>
+                            </svg>
                             <p class="ps-texto" data-i18n="ps">Cada mensagem e memória aqui presente foi compartilhada pelos fãs, com sua autorização para fazer parte deste espaço.</p>
                         </div>
                         <p class="coracoes" aria-hidden="true">♡ ♡</p>

@@ -1457,27 +1457,29 @@ body {
     pointer-events: none;
 }
 
-/* ---------- Balão em formato de flor + boneca mais para baixo ----------
-   A frase do P.S. saiu de baixo da boneca e subiu para o balão em
-   formato de flor, acima da cabeça dela. A boneca desceu (espaço
-   entre o balão e a cabeça dela). O balão é mais largo que a boneca
-   para a frase caber legível; o texto dentro dele é escuro porque
-   o fundo da flor é creme. A foto dele NÃO foi alterada. */
+/* ---------- Balão em formato de flor de cerejeira (sakura) ----------
+   Pesquisado: a sakura se reconhece pelas 5 pétalas, cada uma com
+   um pequeno entalhe na ponta. Uma pétala foi desenhada no SVG e
+   repetida 5x, girando 72° — rosa bem claro, com contorno dourado.
+   A frase do P.S. saiu de baixo da boneca e subiu para o balão,
+   acima da cabeça dela. A boneca desceu (espaço entre o balão e
+   a cabeça dela). O texto dentro é escuro para ler sobre o rosa
+   claro. A foto dele NÃO foi alterada. */
 .agradecimento-boneca {
-    flex: 0 0 198px;
+    flex: 0 0 216px;
     justify-content: flex-start;
 }
 
 .balao-flor {
     position: relative;
-    width: 198px;
-    min-height: 186px;
+    width: 216px;
+    min-height: 216px;
     box-sizing: border-box;
     display: flex;
     align-items: center;
     justify-content: center;
     text-align: center;
-    padding: 42px 38px 38px;
+    padding: 58px 54px 54px;
     margin-bottom: 4px;
 }
 
@@ -1489,21 +1491,14 @@ body {
     z-index: 0;
 }
 
-.flor-fundo path {
-    fill: rgba(247, 241, 230, .96);
-    stroke: #c9a46a;
-    stroke-width: 2;
-    stroke-linejoin: round;
-}
-
 .balao-flor::after {
     content: "";
     position: absolute;
     left: 50%;
-    bottom: 8px;
+    bottom: 14px;
     width: 12px;
     height: 12px;
-    background: #f7f1e6;
+    background: #fbe7ec;
     border-right: 1.5px solid #c9a46a;
     border-bottom: 1.5px solid #c9a46a;
     transform: translateX(-50%) rotate(45deg);
@@ -1533,13 +1528,13 @@ body {
 @media (max-width: 700px) {
 
     .agradecimento-boneca {
-        flex: 0 0 158px;
+        flex: 0 0 172px;
     }
 
     .balao-flor {
-        width: 158px;
-        min-height: 150px;
-        padding: 32px 28px 28px;
+        width: 172px;
+        min-height: 172px;
+        padding: 46px 42px 42px;
     }
 
     .balao-flor .ps-texto {
