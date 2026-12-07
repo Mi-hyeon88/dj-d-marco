@@ -34,7 +34,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 "감사합니다",
 
             agradecimento1:
-                "진심으로 감사합니다, 이 사이트를 만드는 데 함께해 주신 모든 분께.",
+                "진심으로 감사합니다, 이 사이트가 생명을 가질 수 있도록 도와주신 모든 분께.",
 
             agradecimento2:
                 "메시지와 추억, 신뢰를 보내주시고, 길이 어려워졌을 때 포기하지 않도록 힘을 주셔서 감사합니다.",
@@ -111,7 +111,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 "Obrigada",
 
             agradecimento1:
-                "Obrigada, do fundo do meu coração, a cada pessoa que colaborou com este site.",
+                "Obrigada, do fundo do meu coração, a cada pessoa que colaborou para que esse site pudesse ter vida.",
 
             agradecimento2:
                 "Obrigada pelas mensagens, pelas memórias, pela confiança e por me darem forças para não desistir quando o caminho ficou difícil.",
@@ -188,7 +188,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 "Thank You",
 
             agradecimento1:
-                "Thank you, from the bottom of my heart, to everyone who helped make this site.",
+                "Thank you, from the bottom of my heart, to everyone who helped bring this site to life.",
 
             agradecimento2:
                 "Thank you for the messages, the memories, the trust, and for giving me strength not to give up when the road got hard.",
