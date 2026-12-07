@@ -291,7 +291,8 @@ document.addEventListener("DOMContentLoaded", () => {
             nav: {
                 paraVoce: "당신을 위해",
                 mensagens: "메시지",
-                memorias: "추억"
+                memorias: "추억",
+                agradecimento: "감사"
             },
 
             idioma:
@@ -367,7 +368,8 @@ document.addEventListener("DOMContentLoaded", () => {
             nav: {
                 paraVoce: "PARA VOCÊ",
                 mensagens: "MENSAGENS",
-                memorias: "MEMÓRIAS"
+                memorias: "MEMÓRIAS",
+                agradecimento: "AGRADECIMENTO"
             },
 
             idioma:
@@ -443,7 +445,8 @@ document.addEventListener("DOMContentLoaded", () => {
             nav: {
                 paraVoce: "FOR YOU",
                 mensagens: "MESSAGES",
-                memorias: "MEMORIES"
+                memorias: "MEMORIES",
+                agradecimento: "THANK YOU"
             },
 
             idioma:

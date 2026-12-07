@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>D.MARCO — Agradecimento</title>
+
+    <link rel="stylesheet" href="agradecimento.css?v=1">
+</head>
+
+<body>
+
+    <main class="agradecimento-page">
+
+        <!-- =====================================================
+             NAVEGAÇÃO
+             (mesma estrutura da página Memórias, com o 4º item
+             Agradecimento. Esta página só é acessível por aqui:
+             não há atalho para ela nas outras páginas do site.)
+        ====================================================== -->
+
+        <header class="agradecimento-topo">
+
+            <nav class="agradecimento-navegacao">
+                <a
+                    href="index.html"
+                    class="agradecimento-link"
+                    data-nav="home"
+                    aria-label="Home"
+                >
+                    <svg
+                        class="icone-home"
+                        viewBox="0 0 24 24"
+                        xmlns="http://www.w3.org/2000/svg"
+                        aria-hidden="true"
+                    >
+                        <path
+                            d="M4 10.5
+                               L12 4
+                               L20 10.5
+                               V19
+                               H4
+                               V10.5Z"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.35"
+                            stroke-linejoin="round"
+                        />
+
+                        <path
+                            d="M9.5 19
+                               V13.5
+                               H14.5
+                               V19"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.35"
+                            stroke-linejoin="round"
+                        />
+                    </svg>
+                </a>
+
+                <a
+                    href="inicio.html"
+                    class="agradecimento-link"
+                    data-nav="paraVoce"
+                >
+                    <span data-i18n="nav.paraVoce">
+                        PARA VOCÊ
+                    </span>
+                </a>
+
+                <a
+                    href="mensagem.html"
+                    class="agradecimento-link"
+                    data-nav="mensagens"
+                >
+                    <span data-i18n="nav.mensagens">
+                        MENSAGENS
+                    </span>
+                </a>
+
+                <a
+                    href="memorias.html"
+                    class="agradecimento-link"
+                    data-nav="memorias"
+                >
+                    <span data-i18n="nav.memorias">
+                        MEMÓRIAS
+                    </span>
+                </a>
+
+                <a
+                    href="agradecimento.html"
+                    class="agradecimento-link ativo"
+                    data-nav="agradecimento"
+                >
+                    <span data-i18n="nav.agradecimento">
+                        AGRADECIMENTO
+                    </span>
+                </a>
+
+            </nav>
+
+
+            <!-- =================================================
+                 IDIOMA
+                 O idioma é lido do localStorage ("idiomaDMarco",
+                 padrão coreano) e aplicado ao carregar a página.
+            ================================================== -->
+
+            <div class="agradecimento-idiomas">
+
+                <button
+                    type="button"
+                    class="idioma-botao"
+                    data-idioma-botao
+                    aria-haspopup="true"
+                    aria-expanded="false"
+                >
+                    <span data-i18n="idioma">Idioma</span>
+                    <span class="idioma-seta" aria-hidden="true">▾</span>
+                </button>
+
+                <div
+                    class="idioma-menu"
+                    role="menu"
+                    hidden
+                >
+
+                    <button
+                        type="button"
+                        role="menuitem"
+                        data-idioma="ko"
+                    >
+                        한국어
+                    </button>
+
+                    <button
+                        type="button"
+                        role="menuitem"
+                        data-idioma="pt"
+                    >
+                        Português
+                    </button>
+
+                    <button
+                        type="button"
+                        role="menuitem"
+                        data-idioma="en"
+                    >
+                        English
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 MÚSICA
+            ================================================== -->
+
+            <button
+                class="agradecimento-musica"
+                type="button"
+                aria-label="Música"
+            >
+                ♫
+            </button>
+
+        </header>
+
+
+        <!-- =====================================================
+             CONTEÚDO — AGRADECIMENTO
+        ====================================================== -->
+
+        <section class="agradecimento-conteudo">
+
+            <!-- =====================================================
+                 AVISO: PÁGINA EM ATUALIZAÇÃO — REMOVER DEPOIS
+                 Este aviso aparece no topo da página para o caso
+                 de o Marco acessar antes de a página ficar pronta.
+                 Para remover: apague este bloco inteiro (daqui
+                 até "FIM DO AVISO"), a regra .aviso-atualizacao
+                 no agradecimento.css e a chave "avisoAtualizacao"
+                 no agradecimento.js.
+            ====================================================== -->
+            <div class="aviso-atualizacao" role="status" data-i18n="avisoAtualizacao">Página em atualização</div>
+            <!-- FIM DO AVISO: PÁGINA EM ATUALIZAÇÃO -->
+
+            <!--
+              FOTO DE FUNDO DA SESSÃO (para depois)
+              Por enquanto o fundo é preto liso, como pedido.
+              Quando tiver a foto de fundo, descomente a regra
+              no agradecimento.css (está marcada como
+              "FOTO DE FUNDO (para depois)").
+            -->
+
+            <!--
+              DECORAÇÃO DE FLORES (opcional)
+              O arquivo flores-ramos.png (flores e ramos com
+              fundo transparente) já está na pasta do site.
+              Para usá-lo como moldura da página, descomente
+              a linha abaixo. Ele é um quadro inteiro, então
+              só funciona bem como sobreposição em tela larga;
+              no celular pode cobrir o texto — por isso ficou
+              desligado por padrão.
+              <img class="agradecimento-flores" src="flores-ramos.png" alt="" aria-hidden="true">
+            -->
+
+            <span class="flor" aria-hidden="true" style="top:18px; right:26px;">✿</span>
+            <span class="flor dourada" aria-hidden="true" style="bottom:20px; left:22px;">✿</span>
+            <span class="flor" aria-hidden="true" style="bottom:64px; right:30px;">❀</span>
+
+            <div class="conteudo">
+
+                <p class="data" data-i18n="data">Dezembro de 2026</p>
+
+                <h2 data-i18n="titulo">Obrigada</h2>
+
+                <p class="divisor" aria-hidden="true">✦ —————— ✦</p>
+
+                <div class="agradecimento">
+                    <p data-i18n="agradecimento1">Obrigada, do fundo do meu coração, a cada pessoa que colaborou com este site.</p>
+                    <p data-i18n="agradecimento2">Obrigada pelas mensagens, pelas memórias, pela confiança e por me darem forças para não desistir quando o caminho ficou difícil.</p>
+                    <p data-i18n="agradecimento3">Iniciei esse projeto em agosto de 2026 e, depois de muitos desafios, finalmente consegui concluí-lo. Vocês são parte importante dele.</p>
+                    <p data-i18n="agradecimento4">O dia a dia é corrido, a gente sempre acha que vai poder dizer amanhã. Mas o amor precisa ser dito agora, enquanto a pessoa está aqui, podendo ouvir.</p>
+                    <p data-i18n="agradecimento5">Que todo esse amor chegue até o coração do D. Marco. E quê, nos dias nublados, este site possa ser a sua luz.</p>
+                </div>
+
+                <!--
+                  ASSINATURA (espaço reservado)
+                  Quando tiver a imagem da assinatura rubricada,
+                  troque o <p class="assinatura-lugar"> pela imagem.
+                -->
+                <p class="assinatura-lugar" data-i18n="assinaturaLugar">[ sua assinatura rubricada ]</p>
+                <p class="assinatura">ADM da Fanpage</p>
+
+                <h3>
+                    <span class="voce-conhece" data-i18n="voceConhece">Você conhece</span>
+                    <span class="nome-grande">D. MARCO?</span>
+                </h3>
+                <p class="divisor" aria-hidden="true">✦ —————— ✦</p>
+
+                <div class="ficha-wrap">
+
+                    <!--
+                      FOTO DO MARCO — AVATAR REDONDO (para depois)
+                      Descomente este bloco e troque "foto-marco.jpg"
+                      pelo arquivo da foto original dele. A moldura
+                      é dourada e redonda, ao lado da ficha.
+                    <figure class="agradecimento-avatar">
+                        <img src="foto-marco.jpg" alt="D. Marco">
+                    </figure>
+                    -->
+
+                    <div class="ficha">
+                        <p class="nomes"><span>Heo Jun</span><span>허준</span><span>Jinju</span></p>
+                        <p data-i18n="dataNascimento">29 de dezembro de 1993</p>
+                        <p data-i18n="perfil">ENTP &nbsp;·&nbsp; Capricórnio &nbsp;·&nbsp; Galo</p>
+                        <p data-i18n="tipoSanguineo">Tipo sanguíneo: desconhecido</p>
+
+                        <p class="onde-encontrar" data-i18n="ondeEncontrar">Onde encontrar o D. Marco:</p>
+                        <p class="contato">@d.marco.kr</p>
+                        <p class="contato">Booking: @plz1.moretequila</p>
+                        <p class="contato">A&amp;R: @vendors_official</p>
+                    </div>
+
+                </div>
+
+                <h3 class="idealizadora" data-i18n="idealizadora">Idealizadora do projeto</h3>
+                <p>ADM da &nbsp;@d.marcoeffect.fanpage</p>
+
+                <div class="convite">
+                    <p data-i18n="convite">Quer deixar uma mensagem, um momento especial para ele?</p>
+                    <!-- TROCAR O # PELO LINK DO FORMULÁRIO QUANDO TIVER O LINK -->
+                    <a class="botao" href="#" data-i18n="botao">Clique aqui &nbsp;→</a>
+                </div>
+
+                <p class="ps" data-i18n="ps">P.S. Todas as informações dos fãs foram publicadas com o consentimento de todos.</p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             ASSINATURA
+        ====================================================== -->
+
+        <footer class="agradecimento-assinatura">
+
+            <span class="linha-assinatura"></span>
+
+            <p data-i18n="assinatura1">
+                PROJETO IDEALIZADO PELA
+            </p>
+
+            <strong data-i18n="assinatura2">
+                ADM DA @FANPAGE_D.MARCOEFFECT
+            </strong>
+
+        </footer>
+
+    </main>
+
+
+    <script src="agradecimento.js?v=1"></script>
+    <script src="musica.js?v=6"></script>
+
+    <script data-goatcounter="https://jamila.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

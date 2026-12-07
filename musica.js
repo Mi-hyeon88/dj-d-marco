@@ -18,7 +18,7 @@
     ];
 
     var botao = document.querySelector(
-        ".inicio-musica, .mensagens-musica, .memorias-musica"
+        ".inicio-musica, .mensagens-musica, .memorias-musica, .agradecimento-musica"
     );
 
     /* Na página inicial não há botão ♫: a música
@@ -33,7 +33,8 @@
     estilo.textContent = [
         ".inicio-musica.tocando,",
         ".mensagens-musica.tocando,",
-        ".memorias-musica.tocando {",
+        ".memorias-musica.tocando,",
+        ".agradecimento-musica.tocando {",
         "    color: #ffd700;",
         "    text-shadow: 0 0 12px rgba(255, 215, 0, .8);",
         "}"
