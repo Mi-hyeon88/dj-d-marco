@@ -1359,13 +1359,15 @@ body {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    color: inherit;
-    text-decoration: none;
+    color: var(--dourado-claro);
+    text-decoration: underline;
+    text-underline-offset: 3px;
 }
 
 .contato-linha a {
-    color: inherit;
-    text-decoration: none;
+    color: var(--dourado-claro);
+    text-decoration: underline;
+    text-underline-offset: 3px;
 }
 
 .contato-ig {
@@ -1416,8 +1418,9 @@ body {
 }
 
 .agradecimento-conteudo .idealizadora-nome a {
-    color: inherit;
-    text-decoration: none;
+    color: var(--dourado-claro);
+    text-decoration: underline;
+    text-underline-offset: 3px;
 }
 
 .agradecimento-conteudo .convite p {
