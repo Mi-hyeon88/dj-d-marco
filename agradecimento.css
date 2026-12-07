@@ -56,22 +56,24 @@ body {
     width: 100%;
     min-height: 100svh;
 
-    /* Preto liso. Sem foto de fundo por enquanto. */
-    background: #050505;
+    /* Foto do Marco como plano de fundo, no mesmo formato
+       das outras páginas (ex.: .memorias-page):
+       imagem, cover, center top, sem repetir.
+       O escurecimento é só para o texto dourado/creme
+       continuar legível sobre a foto clara do parque. */
+    background:
+        linear-gradient(
+            rgba(3, 3, 3, 0.62),
+            rgba(3, 3, 3, 0.62)
+        ),
+        url("foto-marco-fundo.jpg");
+
+    background-size: cover;
+    background-position: center top;
+    background-repeat: no-repeat;
 
     overflow: hidden;
 }
-
-/* FOTO DE FUNDO (para depois):
-   Quando tiver a foto de fundo da sessão, descomente
-   a regra abaixo e troque o nome do arquivo.
-.agradecimento-page {
-    background-image: url("foto-fundo.jpg");
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-}
-*/
 
 
 /* =========================================================
