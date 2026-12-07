@@ -362,7 +362,7 @@ body {
 
     z-index: 5;
 
-    width: min(640px, 92%);
+    width: min(580px, 90%);
 
     margin: 0 auto;
 
@@ -535,16 +535,16 @@ body {
     color: var(--dourado-forte);
     letter-spacing: .35em;
     font-size: 11px;
-    margin: 8px 0 16px;
+    margin: 6px 0 12px;
 }
 
 .agradecimento-conteudo p {
-    font-size: 16px;
-    line-height: 1.6;
+    font-size: 14px;
+    line-height: 1.7;
 }
 
 .agradecimento-conteudo .agradecimento p {
-    margin-bottom: 12px;
+    margin-bottom: 10px;
 }
 
 .agradecimento-conteudo .assinatura-lugar {
@@ -588,17 +588,20 @@ body {
 
 .ficha-wrap {
     display: flex;
-    gap: 20px;
+    gap: 24px;
     align-items: flex-start;
+    justify-content: space-between;
 }
 
 .ficha-wrap .ficha {
-    flex: 1;
+    flex: 0 1 58%;
     min-width: 0;
 }
 
 .agradecimento-conteudo .ficha p {
-    margin-bottom: 8px;
+    margin-bottom: 14px;
+    line-height: 1.9;
+    letter-spacing: .03em;
 }
 
 .agradecimento-conteudo .ficha .nomes {
@@ -606,17 +609,18 @@ body {
 }
 
 .agradecimento-conteudo .ficha .nomes span {
-    margin-right: 22px;
+    margin-right: 16px;
+    letter-spacing: .06em;
 }
 
 .agradecimento-conteudo .onde-encontrar {
     color: var(--dourado-forte);
-    font-size: 16px;
-    margin: 18px 0 8px;
+    font-size: 15px;
+    margin: 20px 0 10px;
 }
 
 .agradecimento-conteudo .ficha .contato {
-    margin-bottom: 6px;
+    margin-bottom: 12px;
 }
 
 /* Avatar redondo com moldura dourada (para depois:
@@ -624,6 +628,7 @@ body {
 .agradecimento-avatar {
     margin: 0;
     flex-shrink: 0;
+    order: 2;
 }
 
 .agradecimento-avatar img {
@@ -667,8 +672,9 @@ body {
     color: var(--dourado-forte);
     border: 1px solid var(--dourado-forte);
     border-radius: 999px;
-    padding: 11px 36px;
+    padding: 12px 52px;
     font-size: 16px;
+    background: transparent;
     text-decoration: none;
     background: transparent;
 }
@@ -867,13 +873,21 @@ body {
         text-align: left;
     }
 
+    .ficha-wrap .ficha {
+        flex: none;
+    }
+
+    .agradecimento-avatar {
+        order: 0;
+    }
+
     .agradecimento-avatar {
         align-self: center;
     }
 
     .agradecimento-avatar img {
-        width: 110px;
-        height: 110px;
+        width: 96px;
+        height: 96px;
     }
 
     .ficha-wrap .ficha {
@@ -891,7 +905,16 @@ body {
 
     .agradecimento-conteudo p {
         font-size: 12px;
-        line-height: 1.5;
+        line-height: 1.6;
+    }
+
+    .agradecimento-conteudo .agradecimento p {
+        font-size: 11px;
+        line-height: 1.7;
+    }
+
+    .agradecimento-conteudo .ficha p {
+        margin-bottom: 12px;
     }
 
     .agradecimento-conteudo .data {
