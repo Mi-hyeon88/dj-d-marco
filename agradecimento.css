@@ -696,9 +696,10 @@ body {
 }
 
 .agradecimento-conteudo .assinatura {
-    font-family: "Great Vibes", "Brush Script MT", "Segoe Script", cursive;
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
     color: var(--dourado-claro);
-    font-size: 22px;
+    font-size: 18px;
     margin-top: 4px;
     text-align: center;
 }
@@ -1093,7 +1094,7 @@ body {
     }
 
     .agradecimento-conteudo .assinatura {
-        font-size: 12px;
+        font-size: 16px;
     }
 
     .agradecimento-conteudo .divisor {
@@ -1251,7 +1252,9 @@ body {
 }
 
 .agradecimento-conteudo .assinatura {
-    font-size: 24px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: 18px;
     margin-top: 22px;
 }
 
@@ -1394,7 +1397,7 @@ body {
     }
 
     .agradecimento-conteudo .assinatura {
-        font-size: 20px;
+        font-size: 16px;
     }
 
     .agradecimento-boneca {
