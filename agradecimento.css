@@ -404,10 +404,6 @@ body {
 
 .agradecimento-conteudo .conteudo {
     position: relative;
-
-    /* ESCONDER CONTEÚDO — ENQUANTO ESTÁ EM ATUALIZAÇÃO:
-       apague esta linha quando liberar a página. */
-    display: none;
 }
 
 /* =========================================================
@@ -842,10 +838,6 @@ body {
 ========================================================= */
 
 .agradecimento-assinatura {
-    /* ESCONDER CONTEÚDO — ENQUANTO ESTÁ EM ATUALIZAÇÃO:
-       apague esta linha quando liberar a página. */
-    display: none;
-
     position: relative;
 
     z-index: 8;
