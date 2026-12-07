@@ -1403,12 +1403,12 @@ body {
     margin-bottom: 2px;
 }
 
-.detalhe-idealizadora {
+.divisor-secao {
     text-align: center;
     color: var(--dourado-claro);
     font-size: 10px;
     letter-spacing: .3em;
-    margin: 8px 0 10px;
+    margin: 16px 0 0;
 }
 
 .agradecimento-conteudo .idealizadora-nome {
