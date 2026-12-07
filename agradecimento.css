@@ -588,26 +588,10 @@ body {
 }
 
 .balao-fala {
-    position: relative;
-    border: 1px solid var(--dourado);
-    border-radius: 16px;
-    padding: 10px 12px;
+    border: none;
+    padding: 0;
     margin-bottom: 12px;
     background: transparent;
-}
-
-.balao-fala::after {
-    content: "";
-    position: absolute;
-    bottom: -8px;
-    left: 50%;
-    width: 12px;
-    height: 12px;
-    margin-left: -6px;
-    border-right: 1px solid var(--dourado);
-    border-bottom: 1px solid var(--dourado);
-    background: var(--preto);
-    transform: rotate(45deg);
 }
 
 .balao-fala p {
@@ -1009,9 +993,8 @@ body {
     }
 
     .balao-fala {
-        padding: 7px 8px;
+        padding: 0;
         margin-bottom: 9px;
-        border-radius: 12px;
     }
 
     .balao-fala p {
