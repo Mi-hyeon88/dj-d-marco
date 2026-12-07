@@ -72,6 +72,9 @@ document.addEventListener("DOMContentLoaded", () => {
             tipoSanguineo:
                 "혈액형: 알 수 없음",
 
+            junto:
+                "🍅 함께 🍅",
+
             ondeEncontrar:
                 "D. Marco를 만날 수 있는 곳:",
 
@@ -161,6 +164,9 @@ document.addEventListener("DOMContentLoaded", () => {
             tipoSanguineo:
                 "Tipo sanguíneo: desconhecido",
 
+            junto:
+                "🍅 JUNTO 🍅",
+
             ondeEncontrar:
                 "Onde encontrar o D. Marco:",
 
@@ -249,6 +255,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
             tipoSanguineo:
                 "Blood type: unknown",
+
+            junto:
+                "🍅 TOGETHER 🍅",
 
             ondeEncontrar:
                 "Where to find D. Marco:",
