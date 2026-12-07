@@ -1415,6 +1415,11 @@ body {
     margin-top: 0;
 }
 
+.agradecimento-conteudo .idealizadora-nome a {
+    color: inherit;
+    text-decoration: none;
+}
+
 .agradecimento-conteudo .convite p {
     font-style: italic;
 }
