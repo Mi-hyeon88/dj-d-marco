@@ -56,24 +56,10 @@ body {
     width: 100%;
     min-height: 100svh;
 
-    /* Foto do Marco na praia como plano de fundo, no mesmo formato
-       das outras páginas (ex.: .memorias-page):
-       imagem, cover, center top, sem repetir.
-       O escurecimento é só para o texto dourado/creme
-       continuar legível sobre a foto clara da praia.
-       Arquivo enviado pela usuária com o nome original do Drive. */
-    background:
-        linear-gradient(
-            rgba(3, 3, 3, 0.62),
-            rgba(3, 3, 3, 0.62)
-        ),
-        url("IMG_20260209_161003_009.jpg");
-
-    background-size: cover;
-    background-position: center top;
-    background-repeat: no-repeat;
-
-    overflow: hidden;
+    /* Sem foto de fundo, por enquanto — fundo preto liso,
+       como na referência enviada (sem a foto do parque/praia
+       e sem a boneca). As estrelinhas ficam no .conteudo. */
+    background: var(--preto);
 }
 
 
@@ -565,6 +551,7 @@ body {
     color: #c9a86a;
     font-size: 14px;
     margin-top: 30px;
+    text-align: center;
 }
 
 .agradecimento-conteudo .assinatura {
@@ -572,6 +559,7 @@ body {
     color: var(--dourado-forte);
     font-size: 26px;
     margin-top: 6px;
+    text-align: center;
 }
 
 .agradecimento-conteudo h3 {
@@ -690,7 +678,7 @@ body {
 }
 
 .agradecimento-conteudo .ps {
-    text-align: center;
+    text-align: left;
     font-size: 14px;
     line-height: 1.6;
     color: #cfc8ba;
@@ -848,6 +836,39 @@ body {
 
     .ficha-wrap {
         flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        text-align: left;
+    }
+
+    .agradecimento-avatar {
+        align-self: center;
+    }
+
+    .agradecimento-avatar img {
+        width: 140px;
+        height: 140px;
+    }
+
+    .ficha-wrap .ficha {
+        width: 100%;
+    }
+
+    .agradecimento-conteudo .ficha .nomes {
+        font-size: 18px;
+        line-height: 1.6;
+    }
+
+    .agradecimento-conteudo .ficha .nomes span {
+        margin-right: 12px;
+    }
+
+    .agradecimento-conteudo p {
+        font-size: 16px;
+    }
+
+    .agradecimento-conteudo .divisor {
+        letter-spacing: .2em;
     }
 
     .agradecimento-assinatura p,
