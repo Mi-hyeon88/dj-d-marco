@@ -1385,11 +1385,21 @@ body {
 
 .agradecimento-conteudo .idealizadora {
     text-align: center;
+    margin-bottom: 2px;
+}
+
+.detalhe-idealizadora {
+    text-align: center;
+    color: var(--dourado-claro);
+    font-size: 10px;
+    letter-spacing: .3em;
+    margin: 8px 0 10px;
 }
 
 .agradecimento-conteudo .idealizadora-nome {
     text-align: center;
     font-size: 16px;
+    margin-top: 0;
 }
 
 .agradecimento-conteudo .convite p {
