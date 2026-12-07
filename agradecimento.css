@@ -824,9 +824,9 @@ body {
     }
 
     .agradecimento-conteudo {
-        width: calc(100% - 42px);
+        width: min(560px, 62%);
 
-        margin-left: auto;
+        margin-left: 21px;
         margin-right: auto;
 
         padding:
@@ -917,8 +917,8 @@ body {
     }
 
     .agradecimento-conteudo .agradecimento p {
-        font-size: 11px;
-        line-height: 1.7;
+        font-size: 10px;
+        line-height: 1.6;
     }
 
     .agradecimento-conteudo .ficha p {
@@ -978,9 +978,9 @@ body {
     }
 
     .agradecimento-conteudo {
-        width: calc(100% - 34px);
+        width: min(560px, 62%);
 
-        margin-left: auto;
+        margin-left: 17px;
         margin-right: auto;
 
         padding-top: 76px;
