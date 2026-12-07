@@ -48,6 +48,9 @@ document.addEventListener("DOMContentLoaded", () => {
             agradecimento5:
                 "이 모든 사랑이 D. Marco의 마음에 닿기를 바랍니다. 그리고 흐린 날에는 이 사이트가 그의 빛이 되기를 바랍니다.",
 
+            agradecimento6:
+                "그리고 이 페이지의 끝에서 새로운 메시지를 남기고, 추억을 공유하고, 그에게 몇 마디를 전할 수 있는 특별한 공간도 만나실 수 있습니다. 이미 참여하신 분들도 다시 참여하실 수 있습니다.",
+
             assinaturaLugar:
                 "[ sua assinatura rubricada ]",
 
@@ -134,6 +137,9 @@ document.addEventListener("DOMContentLoaded", () => {
             agradecimento5:
                 "Que todo esse amor chegue até o coração do D. Marco. E quê, nos dias nublados, este site possa ser a sua luz.",
 
+            agradecimento6:
+                "E, ao final desta página, você também encontrará um espaço especial para deixar novas mensagens, compartilhar uma memória ou dedicar algumas palavras a ele. Mesmo quem já participou pode participar novamente.",
+
             assinaturaLugar:
                 "[ sua assinatura rubricada ]",
 
@@ -219,6 +225,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
             agradecimento5:
                 "May all this love reach D. Marco's heart. And on cloudy days, may this site be his light.",
+
+            agradecimento6:
+                "And, at the end of this page, you will also find a special space to leave new messages, share a memory, or dedicate a few words to him. Even those who have already participated can participate again.",
 
             assinaturaLugar:
                 "[ sua assinatura rubricada ]",
