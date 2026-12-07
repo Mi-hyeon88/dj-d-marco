@@ -547,6 +547,70 @@ body {
     margin-bottom: 8px;
 }
 
+
+/* =========================================================
+   AGRADECIMENTO + BONEQUINHA
+   Texto à esquerda, bonequinha menor à direita, com os pés
+   na altura da última linha do texto. O balão de fala ao
+   lado dela traz a informação de consentimento.
+========================================================= */
+
+.agradecimento-linha {
+    display: flex;
+    gap: 16px;
+    align-items: flex-end;
+}
+
+.agradecimento-texto {
+    flex: 1;
+    min-width: 0;
+}
+
+.agradecimento-boneca {
+    flex: 0 0 150px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.agradecimento-boneca .boneca {
+    width: 130px;
+    height: auto;
+    display: block;
+}
+
+.balao-fala {
+    position: relative;
+    border: 1px solid var(--dourado);
+    border-radius: 16px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    background: transparent;
+}
+
+.balao-fala::after {
+    content: "";
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    width: 12px;
+    height: 12px;
+    margin-left: -6px;
+    border-right: 1px solid var(--dourado);
+    border-bottom: 1px solid var(--dourado);
+    background: var(--preto);
+    transform: rotate(45deg);
+}
+
+.balao-fala p {
+    margin: 0;
+    font-size: 11px;
+    line-height: 1.5;
+    color: var(--creme);
+    text-align: center;
+}
+
 .agradecimento-conteudo .assinatura-lugar {
     color: var(--dourado);
     font-size: 13px;
@@ -923,6 +987,29 @@ body {
 
     .agradecimento-conteudo .ficha p {
         margin-bottom: 12px;
+    }
+
+    .agradecimento-linha {
+        gap: 10px;
+    }
+
+    .agradecimento-boneca {
+        flex-basis: 100px;
+    }
+
+    .agradecimento-boneca .boneca {
+        width: 84px;
+    }
+
+    .balao-fala {
+        padding: 7px 8px;
+        margin-bottom: 9px;
+        border-radius: 12px;
+    }
+
+    .balao-fala p {
+        font-size: 9px;
+        line-height: 1.45;
     }
 
     .agradecimento-conteudo .data {
