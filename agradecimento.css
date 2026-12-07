@@ -544,6 +544,13 @@ body {
 }
 
 .agradecimento-conteudo .agradecimento p {
+    font-family: "Brush Script MT", "Segoe Script", cursive;
+    font-size: 18px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+.agradecimento-conteudo .agradecimento p {
     margin-bottom: 6px;
 }
 
@@ -981,7 +988,7 @@ body {
     }
 
     .agradecimento-conteudo .agradecimento p {
-        font-size: 9px;
+        font-size: 14px;
         line-height: 1.55;
     }
 
