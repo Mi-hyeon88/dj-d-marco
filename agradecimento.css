@@ -56,7 +56,7 @@ body {
     width: 100%;
     min-height: 100svh;
 
-    /* Foto do Marco como plano de fundo, no mesmo formato
+    /* Foto do Marco na praia como plano de fundo, no mesmo formato
        das outras páginas (ex.: .memorias-page):
        imagem, cover, center top, sem repetir.
        O escurecimento é só para o texto dourado/creme
@@ -66,7 +66,7 @@ body {
             rgba(3, 3, 3, 0.62),
             rgba(3, 3, 3, 0.62)
         ),
-        url("foto-marco-fundo.jpg");
+        url("foto-marco-praia.jpg");
 
     background-size: cover;
     background-position: center top;
