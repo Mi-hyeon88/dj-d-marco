@@ -52,7 +52,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 "[ sua assinatura rubricada ]",
 
             voceConhece:
-                "D. MARCO를 아시나요?",
+                "DMarco를 아시나요?",
 
             dataNascimento:
                 "1993년 12월 29일",
@@ -138,7 +138,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 "[ sua assinatura rubricada ]",
 
             voceConhece:
-                "Você conhece",
+                "Você conhece o DMarco?",
 
             dataNascimento:
                 "29 de dezembro de 1993",
@@ -224,7 +224,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 "[ sua assinatura rubricada ]",
 
             voceConhece:
-                "Do you know",
+                "Do you know DMarco?",
 
             dataNascimento:
                 "29 December 1993",

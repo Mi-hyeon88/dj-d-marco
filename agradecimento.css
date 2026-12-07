@@ -1411,6 +1411,19 @@ body {
     margin-bottom: 2px;
 }
 
+/* Faixa quase transparente dos tópicos — mesmo padrão e tamanho para todos */
+.agradecimento-conteudo .faixa-topico {
+    display: block;
+    background: rgba(225, 179, 109, .08);
+    color: var(--dourado-claro);
+    font-size: 16px;
+    font-weight: 400;
+    letter-spacing: 2px;
+    text-align: center;
+    padding: 8px 12px;
+    margin: 18px 0 12px;
+}
+
 .divisor-secao {
     text-align: center;
     color: var(--dourado-claro);
