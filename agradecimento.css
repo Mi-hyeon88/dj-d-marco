@@ -1450,3 +1450,33 @@ body {
     }
 
 }
+
+/* ---------- Fundo fixo da foto dele (sem esticar a foto) ----------
+   Antes a foto era fundo da página inteira e o navegador a esticava
+   até 3x para cobrir a altura da página — por isso ficava embaçada.
+   Agora a foto é uma imagem fixa do tamanho da TELA (100vw x 100svh):
+   no celular ela é até reduzida (fica nítida) e no computador é
+   ampliada só ~1,5x. A foto NÃO foi alterada, só o jeito de exibir.
+   object-position 33% 0% deixa o rosto dele à direita, como no
+   modelo, no celular. */
+.agradecimento-page {
+    background: transparent;
+}
+
+.fundo-marco {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100svh;
+    object-fit: cover;
+    object-position: 33% 0%;
+    z-index: 0;
+}
+
+.fundo-veo {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(rgba(3, 3, 3, .30), rgba(3, 3, 3, .30));
+    z-index: 1;
+    pointer-events: none;
+}
