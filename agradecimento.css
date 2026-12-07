@@ -1466,21 +1466,21 @@ body {
    a cabeça dela). O texto dentro é escuro para ler sobre o rosa
    claro. A foto dele NÃO foi alterada. */
 .agradecimento-boneca {
-    flex: 0 0 216px;
+    flex: 0 0 120px;
     justify-content: flex-start;
 }
 
 .balao-flor {
     position: relative;
-    width: 216px;
-    min-height: 216px;
+    width: 120px;
+    min-height: 120px;
     box-sizing: border-box;
     display: flex;
     align-items: center;
     justify-content: center;
     text-align: center;
-    padding: 58px 54px 54px;
-    margin-bottom: 4px;
+    padding: 34px 26px 30px;
+    margin-bottom: 0;
 }
 
 .flor-fundo {
@@ -1495,9 +1495,9 @@ body {
     content: "";
     position: absolute;
     left: 50%;
-    bottom: 14px;
-    width: 12px;
-    height: 12px;
+    bottom: 8px;
+    width: 8px;
+    height: 8px;
     background: #fbe7ec;
     border-right: 1.5px solid #c9a46a;
     border-bottom: 1.5px solid #c9a46a;
@@ -1511,40 +1511,41 @@ body {
     margin: 0;
     font-family: Georgia, "Times New Roman", serif;
     font-style: italic;
-    font-size: 10px;
-    line-height: 1.5;
+    font-size: 7.5px;
+    line-height: 1.4;
     color: #4a3a28;
     text-align: center;
 }
 
 .agradecimento-boneca .coracoes {
-    margin: 12px 0 0;
+    margin: 6px 0 0;
+    font-size: 10px;
 }
 
 .agradecimento-boneca .boneca {
-    margin-top: 16px;
+    margin-top: 8px;
 }
 
 @media (max-width: 700px) {
 
     .agradecimento-boneca {
-        flex: 0 0 172px;
+        flex: 0 0 96px;
     }
 
     .balao-flor {
-        width: 172px;
-        min-height: 172px;
-        padding: 46px 42px 42px;
+        width: 96px;
+        min-height: 96px;
+        padding: 28px 20px 24px;
     }
 
     .balao-flor .ps-texto {
-        font-size: 8.5px;
-        line-height: 1.45;
+        font-size: 6.5px;
+        line-height: 1.4;
     }
 
     .agradecimento-boneca .boneca {
         width: 88px;
-        margin-top: 12px;
+        margin-top: 6px;
     }
 
 }
