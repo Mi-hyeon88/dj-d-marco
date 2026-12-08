@@ -236,7 +236,7 @@ body {
         Helvetica,
         sans-serif;
 
-    font-size: 11px;
+    font-size: 13.53px;
 
     letter-spacing: 2px;
 
@@ -1031,7 +1031,7 @@ h2[data-i18n="playlists"] {
     .memorias-link {
         padding-bottom: 5px;
 
-        font-size: 7px;
+        font-size: 8.61px;
 
         letter-spacing: 1px;
 
@@ -1199,7 +1199,7 @@ h2[data-i18n="playlists"] {
     }
 
     .memorias-link {
-        font-size: 6.5px;
+        font-size: 8px;
 
         letter-spacing: 0.8px;
     }
