@@ -220,17 +220,18 @@
     /* Se o navegador bloquear o som, a música começa no
        primeiro toque: um toque real é gesto do usuário,
        então o play é permitido. Na página inicial o áudio
-       começa no mudo e o som volta no primeiro toque. */
+       começa no mudo e o som volta no primeiro toque.
+       O ouvinte NÃO se remove: se ela sair e voltar (o
+       navegador pode restaurar a página do cache), qualquer
+       toque precisa desmutar de novo. */
     function registrarComecarNoToque() {
         var comecarNoToque = function () {
-            audio.muted = false;
-            tocar();
-            document.removeEventListener(
-                "pointerdown", comecarNoToque
-            );
-            document.removeEventListener(
-                "touchstart", comecarNoToque
-            );
+            if (audio.muted) {
+                audio.muted = false;
+            }
+            if (audio.paused) {
+                tocar();
+            }
         };
 
         document.addEventListener(
@@ -240,6 +241,16 @@
             "touchstart", comecarNoToque
         );
     }
+
+
+    /* Se a página voltar do cache do navegador (botão
+       voltar), o áudio pode estar parado: tenta retomar
+       na inicial. O som volta no próximo toque. */
+    window.addEventListener("pageshow", function (evento) {
+        if (evento.persisted && autoplay && audio.paused) {
+            tocar();
+        }
+    });
 
 
     /* ---------- eventos do áudio ---------- */
