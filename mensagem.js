@@ -1823,6 +1823,25 @@ Nunca deixe de ser você mesmo!`
         criarListaPaises();
 
 
+        /* CORRECAO DO FLASH: esconder o cartao na hora, sem a
+           transicao de saida, antes de trocar o texto (senao o
+           texto novo aparece num flash antes da fada). A entrada
+           continua suave. */
+        if (mensagemCarta) {
+
+            mensagemCarta.style.transition = "none";
+
+            mensagemCarta.classList.remove(
+                "carta-visivel"
+            );
+
+            void mensagemCarta.offsetWidth;
+
+            mensagemCarta.style.transition = "";
+
+        }
+
+
         atualizarCartaAberta();
 
 
@@ -2358,18 +2377,26 @@ function animarFada() {
         }
 
 
-        indiceMensagem++;
-
-
+        /* VOLTAR AO GLOBO NA ULTIMA MENSAGEM: na ultima mensagem
+           do pais, a seta de proxima volta para o globo em vez de
+           voltar para a primeira mensagem. */
         if (
             indiceMensagem >=
-            mensagensPais.length
+            mensagensPais.length - 1
         ) {
 
-            indiceMensagem =
-                0;
+            limparAnimacaoMensagem();
+
+            mostrarEstado(
+                "mural"
+            );
+
+            return;
 
         }
+
+
+        indiceMensagem++;
 
 
         prepararMensagem();
