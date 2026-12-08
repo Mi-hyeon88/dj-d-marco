@@ -12,6 +12,11 @@
    salva e a página seguinte retoma do mesmo ponto.
    Na página inicial a música sempre começa tocando,
    mesmo que tenha sido pausada antes.
+   Limites do YouTube: o anúncio pré-roll pode atrasar o início e
+   zerar a posição ao trocar de página. Por isso a página inicial
+   começa com o som no mudo (o anúncio toca em segundo plano) e o
+   som volta no primeiro toque; e, ao trocar de página, a posição
+   é verificada e corrigida assim que a música estiver tocando.
    ====================================================== */
 (function () {
 
@@ -72,6 +77,13 @@
     /* A usuária tocou no ♫ antes do player ficar pronto. */
     var querTocar = false;
 
+    /* Retomada da posição ao trocar de página: o anúncio do
+       YouTube pode zerar a posição. Enquanto retomarPosicao
+       for verdadeiro, a posição é verificada e corrigida
+       assim que a música estiver tocando. */
+    var retomarPosicao = false;
+    var verificadorPosicao = null;
+
 
     /* ---------- continuar de onde parou ---------- */
 
@@ -125,6 +137,8 @@
     if (autoplay) {
         retomar = true;
     }
+
+    retomarPosicao = retomar && tempoSalvo > 5;
 
     /* Salva a posição de 5 em 5 segundos e na saída
        da página (é o momento da troca de página). */
@@ -208,6 +222,10 @@
        então o play é permitido. */
     function registrarComecarNoToque() {
         var comecarNoToque = function () {
+            if (player && player.unMute) {
+                player.unMute();
+            }
+
             tocar();
             document.removeEventListener(
                 "pointerdown", comecarNoToque
@@ -223,6 +241,51 @@
         document.addEventListener(
             "touchstart", comecarNoToque
         );
+    }
+
+
+    /* Verifica a posição por até 1 minuto: se a música estiver
+       tocando mas longe do ponto salvo (o anúncio zerou a posição),
+       volta para o ponto salvo. */
+    function iniciarVerificadorPosicao() {
+        if (!retomarPosicao || verificadorPosicao) return;
+
+        var tentativas = 0;
+        verificadorPosicao = setInterval(function () {
+            tentativas++;
+
+            if (!player || !player.getCurrentTime || tentativas > 30) {
+                clearInterval(verificadorPosicao);
+                verificadorPosicao = null;
+                retomarPosicao = false;
+                return;
+            }
+
+            var tempoAtual = player.getCurrentTime() || 0;
+
+            if (tempoAtual >= tempoSalvo - 5) {
+                clearInterval(verificadorPosicao);
+                verificadorPosicao = null;
+                retomarPosicao = false;
+                return;
+            }
+
+            if (
+                player.getPlayerState &&
+                player.getPlayerState() === YT.PlayerState.PLAYING
+            ) {
+                player.seekTo(tempoSalvo, true);
+            }
+        }, 2000);
+    }
+
+    function pararVerificadorPosicao() {
+        if (verificadorPosicao) {
+            clearInterval(verificadorPosicao);
+            verificadorPosicao = null;
+        }
+
+        retomarPosicao = false;
     }
 
 
@@ -243,6 +306,13 @@
             },
             events: {
                 onReady: function () {
+                    /* Página inicial: começa com o som no mudo para
+                       o anúncio tocar em segundo plano. O som volta
+                       no primeiro toque. */
+                    if (autoplay) {
+                        player.mute();
+                    }
+
                     /* Ela já tinha tocado no ♫ antes
                        do player ficar pronto. */
                     if (querTocar) {
@@ -281,6 +351,7 @@
                 onStateChange: function (evento) {
                     /* 0 = terminou, 1 = tocando, 2 = pausado. */
                     if (evento.data === YT.PlayerState.ENDED) {
+                        pararVerificadorPosicao();
                         videoAtual = (videoAtual + 1) % VIDEOS.length;
                         player.loadVideoById(VIDEOS[videoAtual]);
                         tocando = true;
@@ -291,6 +362,7 @@
 
                     if (evento.data === YT.PlayerState.PLAYING) {
                         tocando = true;
+                        iniciarVerificadorPosicao();
                     } else if (evento.data === YT.PlayerState.PAUSED) {
                         tocando = false;
                     }
