@@ -97,7 +97,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 "프로젝트 기획",
 
             assinatura2:
-                "ADM DA @FANPAGE_D.MARCOEFFECT"
+                "ADM DA @d.marcoeffect.fanpage"
         },
 
 
@@ -189,7 +189,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 "PROJETO IDEALIZADO PELA",
 
             assinatura2:
-                "ADM DA @FANPAGE_D.MARCOEFFECT"
+                "ADM DA @d.marcoeffect.fanpage"
         },
 
 
@@ -281,7 +281,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 "A PROJECT CREATED BY",
 
             assinatura2:
-                "ADM DA @FANPAGE_D.MARCOEFFECT"
+                "ADM DA @d.marcoeffect.fanpage"
         }
 
     };

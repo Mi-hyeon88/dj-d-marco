@@ -42,7 +42,7 @@ estrela:
                 "프로젝트 기획",
 
             assinatura2:
-                "ADM DA @FANPAGE_D.MARCOEFFECT"
+                "ADM DA @d.marcoeffect.fanpage"
         },
 
 
@@ -82,7 +82,7 @@ estrela:
                 "PROJETO IDEALIZADO PELA",
 
             assinatura2:
-                "ADM DA @FANPAGE_D.MARCOEFFECT"
+                "ADM DA @d.marcoeffect.fanpage"
         },
 
 
@@ -122,7 +122,7 @@ estrela:
                 "A PROJECT CREATED BY",
 
             assinatura2:
-                "ADM DA @FANPAGE_D.MARCOEFFECT"
+                "ADM DA @d.marcoeffect.fanpage"
         }
 
     };

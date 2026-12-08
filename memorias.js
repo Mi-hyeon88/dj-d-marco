@@ -366,7 +366,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 "프로젝트 기획",
 
             assinatura2:
-                "ADM DA @FANPAGE_D.MARCOEFFECT",
+                "ADM DA @d.marcoeffect.fanpage",
 
             alertaDownload:
                 "파일을 다운로드해서 갤러리에 저장하고 최고의 화질로 보세요. 사이트에서 일부 비디오를 압축하지만, 다운로드하면 원래 화질 그대로입니다."
@@ -446,7 +446,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 "PROJETO IDEALIZADO PELA",
 
             assinatura2:
-                "ADM DA @FANPAGE_D.MARCOEFFECT"
+                "ADM DA @d.marcoeffect.fanpage"
         },
 
 
@@ -523,7 +523,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 "A PROJECT CREATED BY",
 
             assinatura2:
-                "ADM DA @FANPAGE_D.MARCOEFFECT"
+                "ADM DA @d.marcoeffect.fanpage"
         }
 
     };
