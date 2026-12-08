@@ -10,6 +10,8 @@
    A música continua de onde parou ao trocar de página:
    a posição (música, tempo e se estava tocando) fica
    salva e a página seguinte retoma do mesmo ponto.
+   Na página inicial a música sempre começa tocando,
+   mesmo que tenha sido pausada antes.
    ====================================================== */
 (function () {
 
@@ -116,6 +118,13 @@
     var tempoSalvo = estadoSalvo ? (estadoSalvo.tempo || 0) : 0;
     /* Estava tocando quando saiu da página: retoma. */
     var retomar = !!(estadoSalvo && estadoSalvo.tocando);
+
+    /* Página inicial: sempre começa com a música,
+       mesmo que tenha sido pausada antes. Nas outras
+       páginas, a escolha de pausar continua valendo. */
+    if (autoplay) {
+        retomar = true;
+    }
 
     /* Salva a posição de 5 em 5 segundos e na saída
        da página (é o momento da troca de página). */
