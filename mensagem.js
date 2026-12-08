@@ -181,6 +181,9 @@ let animacaoMensagemId = 0;
             navMemorias:
                 "추억",
 
+            navAgradecimento:
+                "감사",
+
             fadaFala:
                 "메시지를 가져왔어요.",
 
@@ -258,6 +261,9 @@ let animacaoMensagemId = 0;
             navMemorias:
                 "MEMÓRIAS",
 
+            navAgradecimento:
+                "AGRADECIMENTO",
+
             fadaFala:
                 "Trouxe uma mensagem para você.",
 
@@ -334,6 +340,9 @@ let animacaoMensagemId = 0;
 
             navMemorias:
                 "MEMORIES",
+
+            navAgradecimento:
+                "THANK YOU",
 
             fadaFala:
                 "I brought you a message.",
