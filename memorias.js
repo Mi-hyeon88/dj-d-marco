@@ -1092,6 +1092,7 @@ document.addEventListener("DOMContentLoaded", () => {
         galeriaModal.classList.add("aberto");
         galeriaModal.setAttribute("aria-hidden", "false");
         if (momentoId) marcarMomentoVisto(momentoId, cartao);
+        if (momentoId) contarVisualizacaoMomento(momentoId);
     }
 
     function fecharGaleria() {
@@ -1220,6 +1221,45 @@ document.addEventListener("DOMContentLoaded", () => {
         if (cartao) cartao.classList.add("visto");
 
         atualizarProgresso();
+
+    }
+
+
+    /* ---------- CONTADOR DE VISUALIZAÇÕES (privado) ----------
+       Cada vez que alguém abre um momento (clica no cartão,
+       abre a galeria de fotos/vídeo ou toca no vídeo), conta
+       1 visualização daquele momento no GoatCounter, como
+       evento no caminho /memoria/<id>. Conta no máximo 1 vez
+       por carregamento da página, para um mesmo momento.
+       Nada aparece no site: os números só aparecem no painel
+       do GoatCounter, que só a dona do site acessa. */
+    const momentosContados = new Set();
+
+    function contarVisualizacaoMomento(id) {
+
+        if (!id || momentosContados.has(id)) return;
+
+        momentosContados.add(id);
+
+        try {
+
+            if (
+                window.goatcounter &&
+                typeof window.goatcounter.count === "function"
+            ) {
+
+                window.goatcounter.count({
+                    path: "/memoria/" + id,
+                    event: true
+                });
+
+            }
+
+        } catch (error) {
+
+            /* Contagem é opcional: nunca quebra o site. */
+
+        }
 
     }
 
@@ -1374,6 +1414,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 marcarMomentoVisto(momento.id, cartao);
 
+                contarVisualizacaoMomento(momento.id);
+
             });
 
             const icone = document.createElement("span");
@@ -1454,6 +1496,8 @@ document.addEventListener("DOMContentLoaded", () => {
         cartao.addEventListener("click", () => {
 
             marcarMomentoVisto(momento.id, cartao);
+
+            contarVisualizacaoMomento(momento.id);
 
         });
 
