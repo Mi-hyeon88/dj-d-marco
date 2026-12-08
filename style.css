@@ -655,3 +655,251 @@ overflow: hidden;
         font-size: 11px;
     }
 }
+
+/* ===== CONVITE DA FADINHA NA PAGINA INICIAL ===== */
+.convite-fada-site {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: max-content;
+    max-width: 94%;
+    /* No canto inferior direito da pagina, subido 5% da altura da tela. */
+    position: absolute;
+    right: 16px;
+    bottom: calc(20px + 5vh);
+    margin: 0;
+    text-decoration: none;
+    z-index: 2;
+    /* Sem contorno azul / luz azul ao tocar na fadinha. */
+    -webkit-tap-highlight-color: transparent;
+    outline: none;
+}
+.convite-fada-site:focus,
+.convite-fada-site:active {
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+}
+.convite-fada-site .fada-site {
+    flex: 0 0 auto;
+    position: relative;
+    width: 64px;
+}
+.convite-fada-site .fada-site img.fada {
+    display: block;
+    width: 64px;
+    height: auto;
+    /* Virada para a esquerda, olhando para a frase. */
+    transform: scaleX(-1);
+    filter: drop-shadow(0 0 6px rgba(201, 164, 106, 0.6));
+}
+.convite-fada-site .fada-site img.po {
+    display: block;
+    position: absolute;
+    left: 18px;
+    bottom: -6px;
+    width: 44px;
+    height: auto;
+    opacity: 1;
+    filter: drop-shadow(0 0 6px rgba(201, 164, 106, 0.8));
+    animation: fadaPoPisca 1.6s ease-in-out infinite alternate;
+}
+@keyframes fadaPoPisca {
+    0%   { opacity: 0.65; transform: scale(0.92); }
+    100% { opacity: 1;    transform: scale(1.05); }
+}
+.convite-fada-site .fada-brilho {
+    display: block;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 96px;
+    height: 96px;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle, rgba(255, 240, 190, 0.5) 0%, rgba(225, 179, 109, 0.28) 40%, rgba(225, 179, 109, 0) 70%);
+    border-radius: 50%;
+    filter: blur(4px);
+    animation: fadaPoPisca 1.6s ease-in-out infinite alternate;
+    pointer-events: none;
+}
+.convite-fada-site .po-particula {
+    display: block;
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    clip-path: polygon(50% 0%, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0% 50%, 38% 38%);
+    background: radial-gradient(circle, #fffbe8 0%, #f0d48a 45%, #c9a46a 75%, rgba(201, 164, 106, 0) 100%);
+    opacity: 0;
+    filter: drop-shadow(0 0 4px rgba(232, 200, 119, 0.9));
+    animation: fadaPoFluxoMini 1.8s ease-out infinite, fadaPoBrilho 0.9s ease-in-out infinite alternate;
+}
+.convite-fada-site .po-particula.p1 {
+    width: 10px; height: 10px;
+    left: 6px; bottom: 8px;
+}
+.convite-fada-site .po-particula.p2 {
+    width: 8px; height: 8px;
+    left: 12px; bottom: 14px;
+    animation-delay: 0.36s, 0.36s;
+}
+.convite-fada-site .po-particula.p3 {
+    width: 12px; height: 12px;
+    left: 2px; bottom: 2px;
+    animation-delay: 0.72s, 0.72s;
+}
+.convite-fada-site .po-particula.p4 {
+    width: 7px; height: 7px;
+    left: 14px; bottom: 4px;
+    animation-delay: 1.08s, 1.08s;
+}
+.convite-fada-site .po-particula.p5 {
+    width: 9px; height: 9px;
+    left: 4px; bottom: 20px;
+    animation-delay: 1.44s, 1.44s;
+}
+.convite-fada-site .po-particula.p6 {
+    width: 8px; height: 8px;
+    left: 48px; bottom: 18px;
+    animation-delay: 0.18s, 0.18s;
+}
+.convite-fada-site .po-particula.p7 {
+    width: 6px; height: 6px;
+    left: 56px; bottom: 8px;
+    animation-delay: 0.9s, 0.9s;
+}
+.convite-fada-site .po-brilho {
+    display: block;
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fffbe8 0%, #f0d48a 50%, rgba(201, 164, 106, 0) 100%);
+    filter: drop-shadow(0 0 4px rgba(255, 220, 140, 0.9));
+    animation: fadaPoPisca 1.6s ease-in-out infinite alternate;
+    pointer-events: none;
+}
+@keyframes fadaPoFluxoMini {
+    0%   { opacity: 0; transform: translate(0, 0) scale(0.5); }
+    18%  { opacity: 1; transform: translate(4px, 2px) scale(1); }
+    100% { opacity: 0; transform: translate(18px, 10px) scale(1.5); }
+}
+@keyframes fadaPoBrilho {
+    from { filter: drop-shadow(0 0 3px rgba(232, 200, 119, 0.6)) brightness(0.85); }
+    to   { filter: drop-shadow(0 0 7px rgba(255, 220, 140, 1)) brightness(1.15); }
+}
+/* ===== Explosao de po de fada ao tocar na fadinha ===== */
+.convite-fada-site .fada-site {
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+.convite-fada-site .explosao-particula {
+    display: block;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: var(--tam, 8px);
+    height: var(--tam, 8px);
+    margin-left: calc(var(--tam, 8px) / -2);
+    margin-top: calc(var(--tam, 8px) / -2);
+    background: radial-gradient(circle, #fffbe8 0%, #f0d48a 45%, #c9a46a 75%, rgba(201, 164, 106, 0) 100%);
+    filter: drop-shadow(0 0 4px rgba(232, 200, 119, 0.9));
+    opacity: 0;
+    pointer-events: none;
+    animation: fadaExplosao var(--dur, 1.4s) ease-out var(--delay, 0s) forwards;
+}
+.convite-fada-site .explosao-particula.estrela {
+    clip-path: polygon(50% 0%, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0% 50%, 38% 38%);
+}
+.convite-fada-site .explosao-particula.brilho {
+    border-radius: 50%;
+}
+@keyframes fadaExplosao {
+    0%   { opacity: 0; transform: translate(0, 0) scale(0.3); }
+    15%  { opacity: 1; transform: translate(calc(var(--dx) * 0.25), calc(var(--dy) * 0.25)) scale(1.1); }
+    60%  { opacity: 0.9; transform: translate(calc(var(--dx) * 0.75), calc(var(--dy) * 0.75)) scale(0.9); }
+    100% { opacity: 0; transform: translate(var(--dx), calc(var(--dy) - 10px)) scale(0.5); }
+}
+.convite-fada-site .fada-site.explodindo .fada-brilho {
+    animation: fadaBrilhoExplosao 0.9s ease-out;
+}
+@keyframes fadaBrilhoExplosao {
+    0%   { opacity: 0.6; transform: translate(-50%, -50%) scale(1); }
+    30%  { opacity: 1; transform: translate(-50%, -50%) scale(1.35); }
+    100% { opacity: 0.6; transform: translate(-50%, -50%) scale(1); }
+}
+.convite-fada-site .fada-texto {
+    display: block;
+    position: relative;
+    max-width: 165px;
+    text-align: center;
+    /* Sem balao: so a frase, no mesmo tamanho de antes. */
+    background: none;
+    border: none;
+    padding: 0;
+    /* A frase e encolhida inteira como imagem (zoom): baixar o px
+       da fonte nao funciona no celular, que aumenta letra miuda
+       sozinho para um tamanho minimo. */
+    zoom: 0.413;
+}
+.convite-fada-titulo {
+    display: block;
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    color: #efe3cd;
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 1.35;
+    letter-spacing: 0.3px;
+}
+.convite-fada-titulo .marco {
+    color: #e1b36d;
+    font-size: 1.25em;
+}
+.convite-fada-sub {
+    display: block;
+    margin: 5px 0 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    color: #efe3cd;
+    font-size: 9px;
+    line-height: 1.4;
+}
+@media (max-width: 700px) {
+    .convite-fada-site {
+        right: 12px;
+        bottom: calc(16px + 5vh);
+        gap: 8px;
+    }
+    .convite-fada-site .fada-site {
+        width: 48px;
+    }
+    .convite-fada-site .fada-site img.fada {
+        width: 48px;
+    }
+    .convite-fada-site .fada-site img.po {
+        width: 34px;
+        bottom: -5px;
+        left: 12px;
+    }
+    .convite-fada-site .fada-brilho {
+        width: 72px;
+        height: 72px;
+    }
+    .convite-fada-site .po-particula.p6 {
+        left: 36px; bottom: 14px;
+    }
+    .convite-fada-site .po-particula.p7 {
+        left: 42px; bottom: 6px;
+    }
+    .convite-fada-site .fada-texto {
+        max-width: 145px;
+        padding: 0;
+    }
+    .convite-fada-titulo {
+        font-size: 10px;
+    }
+    .convite-fada-sub {
+        margin-top: 4px;
+        font-size: 8px;
+    }
+}

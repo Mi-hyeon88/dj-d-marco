@@ -7,6 +7,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
         idioma: "언어",
 
+        convite: {
+            titulo: "<span class=\"marco\">마르코</span>와 함께한<br>추억을 남기고<br>싶으신가요?",
+            subtitulo: "사이트 안에<br>특별한 공간이<br>있어요."
+        },
+
         cards: [
             {
                 titulo: "당신을 위해",
@@ -29,6 +34,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
         idioma: "Idioma",
 
+        convite: {
+            titulo: "Quer deixar<br>registrado sua memória<br>com o <span class=\"marco\">Marco?</span>",
+            subtitulo: "Dentro do site<br>há uma sessão especial<br>para isso."
+        },
+
         cards: [
             {
                 titulo: "Para Você",
@@ -50,6 +60,11 @@ document.addEventListener("DOMContentLoaded", () => {
         pagina: "Welcome",
 
         idioma: "Language",
+
+        convite: {
+            titulo: "Want to leave<br>a memory with<br><span class=\"marco\">Marco?</span>",
+            subtitulo: "Inside the site<br>there's a special place<br>for that."
+        },
 
         cards: [
             {
@@ -125,6 +140,27 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
         });
+
+
+        /* =========================
+           CONVITE DA FADINHA
+        ========================== */
+
+        const tituloConvite = document.querySelector(
+            ".convite-fada-titulo"
+        );
+
+        const subConvite = document.querySelector(
+            ".convite-fada-sub"
+        );
+
+        if (tituloConvite && traducao.convite) {
+            tituloConvite.innerHTML = traducao.convite.titulo;
+        }
+
+        if (subConvite && traducao.convite) {
+            subConvite.innerHTML = traducao.convite.subtitulo;
+        }
 
 
         /* =========================
@@ -300,6 +336,89 @@ document.addEventListener("DOMContentLoaded", () => {
     } else {
 
         mudarIdioma("ko");
+
+    }
+
+    /* =========================
+       EXPLOSÃO DE PÓ DE FADA
+       Tocar na fadinha do convite espalha magia:
+       uma explosão delicada de partículas brilhantes
+       ao redor dela. Cada toque gera uma nova animação.
+    ========================== */
+
+    const fadaSite = document.querySelector(
+        ".convite-fada-site .fada-site"
+    );
+
+    if (fadaSite) {
+
+        fadaSite.addEventListener("click", () => {
+
+            /* Limite para não acumular partículas
+               com toques seguidos. */
+            const antigas = fadaSite.querySelectorAll(
+                ".explosao-particula"
+            );
+            if (antigas.length > 40) {
+                antigas.forEach((particula, i) => {
+                    if (i < 14) particula.remove();
+                });
+            }
+
+            const total = 14;
+
+            for (let i = 0; i < total; i++) {
+
+                const particula =
+                    document.createElement("span");
+
+                particula.className =
+                    "explosao-particula " +
+                    (i % 3 === 0 ? "brilho" : "estrela");
+
+                const angulo = Math.random() * Math.PI * 2;
+                const distancia = 18 + Math.random() * 30;
+                const dx = Math.cos(angulo) * distancia;
+                const dy = Math.sin(angulo) * distancia;
+
+                particula.style.setProperty(
+                    "--dx", dx.toFixed(1) + "px"
+                );
+                particula.style.setProperty(
+                    "--dy", dy.toFixed(1) + "px"
+                );
+                particula.style.setProperty(
+                    "--tam",
+                    (5 + Math.random() * 7).toFixed(1) + "px"
+                );
+                particula.style.setProperty(
+                    "--dur",
+                    (1.1 + Math.random() * 0.7).toFixed(2) + "s"
+                );
+                particula.style.setProperty(
+                    "--delay",
+                    (Math.random() * 0.12).toFixed(2) + "s"
+                );
+
+                particula.addEventListener(
+                    "animationend",
+                    () => particula.remove()
+                );
+
+                fadaSite.appendChild(particula);
+
+            }
+
+            /* O brilho da fadinha pulsa junto. */
+            fadaSite.classList.remove("explodindo");
+            void fadaSite.offsetWidth;
+            fadaSite.classList.add("explodindo");
+            setTimeout(
+                () => fadaSite.classList.remove("explodindo"),
+                950
+            );
+
+        });
 
     }
 
