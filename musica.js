@@ -288,12 +288,12 @@
 
     carregarFaixa(faixaAtual, tempoSalvo);
 
-    /* Página inicial: começa com o som no mudo para o
-       navegador liberar o autoplay. O som volta no
-       primeiro toque. */
-    if (autoplay) {
-        audio.muted = true;
-    }
+    /* Página inicial: tenta tocar COM SOM desde o início.
+       O navegador libera o som se a visitante já usou o
+       site antes (é o caso dela); se bloquear, o primeiro
+       toque tenta de novo (ver registrarComecarNoToque).
+       Não começar no mudo: o mudo era só para o anúncio
+       do YouTube, que não existe mais. */
 
     if (retomar) {
         tocar();
