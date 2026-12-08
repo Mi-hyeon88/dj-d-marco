@@ -65,6 +65,12 @@
     var faixaAtual = 0;
     /* A usuária tocou no ♫ antes do áudio ficar pronto. */
     var querTocar = false;
+    /* A usuária pausou de propósito no ♫ (ou um vídeo pausou
+       a música): um toque na tela NÃO pode retomar sozinho.
+       Sem isso, tocar num link de navegação depois de pausar
+       fazia a música voltar e a pausa não valia na outra
+       página. */
+    var pausadoPeloUsuario = false;
 
 
     /* ---------- continuar de onde parou ---------- */
@@ -187,6 +193,7 @@
         if (!audio.src) {
             querTocar = !querTocar;
             tocando = querTocar;
+            pausadoPeloUsuario = !querTocar;
             atualizarBotao();
             return;
         }
@@ -194,7 +201,9 @@
         if (tocando) {
             audio.pause();
             tocando = false;
+            pausadoPeloUsuario = true;
         } else {
+            pausadoPeloUsuario = false;
             tocar();
         }
 
@@ -213,23 +222,25 @@
         if (!tocando) return;
         audio.pause();
         tocando = false;
+        pausadoPeloUsuario = true;
         atualizarBotao();
     };
 
 
     /* Se o navegador bloquear o som, a música começa no
        primeiro toque: um toque real é gesto do usuário,
-       então o play é permitido. Na página inicial o áudio
-       começa no mudo e o som volta no primeiro toque.
+       então o play é permitido.
        O ouvinte NÃO se remove: se ela sair e voltar (o
        navegador pode restaurar a página do cache), qualquer
-       toque precisa desmutar de novo. */
+       toque precisa desmutar de novo. Mas ele NUNCA retoma
+       uma música pausada de propósito: se ela pausou no ♫
+       (ou um vídeo pausou), só o ♫ liga de novo. */
     function registrarComecarNoToque() {
         var comecarNoToque = function () {
             if (audio.muted) {
                 audio.muted = false;
             }
-            if (audio.paused) {
+            if (audio.paused && !pausadoPeloUsuario) {
                 tocar();
             }
         };
