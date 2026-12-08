@@ -1237,6 +1237,26 @@ Thank you for being exactly who you are. Muack!`
             en: "Music makes us forget our worries, and thanks to it, we can set our hearts free. Please keep bringing joy to people through music, and come back to Brazil soon!!! I love you!"
         },
 
+        "brasil-17": {
+            pt: `A capacidade de iluminar a vida dos outros é um dom. Será que alguém tão gentil pode mesmo existir em um mundo tão vasto?
+O que se vê aqui
+é apenas um fragmento
+do que meus olhos percebem
+e do que minha imaginação pinta.
+É difícil acreditar
+que uma alma possa carregar tanta luz.
+Mas até os céus mais brilhantes
+têm suas tempestades.
+Quando esses dias chegarem,
+espero que passem depressa.
+Assim como a sua luz, mesmo de longe, ilumina os meus dias,
+espero que a arte criada aqui possa iluminar os seus, mesmo que só um pouquinho.
+
+*Por Stoker
+
+Abril, 2026.`
+        },
+
         "internacional-1": {
             pt: "Quero que ele saiba que a energia dele fez o show do ElCapitxn ser ainda mais incrível para mim ♡"
         },
