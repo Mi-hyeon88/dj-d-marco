@@ -1800,6 +1800,18 @@ Nunca deixe de ser você mesmo!`
 
         }
 
+
+        /* SETA DE ANTERIOR ESCONDIDA NA PRIMEIRA MENSAGEM:
+           na primeira mensagem do pais, a seta de anterior
+           nao existe (senao ela voltaria para a ultima
+           mensagem). Nas outras, aparece normal. */
+        if (mensagemAnteriorBotao) {
+
+            mensagemAnteriorBotao.style.display =
+                indiceMensagem === 0 ? "none" : "";
+
+        }
+
     }
 
 
