@@ -1313,6 +1313,12 @@ button.momento-video {
     background: #000;
 }
 
+/* Video local (player nativo): mantem a proporcao do video
+   dentro da galeria, sem esticar. Nao afeta o iframe do Drive. */
+video.galeria-video {
+    object-fit: contain;
+}
+
 .galeria-topo {
     display: flex;
 
@@ -1377,6 +1383,35 @@ button.momento-video {
 
     font-size: 22px;
     line-height: 1;
+
+    cursor: pointer;
+}
+
+.galeria-baixar {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: fit-content;
+    min-height: 30px;
+
+    margin: 8px auto 0;
+    padding: 7px 23px;
+
+    color: #0a0a12;
+
+    background: var(--dourado);
+
+    border: none;
+    border-radius: 999px;
+
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 0.05em;
+
+    text-decoration: none;
 
     cursor: pointer;
 }

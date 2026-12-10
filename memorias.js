@@ -32,6 +32,35 @@ document.addEventListener("DOMContentLoaded", async () => {
     };
 
 
+    /* Videos hospedados no site (qualidade original).
+       id do arquivo no Drive -> caminho no repositorio.
+       Quando houver arquivo local, o video toca no player
+       nativo do navegador, sem depender do player do Drive
+       (que so funciona para quem esta logado no Google). */
+    let VIDEOS_LOCAIS = {
+        "1VaYsA5uhP-9KITmXp6roAy5bOUlHYlZ9": "memorias/videos/1VaYsA5uhP-9KITmXp6roAy5bOUlHYlZ9.mp4",
+        "1VXpJALlLfUjsz9GfUndt3Y6u0A5vVmqN": "memorias/videos/1VXpJALlLfUjsz9GfUndt3Y6u0A5vVmqN.mp4",
+        "1iyoclFM6tH68-WyCzGEqlmk6IawbCEqM": "memorias/videos/1iyoclFM6tH68-WyCzGEqlmk6IawbCEqM.mp4",
+        "1ZZnIaNJnTHpy0O3PQUAVNXItkQMuuU9H": "memorias/videos/1ZZnIaNJnTHpy0O3PQUAVNXItkQMuuU9H.mp4",
+        "152jhEfXpvI4ImnU1-SQNCmHmjQgzeMU-": "memorias/videos/152jhEfXpvI4ImnU1-SQNCmHmjQgzeMU-.mp4",
+        "13LQuqfbLN29EmoFfjdq9-sEjwOGVjCeR": "memorias/videos/13LQuqfbLN29EmoFfjdq9-sEjwOGVjCeR.mp4",
+        "1n4gEgqhjnb9F63zWlz5Q48sUq9-v2x-l": "memorias/videos/1n4gEgqhjnb9F63zWlz5Q48sUq9-v2x-l.mp4",
+        "1KHQveZ6e59fUJZBBA-T9p86It20yZX7C": "memorias/videos/1KHQveZ6e59fUJZBBA-T9p86It20yZX7C.mp4",
+        "1EC7sruI-XVItTly4vXeX-YkqvLgxwVo4": "memorias/videos/1EC7sruI-XVItTly4vXeX-YkqvLgxwVo4.mp4",
+        "1TqBeAb0T657582ZNMgv-DIna31xR2Ir2": "memorias/videos/1TqBeAb0T657582ZNMgv-DIna31xR2Ir2.mp4",
+        "1Tj2gPS-9g637vCXxHqt7ZgBtyUywXIym": "memorias/videos/1Tj2gPS-9g637vCXxHqt7ZgBtyUywXIym.mp4",
+        "1suX9Qae9RVnE1QCNJgmcYcwMpv83bdl8": "memorias/videos/1suX9Qae9RVnE1QCNJgmcYcwMpv83bdl8.mp4",
+        "1AXNfTH0IqzeHbO4WYpmm65H-jXdq9IvU": "memorias/videos/1AXNfTH0IqzeHbO4WYpmm65H-jXdq9IvU.mp4",
+        "1ZJT7pVRNdTExscFR4rP47uwthsTeS3aU": "memorias/videos/1ZJT7pVRNdTExscFR4rP47uwthsTeS3aU.mp4",
+        "1C7kqLgc-EYuVIVSy3UqrNv2anSBoy12p": "memorias/videos/1C7kqLgc-EYuVIVSy3UqrNv2anSBoy12p.mp4",
+        "1ht1ZG1k7-0g84CEqiAVWdaKwGQapxn_X": "memorias/videos/1ht1ZG1k7-0g84CEqiAVWdaKwGQapxn_X.mp4",
+        "1tCi7Y2d9kBpjzq4ZR-5xDNH4Qg-v6goy": "memorias/videos/1tCi7Y2d9kBpjzq4ZR-5xDNH4Qg-v6goy.mp4",
+        "1SZmMna5U7qoYiZazG3tKRmBVVvCPdJqj": "memorias/videos/1SZmMna5U7qoYiZazG3tKRmBVVvCPdJqj.mp4",
+        "1vHjEbP4pKYDAFGCz5a0ojeButxbZH8_L": "memorias/videos/1vHjEbP4pKYDAFGCz5a0ojeButxbZH8_L.mp4",
+        "1B4mSSwjsRYzLTFB_NuY4vcywUc3KbwG-": "memorias/videos/1B4mSSwjsRYzLTFB_NuY4vcywUc3KbwG-.mp4"
+    };
+
+
     /* =====================================================
        MÚSICAS — título limpo, nota traduzida, YouTube direto
        Chave: "lembra-<id>" ou "indica-<id>".
@@ -369,7 +398,10 @@ document.addEventListener("DOMContentLoaded", async () => {
                 "ADM DA @fanpage.d.marco",
 
             alertaDownload:
-                "파일을 다운로드해서 갤러리에 저장하고 최고의 화질로 보세요. 사이트에서 일부 비디오를 압축하지만, 다운로드하면 원래 화질 그대로입니다."
+                "파일을 다운로드해서 갤러리에 저장하고 최고의 화질로 보세요. 사이트에서 일부 비디오를 압축하지만, 다운로드하면 원래 화질 그대로입니다.",
+
+            baixar:
+                "다운로드"
         },
 
 
@@ -420,6 +452,9 @@ document.addEventListener("DOMContentLoaded", async () => {
 
             alertaDownload:
                 "Baixe o arquivo para guardar na sua galeria e ver com a melhor qualidade. Alguns vídeos o site comprime, mas no download a qualidade é a original.",
+
+            baixar:
+                "Baixar",
 
             verMais:
                 "ver mais",
@@ -497,6 +532,9 @@ document.addEventListener("DOMContentLoaded", async () => {
 
             alertaDownload:
                 "Download the file to save it in your gallery and watch it in the best quality. The site compresses some videos, but the download keeps the original quality.",
+
+            baixar:
+                "Download",
 
             verMais:
                 "see more",
@@ -931,6 +969,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     let galeriaConteudo = null;
     let galeriaContador = null;
     let galeriaAlertaDownload = null;
+    let galeriaBotaoBaixar = null;
     let galeriaSetaAnt = null;
     let galeriaSetaProx = null;
     let galeriaMidia = [];
@@ -985,6 +1024,10 @@ document.addEventListener("DOMContentLoaded", async () => {
         galeriaAlertaDownload = document.createElement("div");
         galeriaAlertaDownload.className = "galeria-alerta-download";
 
+        galeriaBotaoBaixar = document.createElement("a");
+        galeriaBotaoBaixar.className = "galeria-baixar";
+        galeriaBotaoBaixar.style.display = "none";
+
         const nav = document.createElement("div");
         nav.className = "galeria-nav";
         nav.appendChild(galeriaSetaAnt);
@@ -994,6 +1037,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         caixa.appendChild(topo);
         caixa.appendChild(galeriaConteudo);
         caixa.appendChild(nav);
+        caixa.appendChild(galeriaBotaoBaixar);
         caixa.appendChild(galeriaAlertaDownload);
         galeriaModal.appendChild(caixa);
 
@@ -1047,21 +1091,35 @@ document.addEventListener("DOMContentLoaded", async () => {
             img.alt = "";
             galeriaConteudo.appendChild(img);
         } else {
-            /* Video: player do Drive embutido (reproduz .mov
-               e .mp4 em qualidade original, sem sair do site).
-               Pausa a música do site para não misturar os sons. */
+            /* Video: se houver arquivo local, usa o player
+               nativo do navegador (toca sem login no Google);
+               senao, usa o player do Drive embutido (reproduz
+               .mov e .mp4 em qualidade original, sem sair do
+               site). Pausa a música do site para não misturar
+               os sons. */
             if (typeof window.pausarMusicaSite === "function") {
                 window.pausarMusicaSite();
             }
 
-            const frame = document.createElement("iframe");
-            frame.className = "galeria-video";
-            frame.src =
-                "https://drive.google.com/file/d/" +
-                item.id + "/preview";
-            frame.setAttribute("allowfullscreen", "");
-            frame.setAttribute("allow", "fullscreen");
-            galeriaConteudo.appendChild(frame);
+            const videoLocal = VIDEOS_LOCAIS[item.id];
+            if (videoLocal) {
+                const video = document.createElement("video");
+                video.className = "galeria-video";
+                video.src = videoLocal;
+                video.controls = true;
+                video.preload = "metadata";
+                video.setAttribute("playsinline", "");
+                galeriaConteudo.appendChild(video);
+            } else {
+                const frame = document.createElement("iframe");
+                frame.className = "galeria-video";
+                frame.src =
+                    "https://drive.google.com/file/d/" +
+                    item.id + "/preview";
+                frame.setAttribute("allowfullscreen", "");
+                frame.setAttribute("allow", "fullscreen");
+                galeriaConteudo.appendChild(frame);
+            }
         }
 
         galeriaContador.textContent =
@@ -1073,6 +1131,38 @@ document.addEventListener("DOMContentLoaded", async () => {
             if (ehVideo) {
                 const t = traducoes[idiomaAtual];
                 galeriaAlertaDownload.textContent = t?.alertaDownload || "";
+            }
+        }
+
+        /* Botao "Baixar": aparece so com video aberto e baixa
+           o arquivo com a qualidade original. Video local baixa
+           o proprio arquivo do site; video do Drive baixa pelo
+           link de download do Drive (arquivo original). */
+        if (galeriaBotaoBaixar) {
+            if (item.tipo === "video") {
+                const t = traducoes[idiomaAtual];
+                galeriaBotaoBaixar.style.display = "";
+                galeriaBotaoBaixar.textContent =
+                    "\u2193 " + (t?.baixar || "Baixar");
+                galeriaBotaoBaixar.setAttribute(
+                    "aria-label", t?.baixar || "Baixar");
+                const videoLocal = VIDEOS_LOCAIS[item.id];
+                if (videoLocal) {
+                    galeriaBotaoBaixar.href = videoLocal;
+                    galeriaBotaoBaixar.setAttribute("download", "");
+                    galeriaBotaoBaixar.removeAttribute("target");
+                    galeriaBotaoBaixar.removeAttribute("rel");
+                } else {
+                    galeriaBotaoBaixar.href =
+                        "https://drive.google.com/uc?export=download&id=" +
+                        item.id;
+                    galeriaBotaoBaixar.removeAttribute("download");
+                    galeriaBotaoBaixar.setAttribute("target", "_blank");
+                    galeriaBotaoBaixar.setAttribute("rel", "noopener");
+                }
+            } else {
+                galeriaBotaoBaixar.style.display = "none";
+                galeriaBotaoBaixar.removeAttribute("href");
             }
         }
 
@@ -1219,6 +1309,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             if (dados.traducoes_momentos) traducoesMomentos = dados.traducoes_momentos;
             if (dados.musicas_limpas) MUSICAS_LIMPAS = dados.musicas_limpas;
             if (dados.fotos_locais) FOTOS_LOCAIS = dados.fotos_locais;
+            if (dados.videos_locais) VIDEOS_LOCAIS = dados.videos_locais;
         }
     } catch (erro) {
         /* Sem data.json: segue com os dados fixos. */
