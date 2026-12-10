@@ -389,6 +389,30 @@
       "musicaIndica": "Rkt de la argentina",
       "fonte": "outro-formulario",
       "status": "publicado"
+    },
+    {
+      "id": "br-gaby",
+      "nome": "Gaby🫶🏼",
+      "instagram": "Gabykaren02",
+      "pais": "Brasil",
+      "momento": "Quando eu conheci o Marco em 2025 foi literalmente quando eu entrei para um mundo totalmente contrário ao que eu vivia. Eu fiquei encantada com a felicidade dele, o sorriso dele e obviamente com o seu trabalho. Em 2026, no primeiro show que fui em brasilia foi simplesmente incrível, a animação que ele estava mesmo todos estando extremamente cansados pq tinha chegado da viagem no mesmo dia, me deixou hipnotizada. Eu queria muito tirar uma foto com ele para eternizar esse momento porém eu n estava na grade, então como eu não tinha certeza se ia conseguir eu fiquei meio apreensiva. Mas quando estava voltando da foto com El dei de cara com ele e mesmo morrendo de vergonha eu pedi para tirar a foto. Como sempre ele foi super incrível e simplesmente a foto ficou tão perfeita e me trás uma paz tao grande que nem sei explicar🫶🏼😍 sou completamente apaixonada nesses fotos pq foram extremamente espontâneas.",
+      "resposta_curta_momento": "Simm",
+      "midia": [
+        {
+          "id": "1wqX1maP5vSLz1M4WOtApacHz4s1dKT3t",
+          "tipo": "foto"
+        },
+        {
+          "id": "1Gw-quirKquuMTvWRW7Fu0wa-x42KS8sj",
+          "tipo": "foto"
+        }
+      ],
+      "musicaLembra": "Fantastic baby - big bang",
+      "musicaIndica": "Aqueles olhos - Dom M",
+      "fonte": "dedicado-ao-d-marco",
+      "status": "Aprovado",
+      "data_envio": "2026-12-09 22:31",
+      "autorizacao": "Autorizo a publicação da minha mensagem, junto com a forma de identificação que escolhi, no site criado para este projeto."
     }
   ],
   "traducoes_momentos": {
@@ -496,6 +520,11 @@
       "pt": "Você encheu meu coração de alegria no momento certo da minha vida 🥹🫶",
       "en": "You filled my heart with joy at just the right moment in my life 🥹🫶",
       "ko": "제 인생의 딱 맞는 순간에 제 마음을 기쁨으로 채워줬어요 🥹🫶"
+    },
+    "br-gaby": {
+      "pt": "Quando eu conheci o Marco em 2025 foi literalmente quando eu entrei para um mundo totalmente contrário ao que eu vivia. Eu fiquei encantada com a felicidade dele, o sorriso dele e obviamente com o seu trabalho. Em 2026, no primeiro show que fui em brasilia foi simplesmente incrível, a animação que ele estava mesmo todos estando extremamente cansados pq tinha chegado da viagem no mesmo dia, me deixou hipnotizada. Eu queria muito tirar uma foto com ele para eternizar esse momento porém eu n estava na grade, então como eu não tinha certeza se ia conseguir eu fiquei meio apreensiva. Mas quando estava voltando da foto com El dei de cara com ele e mesmo morrendo de vergonha eu pedi para tirar a foto. Como sempre ele foi super incrível e simplesmente a foto ficou tão perfeita e me trás uma paz tao grande que nem sei explicar🫶🏼😍 sou completamente apaixonada nesses fotos pq foram extremamente espontâneas.",
+      "en": "When I met Marco in 2025, it was literally when I entered a world completely opposite to the one I lived in. I was enchanted by his happiness, his smile, and obviously his work. In 2026, the first show I went to, in Brasília, was simply incredible — the energy he had, even though everyone was extremely tired because they had arrived from a trip that same day, left me mesmerized. I really wanted to take a photo with him to make the moment last forever, but I wasn't at the barrier, so since I wasn't sure I'd manage it, I got a bit anxious. But when I was coming back from the photo with El, I ran into him, and even though I was dying of embarrassment, I asked to take a photo. As always, he was super amazing, and the photo turned out so perfect and brings me such great peace that I can't even explain 🫶🏼😍 I'm completely in love with these photos because they were extremely spontaneous.",
+      "ko": "2025년에 마르코를 만났을 때, 저는 말 그대로 제가 살던 세상과 완전히 반대되는 세상에 들어갔어요. 그의 행복, 그의 미소, 그리고 당연히 그의 일에 매료되었어요. 2026년, 브라질리아에서 간 첫 공연은 정말 놀라웠어요. 모두가 그날 여행에서 돌아와서 극도로 피곤했는데도 그가 보여준 에너지에 저는 완전히 매료되었어요. 그 순간을 영원히 간직하기 위해 그와 사진을 찍고 싶었지만, 저는 바리케이드 앞에 있지 않았고, 찍을 수 있을지 확신이 없어서 조금 불안했어요. 그런데 엘과 사진을 찍고 돌아오던 길에 그와 마주쳤고, 부끄러워 죽을 것 같았지만 용기를 내어 사진을 찍어달라고 부탁했어요. 그는 언제나처럼 정말 멋졌고, 사진은 너무 완벽하게 나와서 말로 표현할 수 없을 만큼 큰 평화를 줘요 🫶🏼😍 이 사진들이 너무 자연스러워서 정말 사랑해요."
     }
   },
   "musicas_limpas": {
@@ -744,6 +773,18 @@
     "indica-int-rominacantero200": {
       "titulo": "RKT de la Argentina",
       "youtube": null
+    },
+    "lembra-br-gaby": {
+      "titulo": "Fantastic Baby — BIGBANG",
+      "youtube": "AAbokV76tkU",
+      "apple": "https://music.apple.com/br/song/fantastic-baby/1337452979",
+      "spotify": "https://open.spotify.com/track/26eV0R7nbqtlzh316ncU99"
+    },
+    "indica-br-gaby": {
+      "titulo": "Aqueles olhos — Dom M",
+      "youtube": "OA4H6nICVao",
+      "apple": "https://music.apple.com/br/song/aqueles-olhos/1001215687",
+      "spotify": "https://open.spotify.com/track/6G2Zfe5YH4JtTxyB1ulXTd"
     }
   },
   "fotos_locais": {
@@ -768,7 +809,21 @@
       "status": "Aprovado",
       "mensagem_en": "The ability to brighten the lives of others is a gift. Can someone so gentle truly exist in a world this vast? What is seen here\nis only a fragment\nof what my eyes perceive\nand what my imagination paints.\nIt is hard to believe\nthat a soul could carry so much light.\nBut even the brightest skies\nhave their storms.\nWhen those days come,\nI hope they pass quickly.\nJust as your light, even from afar, brightens my days,\nhope the art created here can brighten yours, even if only a little.\n*By Stoker\nAbril, 2026.",
       "mensagem_ko": "다른 사람들의 삶을 밝히는 능력은 선물입니다. 이렇게 넓은 세상에서 이렇게 다정한 사람이 정말 존재할 수 있을까요? 여기서 보이는 것은 제 눈이 보는 것과 제 상상력이 그리는 것의 일부분에 불과합니다. 한 영혼이 이렇게 많은 빛을 품을 수 있다는 게 믿기 어려워요. 하지만 가장 밝은 하늘에도 폭풍이 있습니다. 그런 날이 오면, 빨리 지나가길 바라요. 당신의 빛이 멀리서도 제 하루를 밝히듯, 여기서 만들어진 예술이 당신의 하루를 조금이라도 밝히길 바라요.\n\n*Stoker 씀\n\n2026년 4월."
+    },
+    {
+      "id": "brasil-18",
+      "nome": "Gaby🫶🏼",
+      "instagram": "Gabykaren02",
+      "pais": "Brasil",
+      "mensagem_original": "Marco eu torço muito para que você cresça mais e mais, você é incrível e sempre estarei aqui torcendo por você mesmo do outro lado do mundo 🫶🏼❤️‍🔥",
+      "mensagem_pt": "Marco eu torço muito para que você cresça mais e mais, você é incrível e sempre estarei aqui torcendo por você mesmo do outro lado do mundo 🫶🏼❤️‍🔥",
+      "mensagem_coreano": "마르코, 당신이 점점 더 성장하길 진심으로 응원해요. 당신은 정말 대단하고, 세상의 반대편에 있어도 저는 항상 여기서 당신을 응원할 거예요 🫶🏼❤️‍🔥",
+      "data_envio": "2026-12-09 22:31",
+      "fonte": "dedicado-ao-d-marco",
+      "status": "Aprovado",
+      "mensagem_en": "Marco, I really hope you keep growing more and more, you're amazing and I'll always be here cheering for you, even from the other side of the world 🫶🏼❤️‍🔥",
+      "mensagem_ko": "마르코, 당신이 점점 더 성장하길 진심으로 응원해요. 당신은 정말 대단하고, 세상의 반대편에 있어도 저는 항상 여기서 당신을 응원할 거예요 🫶🏼❤️‍🔥"
     }
   ],
-  "atualizado_em": "2026-12-10 06:41 UTC"
+  "atualizado_em": "2026-12-10 11:50 UTC"
 }
