@@ -351,10 +351,30 @@ def ler_planilha():
     return cabecalhos, valores[1:], drive, sheets, planilha_id, aba
 
 
+def _chave_cabecalho(texto):
+    """Chave de comparação de cabeçalhos da planilha.
+
+    O Forms numera as perguntas ("1. Como você gostaria...",
+    "2. Deixe seu Instagram @ aqui"...) e separa os idiomas
+    da 1ª coluna com "/" — o script esperava os textos sem
+    o número e sem as barras, e por isso não achava nenhuma
+    coluna (nome, mensagem etc.) e pulava todas as linhas.
+    Aqui o número inicial e as barras são ignorados.
+    """
+    t = normalizar(texto).replace("/", " ")
+    t = re.sub(r"^\d+\.\s*", "", t)
+    # Ignora emojis (🎵, 🎧...) que o Forms põe no fim de
+    # algumas perguntas; o script esperava o texto sem eles.
+    t = "".join(c for c in t
+                if unicodedata.category(c)[0] in "LMNP" or c == " ")
+    return " ".join(t.split())
+
+
 def indice_por_nome(cabecalhos, *nomes):
     for nome in nomes:
+        alvo = _chave_cabecalho(nome)
         for i, h in enumerate(cabecalhos):
-            if normalizar(h) == normalizar(nome):
+            if _chave_cabecalho(h) == alvo:
                 return i
     return None
 
@@ -364,14 +384,19 @@ def mapa_colunas(cabecalhos, idioma):
     if idioma == "ko":
         prefixos = {
             "nome": ["게시물에 당신의 이름이 어떻게 표시되기를 원하시나요?"],
-            "instagram": ["Instagram @을 여기에 남겨주세요"],
-            "pais": ["어느 나라 출신이신가요?"],
+            "instagram": ["Instagram @을 여기에 남겨주세요",
+                          "인스타그램 @를 남겨주세요"],
+            "pais": ["어느 나라 출신이신가요?",
+                     "어느 나라에서 오셨나요?"],
             "mensagem": ["Marco에게 메시지를 남겨주세요."],
-            "momento_curto": ["Marco와의 특별한 순간 중 애틋하게 기억나는 순간이 있나요?"],
+            "momento_curto": ["Marco와의 특별한 순간 중 애틋하게 기억나는 순간이 있나요?",
+                              "Marco와 함께한 특별한 순간 중 소중히 기억하는 순간이 있나요?"],
             "texto": ["텍스트"],
             "midia": ["사진 / 동영상"],
-            "lembra": ["Marco를 떠올리게 하는 노래는 무엇인가요?"],
-            "indica": ["Marco에게 들어보라고 추천하고 싶은 노래"],
+            "lembra": ["Marco를 떠올리게 하는 노래는 무엇인가요?",
+                       "Marco가 생각나는 노래가 있나요?"],
+            "indica": ["Marco에게 들어보라고 추천하고 싶은 노래",
+                       "Marco에게 들려주고 싶은 노래를 추천해 주세요"],
             "autorizacao": ["게시 동의."],
         }
     elif idioma == "en":
@@ -612,6 +637,11 @@ def baixar_e_converter(drive, drive_id, nome_original=""):
 def main():
     dados = carregar_dados_existentes()
     cabecalhos, linhas, drive, sheets, planilha_id, aba = ler_planilha()
+    print(f"Linhas lidas da planilha: {len(linhas)} | colunas: {len(cabecalhos)}")
+    for _idioma in IDIOMAS:
+        _mapa = mapa_colunas(cabecalhos, _idioma)
+        print(f"  colunas {_idioma}: nome={_mapa['nome']} mensagem={_mapa['mensagem']} "
+              f"texto={_mapa['texto']} status={_mapa['status']} idioma={_mapa['idioma']}")
 
     # FASE 1 — rascunhos de tradução (antes de publicar; não
     # precisa da coluna Status para acontecer).
@@ -701,8 +731,22 @@ def main():
         slug = slugify(nome)
         momento_id = ("br-" if eh_brasil else "int-") + slug
 
+        # Se o momento já existe publicado por outra origem
+        # (ex.: JamiStoker, que veio do formulário antigo e já
+        # está no site com fotos anexadas por fora), não cria
+        # um segundo momento igual nem mexe no que já está
+        # publicado. Só a mensagem do mural e as músicas
+        # são atualizadas abaixo.
+        momento_outra_fonte = next(
+            (mm for mm in momentos
+             if mm.get("id") == momento_id
+             and mm.get("fonte") != "dedicado-ao-d-marco"),
+            None)
+
         existente = por_nome_pais.get(chave)
-        if existente:
+        if momento_outra_fonte is not None:
+            momento = momento_outra_fonte
+        elif existente:
             momento = existente
             atualizados += 1
         else:
@@ -715,18 +759,19 @@ def main():
             por_nome_pais[chave] = momento
             novos += 1
 
-        momento["nome"] = nome
-        momento["instagram"] = instagram
-        momento["pais"] = pais
-        momento["momento"] = memoria_txt["pt"]
-        momento["resposta_curta_momento"] = momento_curto
-        momento["musicaLembra"] = musica_lembra
-        momento["musicaIndica"] = musica_indica
-        momento["status"] = "Aprovado"
+        if momento_outra_fonte is None:
+            momento["nome"] = nome
+            momento["instagram"] = instagram
+            momento["pais"] = pais
+            momento["momento"] = memoria_txt["pt"]
+            momento["resposta_curta_momento"] = momento_curto
+            momento["musicaLembra"] = musica_lembra
+            momento["musicaIndica"] = musica_indica
+            momento["status"] = "Aprovado"
 
-        # Memória nas 3 línguas (a correção da Jamila vale mais
-        # que o rascunho; o rascunho vale mais que o original).
-        traducoes[momento_id] = memoria_txt
+            # Memória nas 3 línguas (a correção da Jamila vale mais
+            # que o rascunho; o rascunho vale mais que o original).
+            traducoes[momento_id] = memoria_txt
 
         # Mídia: baixa e converte; sem acesso ao arquivo, fica o marcador.
         midia = []
@@ -740,9 +785,9 @@ def main():
                 midia.append({"id": "placeholder-" + drive_id[:8], "tipo": "foto",
                               "placeholder": True, "arquivo_original": drive_id,
                               "status": "aguardando-conversao"})
-        if midia:
+        if midia and momento_outra_fonte is None:
             momento["midia"] = midia
-        else:
+        elif momento_outra_fonte is None:
             momento.setdefault("midia", [])
 
         # Músicas: preserva links já preenchidos; nunca inventa link.
