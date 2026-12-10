@@ -1400,3 +1400,31 @@ button.momento-video {
     font-size: 13px;
     letter-spacing: 0.08em;
 }
+
+/* ---------- PLACEHOLDER DE FOTO HEIC (automação) ----------
+   Foto enviada em HEIC e ainda não convertida: mostra um
+   espaço marcado, sem imagem quebrada. */
+.momento-foto-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px;
+    background: #1a1a28;
+    cursor: pointer;
+}
+
+.momento-foto-placeholder-texto {
+    color: var(--dourado);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 11px;
+    line-height: 1.4;
+    text-align: center;
+}
+
+.galeria-placeholder {
+    padding: 40px 20px;
+    color: var(--creme);
+    font-size: 14px;
+    line-height: 1.6;
+    text-align: center;
+}

@@ -3,7 +3,7 @@
    MURAL + GLOBO + FADA
 ========================================================= */
 
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
 
     /* =====================================================
        API
@@ -82,6 +82,10 @@ document.addEventListener("DOMContentLoaded", () => {
     let mundoGlobo = null;
 
     let mensagens = [];
+
+    /* Dados do formulário atual (data.json da automação).
+       null = o arquivo não carregou; segue só com a API. */
+    let dadosFormulario = null;
 
     let mensagensPais = [];
 
@@ -1305,6 +1309,24 @@ Nunca deixe de ser você mesmo!`
 
         if (!mensagem) {
             return "";
+        }
+
+
+        /* Mensagens do formulário atual (data.json da automação):
+           já vêm nas 3 línguas (mensagem_pt / mensagem_en /
+           mensagem_coreano). Quando existem, valem direto. */
+        const porIdioma = {
+            pt: mensagem.mensagem_pt,
+            en: mensagem.mensagem_en,
+            ko: mensagem.mensagem_coreano || mensagem.mensagem_ko
+        };
+
+        if (porIdioma[idiomaAtual]) {
+
+            return String(
+                porIdioma[idiomaAtual]
+            ).trim();
+
         }
 
 
@@ -3404,6 +3426,28 @@ function animarFada() {
                                 textoMensagem(item)
                         );
 
+                    /* Junta as mensagens do formulário atual
+                       (data.json), sem duplicar as que a API
+                       já trouxe (mesmo id). */
+                    if (dadosFormulario && Array.isArray(dadosFormulario.mensagens_formulario)) {
+                        const ids = new Set(mensagens.map(item => item.id));
+                        dadosFormulario.mensagens_formulario.forEach(item => {
+                            if (item && item.id && !ids.has(item.id)) {
+                                mensagens.push({
+                                    id: item.id,
+                                    nome: item.nome,
+                                    pais: item.pais,
+                                    mensagem_original: item.mensagem_original,
+                                    mensagem_pt: item.mensagem_pt,
+                                    mensagem_en: item.mensagem_en,
+                                    mensagem_coreano: item.mensagem_coreano,
+                                    mensagem_ko: item.mensagem_ko
+                                });
+                                ids.add(item.id);
+                            }
+                        });
+                    }
+
 
                     criarListaPaises();
 
@@ -3506,6 +3550,28 @@ function animarFada() {
 
         paisPendente =
             null;
+
+        /* Sem API, mas com data.json: mostra pelo menos
+           as mensagens do formulário atual. */
+        if (dadosFormulario && Array.isArray(dadosFormulario.mensagens_formulario) && dadosFormulario.mensagens_formulario.length) {
+            mensagens = dadosFormulario.mensagens_formulario.map(item => ({
+                id: item.id,
+                nome: item.nome,
+                pais: item.pais,
+                mensagem_original: item.mensagem_original,
+                mensagem_pt: item.mensagem_pt,
+                mensagem_en: item.mensagem_en,
+                mensagem_coreano: item.mensagem_coreano,
+                mensagem_ko: item.mensagem_ko
+            }));
+            criarListaPaises();
+            atualizarProgresso();
+            atualizarPontosGlobo();
+            if (carregando) { carregando.remove(); }
+            if (erro) { erro.hidden = true; erro.style.display = "none"; }
+            mostrarEstado("mural");
+            return;
+        }
 
 
         if (carregando) {
@@ -3630,6 +3696,18 @@ function animarFada() {
     /* Marcadores imediatos (dados fixos); a API atualiza depois. */
     atualizarPontosGlobo();
 
+    /* ---- DADOS DO FORMULÁRIO ATUAL (automação) ----
+       Lê data.json (gerado pela automação) antes de
+       carregar as mensagens. Se não carregar, segue
+       só com a API que o site já usa. */
+    try {
+        const respostaDados = await fetch("data.json");
+        if (respostaDados.ok) {
+            dadosFormulario = await respostaDados.json();
+        }
+    } catch (erro) {
+        /* Sem data.json: segue só com a API. */
+    }
 
     carregarMensagens();
 
