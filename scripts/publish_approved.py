@@ -183,8 +183,24 @@ def autorizacao_ok(texto):
 _cache_traducao = {}
 
 
-def _dividir(texto, limite=800):
-    """Divide um texto longo em pedaços para o tradutor."""
+def _eh_erro_traducao(texto):
+    """Verdadeiro se o "texto" é na verdade uma mensagem de erro
+    de um serviço de tradução (ex.: MyMemory devolve a frase
+    "QUERY LENGTH LIMIT EXCEEDED..." como se fosse a tradução).
+    Erro nunca pode virar rascunho nem ir para o site.
+    """
+    t = str(texto or "").upper()
+    return ("QUERY LENGTH" in t or "LIMIT EXCEEDED" in t
+            or t.startswith("MYMEMORY WARNING"))
+
+
+def _dividir(texto, limite=450):
+    """Divide um texto longo em pedaços para o tradutor.
+
+    Limite de 450 caracteres: o MyMemory só aceita 500 por
+    consulta e devolvia erro no lugar da tradução quando o
+    pedaço passava disso.
+    """
     if len(texto) <= limite:
         return [texto]
     pedacos, atual = [], ""
@@ -234,7 +250,7 @@ def _mymemory(texto, origem, destino):
     with urllib.request.urlopen(url, timeout=20) as resp:
         dados = json.loads(resp.read().decode("utf-8"))
     traduzido = (dados.get("responseData") or {}).get("translatedText", "")
-    if not traduzido or traduzido.startswith("MYMEMORY WARNING"):
+    if not traduzido or _eh_erro_traducao(traduzido):
         raise ValueError("MyMemory sem cota ou indisponível")
     return traduzido
 
@@ -285,8 +301,10 @@ def traduzir_texto(texto, origem, destino):
             for tentativa in range(tentativas):
                 try:
                     traduzido = funcao(pedaco, origem, destino)
-                    if traduzido and traduzido.strip():
+                    if traduzido and traduzido.strip() \
+                            and not _eh_erro_traducao(traduzido):
                         break
+                    traduzido = ""
                 except Exception as e:
                     print(f"  aviso: tradução ({nome}) falhou: {e}")
                 time.sleep(1 + tentativa * 2)
@@ -475,6 +493,41 @@ def detectar_idioma(texto):
     return "pt"
 
 
+_PALAVRAS_EN = {"the", "and", "is", "are", "was", "were", "you", "your",
+                "life", "light", "world", "hope", "when", "what", "that",
+                "with", "from", "even", "just", "only", "bright", "days",
+                "soul", "eyes", "truly", "believe", "gentle", "gift"}
+_PALAVRAS_PT = {"o", "a", "de", "que", "e", "para", "com", "um", "uma",
+                "seu", "sua", "meu", "minha", "quando", "sempre", "foi",
+                "muito", "mais", "você", "ele", "ela", "isso", "nunca",
+                "primeira", "vez", "momento", "foto", "show", "marco"}
+
+
+def _detectar_idioma_texto(texto):
+    """Idioma em que o texto foi de fato escrito (pt/en/ko).
+
+    A coluna de idioma do formulário diz o que a fã escolheu,
+    mas o texto pode estar em outro idioma (ex.: JamiStoker
+    escolheu Português e escreveu a mensagem em inglês). Sem
+    isso, o rascunho "em português" ficava com o texto em
+    inglês e a tradução boa que já existia era apagada.
+    Devolve None quando não dá para saber.
+    """
+    texto = str(texto or "")
+    if any("\uac00" <= c <= "\ud7a3" for c in texto):
+        return "ko"
+    palavras = re.findall(r"[a-zà-ú]+", texto.lower())
+    if not palavras:
+        return None
+    en = sum(1 for p in palavras if p in _PALAVRAS_EN)
+    pt = sum(1 for p in palavras if p in _PALAVRAS_PT)
+    if en >= 2 and en > pt:
+        return "en"
+    if pt >= 2 and pt > en:
+        return "pt"
+    return None
+
+
 # ---------------------------------------------------------------------------
 # FASE 1 — Rascunhos de tradução na planilha (antes de publicar)
 # ---------------------------------------------------------------------------
@@ -519,17 +572,28 @@ def fase_rascunhos(sheets, planilha_id, aba, cabecalhos, linhas):
             original = originais[tipo]
             if not original:
                 continue
+            # Idioma do texto em si (pode diferir da escolha da fã).
+            idioma_texto = _detectar_idioma_texto(original) or idioma
             for lang in IDIOMAS:
                 indice = coluna_rascunho[lang]
                 existente = valor(linha, indice) if indice is not None else ""
+                if _eh_erro_traducao(existente):
+                    # Rascunho antigo com texto de erro: trata como
+                    # vazio para traduzir de novo e sobrescrever.
+                    existente = ""
+                if existente == original and lang != idioma_texto:
+                    # Rascunho que é só o original sem traduzir
+                    # (ex.: texto em inglês guardado na coluna PT):
+                    # traduz de novo e sobrescreve.
+                    existente = ""
                 if existente:
                     # Rascunho já estava lá: usa ele, não sobrescreve.
                     rascunho_linha[tipo][lang] = existente
                     continue
-                if lang == idioma:
+                if lang == idioma_texto:
                     traduzido = original
                 else:
-                    traduzido = traduzir_texto(original, idioma, lang)
+                    traduzido = traduzir_texto(original, idioma_texto, lang)
                 if traduzido:
                     rascunho_linha[tipo][lang] = traduzido
                     if indice is not None:
@@ -570,7 +634,8 @@ def resolver_texto(linha, mapa, rascunho_tipo, origem, original, tipo):
         if corrigido:
             resultado[lang] = corrigido
             continue
-        if rascunho_tipo and rascunho_tipo.get(lang):
+        if rascunho_tipo and rascunho_tipo.get(lang) \
+                and not _eh_erro_traducao(rascunho_tipo[lang]):
             resultado[lang] = rascunho_tipo[lang]
             continue
         if lang == origem:
@@ -716,11 +781,16 @@ def main():
         vistos_aprovados.add(chave)
 
         rascunho_linha = rascunhos.get(num_linha, {})
+        # Idioma de cada texto em si (pode diferir da escolha da fã).
+        idioma_msg = (_detectar_idioma_texto(valor(linha, mapa["mensagem"]))
+                      or idioma)
+        idioma_mem = (_detectar_idioma_texto(valor(linha, mapa["texto"]))
+                      or idioma)
         mensagem_txt = resolver_texto(
-            linha, mapa, rascunho_linha.get("mensagem"), idioma,
+            linha, mapa, rascunho_linha.get("mensagem"), idioma_msg,
             valor(linha, mapa["mensagem"]), "mensagem")
         memoria_txt = resolver_texto(
-            linha, mapa, rascunho_linha.get("memoria"), idioma,
+            linha, mapa, rascunho_linha.get("memoria"), idioma_mem,
             valor(linha, mapa["texto"]), "memoria")
         momento_curto = valor(linha, mapa["momento_curto"])
         musica_lembra = valor(linha, mapa["lembra"])
@@ -771,7 +841,18 @@ def main():
 
             # Memória nas 3 línguas (a correção da Jamila vale mais
             # que o rascunho; o rascunho vale mais que o original).
-            traducoes[momento_id] = memoria_txt
+            # Se a tradução falhou, mantém a tradução boa que já
+            # estava em vez de apagá-la com o texto original.
+            original_mem = valor(linha, mapa["texto"])
+            traducao_existente = traducoes.get(momento_id, {})
+            traducoes[momento_id] = {
+                lang: (traducao_existente[lang]
+                       if (memoria_txt[lang] == original_mem
+                           and lang != idioma_mem
+                           and traducao_existente.get(lang)
+                           and traducao_existente[lang] != original_mem)
+                       else memoria_txt[lang])
+                for lang in IDIOMAS}
 
         # Mídia: baixa e converte; sem acesso ao arquivo, fica o marcador.
         midia = []
@@ -791,13 +872,15 @@ def main():
             momento.setdefault("midia", [])
 
         # Músicas: preserva links já preenchidos; nunca inventa link.
+        # O título que já estava no site (muitas vezes limpo à mão)
+        # também é preservado: o texto cru do formulário não o
+        # substitui (ex.: "crossing field - LISA *a Japonesa 😌"
+        # não apaga "Crossing Field — LiSA").
         for tipo, titulo in (("lembra", musica_lembra), ("indica", musica_indica)):
             if not titulo:
                 continue
             chave_musica = f"{tipo}-{momento_id}"
-            if chave_musica in musicas:
-                musicas[chave_musica]["titulo"] = titulo
-            else:
+            if chave_musica not in musicas:
                 musicas[chave_musica] = {
                     "titulo": titulo, "youtube": None,
                     "apple": None, "spotify": None,
@@ -820,11 +903,38 @@ def main():
         mensagem["nome"] = nome
         mensagem["instagram"] = instagram
         mensagem["pais"] = pais
-        mensagem["mensagem_original"] = valor(linha, mapa["mensagem"])
-        mensagem["mensagem_pt"] = mensagem_txt["pt"]
-        mensagem["mensagem_en"] = mensagem_txt["en"]
-        mensagem["mensagem_coreano"] = mensagem_txt["ko"]
-        mensagem["mensagem_ko"] = mensagem_txt["ko"]
+        original_msg = valor(linha, mapa["mensagem"])
+        # Compara ignorando quebras de linha e espaços: o texto
+        # é o mesmo ainda que a planilha e o data.json guardem
+        # as quebras de linha de forma diferente.
+        texto_mudou = (mensagem.get("mensagem_original") is not None
+                       and normalizar(mensagem.get("mensagem_original"))
+                       != normalizar(original_msg))
+        mensagem["mensagem_original"] = original_msg
+        for lang, campo in (("pt", "mensagem_pt"), ("en", "mensagem_en"),
+                            ("ko", "mensagem_coreano"), ("ko", "mensagem_ko")):
+            novo = mensagem_txt[lang]
+            atual = mensagem.get(campo)
+            final_lang = valor(linha, mapa["texto_final_mensagem"][lang])
+            # A correção da Jamila sempre vence.
+            if final_lang and not _eh_erro_traducao(final_lang):
+                mensagem[campo] = final_lang
+                continue
+            # Uma tradução boa que já estava no site vence o
+            # rascunho automático (ex.: a tradução manual da
+            # mensagem da JamiStoker não é trocada por uma
+            # automática). Só vale se o texto original não mudou.
+            if (not texto_mudou and atual and atual != original_msg
+                    and not _eh_erro_traducao(atual)):
+                continue
+            # Nada mudou neste idioma: não reescreve à toa.
+            if atual and normalizar(atual) == normalizar(novo):
+                continue
+            # Se a tradução falhou, o texto resolvido é só o original
+            # em outro idioma: não apaga a tradução que já estava.
+            if _eh_erro_traducao(novo):
+                continue
+            mensagem[campo] = novo
 
     # Remover o que deixou de ser aprovado (só do formulário atual).
     for m in list(momentos):
