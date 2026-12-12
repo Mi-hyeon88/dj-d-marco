@@ -1334,6 +1334,18 @@ Nunca deixe de ser você mesmo!`
         }
 
 
+        /* Coreano corrigido e aprovado (2026-12-12): quando
+           existe aqui, vale por cima do coreano da API e do
+           formulário. Precisa vir antes do porIdioma. */
+        if (idiomaAtual === "ko") {
+            const koCorrigido =
+                traducoesMensagens[mensagem.id] &&
+                traducoesMensagens[mensagem.id].ko;
+            if (koCorrigido) {
+                return String(koCorrigido).trim();
+            }
+        }
+
         /* Mensagens do formulário atual (data.json da automação):
            já vêm nas 3 línguas (mensagem_pt / mensagem_en /
            mensagem_coreano). Quando existem, valem direto. */
@@ -1353,16 +1365,6 @@ Nunca deixe de ser você mesmo!`
 
 
         if (idiomaAtual === "ko") {
-
-            /* Coreano corrigido e aprovado (2026-12-12): quando
-               existe aqui, vale por cima do coreano da API. */
-            const koCorrigido =
-                traducoesMensagens[mensagem.id] &&
-                traducoesMensagens[mensagem.id].ko;
-
-            if (koCorrigido) {
-                return String(koCorrigido).trim();
-            }
 
             return String(
                 mensagem.mensagem_coreano ||
