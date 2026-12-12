@@ -1054,8 +1054,15 @@ body {
 ========================================================= */
 
 @media (max-width: 700px) {
-    .inicio-link-agradecimento {
-        display: none;
+    /* unica alteracao mobile (aprovada 2026-12-12):
+       Agradecimento tambem no menu do celular;
+       espacamento um pouco mais justo para caber */
+    .inicio-navegacao {
+        gap: 11px;
+    }
+
+    .inicio-link {
+        letter-spacing: 0.6px;
     }
 }
 
@@ -1105,7 +1112,7 @@ body {
         padding:
             165px
             30px
-            110px;
+            80px;
     }
 
     .separador {
@@ -1132,7 +1139,7 @@ body {
     .estrela-texto {
         font-size: 12.48px;
 
-        line-height: 0.92;
+        line-height: 1.4;
     }
 
     .estrela-texto > span {
@@ -1141,17 +1148,25 @@ body {
     }
 
     .estrela-texto em {
+        display: inline-block;
+
+        margin-top: 6px;
+
         font-size:
             clamp(24.96px, 2.964vw, 38.22px);
+
+        line-height: 1.2;
     }
 
     .estrela-texto b {
         font-size: 17.16px;
     }
 
+    /* falha nas duas pontas da linha dourada (aprovado):
+       comeca abaixo do titulo e termina antes da frase final */
     .linha-vertical {
-        top: 160px;
-        height: 680px;
+        top: 210px;
+        height: 470px;
     }
 }
 
