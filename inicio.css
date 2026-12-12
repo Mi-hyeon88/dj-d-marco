@@ -1191,3 +1191,48 @@ body {
             42% 58%;
     }
 }
+
+
+/* =========================================================
+   CORRECOES APROVADAS PELA JAMILA (2026-12-12)
+   titulo dourado nos 3 idiomas (JS), destaques igualados,
+   rodape legivel, ADM traduzido (JS), fecho menos apagado,
+   PC frase final afastada do rodape, celular respiro
+   entre paragrafos. Sem fundo no seletor de idioma.
+========================================================= */
+
+.inicio-final p {
+    color: #f3e9d7;
+    text-shadow: 0 1px 10px rgba(0,0,0,.85), 0 0 22px rgba(0,0,0,.55);
+}
+.estrela-texto {
+    color: #f8f0e1;
+    text-shadow: 0 1px 10px rgba(0,0,0,.85), 0 0 22px rgba(0,0,0,.55);
+}
+.estrela-texto > span { color: #f8f0e1; }
+.inicio-assinatura {
+    color: #f0d6a4;
+    text-shadow: 0 1px 8px rgba(0,0,0,.9), 0 0 18px rgba(0,0,0,.65);
+}
+.linha-assinatura {
+    background: linear-gradient(90deg, transparent, #e8c98d, transparent);
+    box-shadow: 0 1px 6px rgba(0,0,0,.7);
+}
+.inicio-assinatura p, .inicio-assinatura strong { font-size: 10.5px; }
+
+@media (max-width: 700px) {
+    .separador { margin: 14px 0; }
+    .inicio-conteudo { padding-bottom: 130px; }
+    .inicio-assinatura p, .inicio-assinatura strong { font-size: 7px; }
+}
+@media (max-width: 380px) {
+    .separador { margin: 14px 0; }
+    .inicio-conteudo { padding-bottom: 100px; }
+    .linha-vertical { height: 450px; }
+    .inicio-assinatura p, .inicio-assinatura strong { font-size: 6.2px; }
+}
+@media (min-width: 701px) {
+    .inicio-conteudo { padding: 125px 30px 120px; }
+    .inicio-assinatura { bottom: 30px; }
+    .linha-vertical { top: 170px; height: 470px; }
+}
