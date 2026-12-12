@@ -19,6 +19,20 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     const LIMITE_TEXTO = 110;
 
+    /* Miniaturas hospedadas no proprio site (sem depender do Drive).
+       Se faltar alguma no futuro, cai para a miniatura do Drive. */
+    function miniaturaLocal(id) {
+        return "memorias/miniaturas/" + id + ".jpg";
+    }
+    function comFallbackDrive(img, id) {
+        img.addEventListener("error", function aoErrar() {
+            img.removeEventListener("error", aoErrar);
+            img.src = "https://drive.google.com/thumbnail?id=" + id + "&sz=w800";
+        });
+    }
+    const ehComputador = () =>
+        window.matchMedia("(min-width: 701px)").matches;
+
 
     /* Fotos hospedadas no site (qualidade original).
        id do arquivo no Drive -> caminho no repositorio. */
@@ -28,7 +42,14 @@ document.addEventListener("DOMContentLoaded", async () => {
         "1XiNxNPJKmqqJjIzp7D7xWAUKIEeHBs1c": "memorias/fotos/moura.jpg",
         "14xXwhzauPD6aOWbtHSiSGjxhGk5CQdfL": "memorias/fotos/emilly-rosa.webp",
         "1F7-spqwBc9XO5snFMVnbaPjBt2EihXsz": "memorias/fotos/aline-1.jpg",
-        "1RjcfE70_QwBp6B-HAY3Rshul-C0K1ndX": "memorias/fotos/aline-2.jpg"
+        "1RjcfE70_QwBp6B-HAY3Rshul-C0K1ndX": "memorias/fotos/aline-2.jpg",
+        "197fz_Q-_cTB76excQz7a0O6l5oG8PBrL": "memorias/fotos/197fz_Q-_cTB76excQz7a0O6l5oG8PBrL.jpg",
+        "144j_BY7_79mm07lXQ103i_3UrQrltLqt": "memorias/fotos/144j_BY7_79mm07lXQ103i_3UrQrltLqt.jpg",
+        "104WTx-lIf0EnR8GhDvdy_MAcHQ0XvZip": "memorias/fotos/104WTx-lIf0EnR8GhDvdy_MAcHQ0XvZip.jpg",
+        "1VHNlCU3KCZAUwdlbHTSYXydiQsecpm1u": "memorias/fotos/1VHNlCU3KCZAUwdlbHTSYXydiQsecpm1u.jpg",
+        "1PDR3WOXlfOySITxAPrWzRjYgX3lj8Nyx": "memorias/fotos/1PDR3WOXlfOySITxAPrWzRjYgX3lj8Nyx.jpg",
+        "1wqX1maP5vSLz1M4WOtApacHz4s1dKT3t": "memorias/fotos/1wqX1maP5vSLz1M4WOtApacHz4s1dKT3t.jpg",
+        "1Gw-quirKquuMTvWRW7Fu0wa-x42KS8sj": "memorias/fotos/1Gw-quirKquuMTvWRW7Fu0wa-x42KS8sj.jpg"
     };
 
 
@@ -648,13 +669,18 @@ document.addEventListener("DOMContentLoaded", async () => {
         item.descricao.style.display =
             vazio ? "none" : "";
 
+        const semMidia = !item.momento.midia || item.momento.midia.length === 0;
+        const limite = ehComputador()
+            ? (semMidia ? 250 : 110)
+            : LIMITE_TEXTO;
         const longo =
-            textoCompleto.length > LIMITE_TEXTO;
+            textoCompleto.length > limite ||
+            (ehComputador() && !semMidia && textoCompleto.length > 70);
 
         item.descricao.textContent =
-            (!longo || item.expandido)
+            (!longo || (item.expandido && !ehComputador()))
                 ? textoCompleto
-                : textoCompleto.slice(0, LIMITE_TEXTO) + "\u2026";
+                : textoCompleto.slice(0, limite) + "\u2026";
 
         if (item.botao) {
 
@@ -669,6 +695,65 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     }
 
+
+
+    /* Janela de texto completo (somente computador). */
+    let janelaMomento = null;
+    function fecharJanelaMomento() {
+        if (janelaMomento) janelaMomento.classList.remove("aberto");
+    }
+    function abrirJanelaMomento(momento, cartao) {
+        if (!janelaMomento) {
+            janelaMomento = document.createElement("div");
+            janelaMomento.className = "janela-momento";
+            janelaMomento.innerHTML =
+                '<div class="janela-momento-caixa">' +
+                '<button type="button" class="janela-momento-fechar" aria-label="Fechar">\u2715</button>' +
+                '<h3 class="janela-momento-nome"></h3>' +
+                '<div class="janela-momento-midia"></div>' +
+                '<p class="janela-momento-texto"></p>' +
+                '<div class="janela-momento-etiqueta"></div></div>';
+            janelaMomento.addEventListener("click", e => {
+                if (e.target === janelaMomento) fecharJanelaMomento();
+            });
+            janelaMomento.querySelector(".janela-momento-fechar")
+                .addEventListener("click", fecharJanelaMomento);
+            document.addEventListener("keydown", e => {
+                if (e.key === "Escape") fecharJanelaMomento();
+            });
+            document.body.appendChild(janelaMomento);
+        }
+        janelaMomento.querySelector(".janela-momento-nome").textContent =
+            momento.nome + " \u2022 " + momento.pais;
+        janelaMomento.querySelector(".janela-momento-texto").textContent =
+            textoMomento(momento);
+        janelaMomento.querySelector(".janela-momento-etiqueta").textContent =
+            etiquetaMomento(momento);
+        const caixaMidia = janelaMomento.querySelector(".janela-momento-midia");
+        caixaMidia.innerHTML = "";
+        (momento.midia || []).forEach((item, indice) => {
+            const b = document.createElement("button");
+            b.type = "button";
+            b.className = "janela-momento-mini";
+            const img = document.createElement("img");
+            img.src = miniaturaLocal(item.id);
+            comFallbackDrive(img, item.id);
+            img.alt = "";
+            b.appendChild(img);
+            if (item.tipo === "video") {
+                const ic = document.createElement("span");
+                ic.className = "momento-video-icone";
+                ic.textContent = "\u25b6";
+                b.appendChild(ic);
+            }
+            b.addEventListener("click", () =>
+                abrirGaleria(momento.midia, indice, momento.id, cartao));
+            caixaMidia.appendChild(b);
+        });
+        janelaMomento.classList.add("aberto");
+        marcarMomentoVisto(momento.id, cartao);
+        contarVisualizacaoMomento(momento.id);
+    }
 
     function atualizarTextosMomentos() {
 
@@ -1308,7 +1393,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             if (Array.isArray(dados.momentos) && dados.momentos.length) MOMENTOS = dados.momentos;
             if (dados.traducoes_momentos) traducoesMomentos = dados.traducoes_momentos;
             if (dados.musicas_limpas) MUSICAS_LIMPAS = dados.musicas_limpas;
-            if (dados.fotos_locais) FOTOS_LOCAIS = dados.fotos_locais;
+            if (dados.fotos_locais) FOTOS_LOCAIS = Object.assign({}, FOTOS_LOCAIS, dados.fotos_locais);
             if (dados.videos_locais) VIDEOS_LOCAIS = dados.videos_locais;
         }
     } catch (erro) {
@@ -1487,19 +1572,8 @@ document.addEventListener("DOMContentLoaded", async () => {
 
                     const img = document.createElement("img");
 
-                    const fotoLocal = FOTOS_LOCAIS[item.id];
-
-                    if (fotoLocal) {
-
-                        img.src = fotoLocal;
-
-                    } else {
-
-                        img.src =
-                            "https://drive.google.com/thumbnail?id=" +
-                            item.id + "&sz=w800";
-
-                    }
+                    img.src = miniaturaLocal(item.id);
+                    comFallbackDrive(img, item.id);
 
                     img.alt = "";
 
@@ -1511,9 +1585,8 @@ document.addEventListener("DOMContentLoaded", async () => {
 
                     const img = document.createElement("img");
 
-                    img.src =
-                        "https://drive.google.com/thumbnail?id=" +
-                        item.id + "&sz=w800";
+                    img.src = miniaturaLocal(item.id);
+                    comFallbackDrive(img, item.id);
 
                     img.alt = "";
 
@@ -1581,6 +1654,9 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         });
 
+        if (!momento.midia || momento.midia.length === 0) {
+            cartao.classList.add("sem-midia");
+        }
         cartao.appendChild(midia);
 
 
@@ -1618,6 +1694,11 @@ document.addEventListener("DOMContentLoaded", async () => {
 
             evento.stopPropagation();
 
+            if (ehComputador()) {
+                abrirJanelaMomento(momento, cartao);
+                return;
+            }
+
             itemMomento.expandido =
                 !itemMomento.expandido;
 
@@ -1645,6 +1726,11 @@ document.addEventListener("DOMContentLoaded", async () => {
 
 
         cartao.addEventListener("click", () => {
+
+            if (ehComputador()) {
+                abrirJanelaMomento(momento, cartao);
+                return;
+            }
 
             marcarMomentoVisto(momento.id, cartao);
 
