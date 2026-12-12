@@ -1165,11 +1165,15 @@ let animacaoMensagemId = 0;
         },
 
         "brasil-2": {
-            en: "Hi! I met DJ Marco when he came on the El Capitxn tour and passed through Rio de Janeiro. I fell in love with him at first sight and became a fan... He is a very cheerful, kind-hearted, and lovely person... I hope he comes back to Brazil. We are waiting... ✨🫰🏽"
+            en: "Hi! I met DJ Marco when he came on the El Capitxn tour and passed through Rio de Janeiro. I fell in love with him at first sight and became a fan.... He is a very cheerful, kind-hearted, and cute person.... I hope he comes back to Brazil. We are waiting... ✨🫰🏽",
+            ko: "안녕하세요. 엘 카피튼 투어로 마르코 DJ가 리우데자네이루에 왔을 때 그를 알게 됐고, 첫눈에 반해서 팬이 됐어요.... 정말 밝고 마음씨 좋고 귀여운 사람이에요.... 그가 다시 브라질에 오길 바라요. 우리는 기다리고 있어요... ✨🫰🏽"
+
         },
 
         "brasil-3": {
-            pt: "Queria que ele soubesse o quanto ele é incrível e talentoso, uma pessoa cheia de alegria e carisma. Por onde ele passa, ele ilumina o caminho; as pessoas têm muita sorte de ter o Marco na vida delas."
+            pt: "Queria que ele soubesse o quanto ele é incrível e talentoso, uma pessoa cheia de alegria e carisma. Por onde ele passa, ele ilumina o caminho; as pessoas têm muita sorte de ter o Marco na vida delas.",
+            ko: "마르코가 자신이 얼마나 대단하고 재능 있는 사람인지 알았으면 좋겠어요. 그는 기쁨과 매력이 가득한 사람이에요. 어디를 가든 길을 환하게 밝혀줘요. 사람들은 삶 속에 마르코가 있어 정말 행운이에요."
+
         },
 
         "brasil-4": {
@@ -1186,7 +1190,9 @@ Please never forget that there are so many people all over the world who love yo
 Thank you from the bottom of my heart for sharing your hard work, your talent, and your warm heart with us. You may not know it, but you have already been a comfort and a strength to so many people — and to me as well. ❤️‍🩹
 Please always put your health first, and when you need to, rest as much as you need. We will always be here, cheering you on at every moment, and we will be with you.
 I hope your life is filled with peace and happiness, and that you never run out of reasons to smile. You are someone who deserves all the love in the world.
-I love you. ❤️`
+I love you. ❤️`,
+            en: "Dear Marco,\nWhen you read this letter, I hope you are smiling brightly and feeling happy.\nPlease never forget that there are so many people all over the world who love you and hold you dear.\nThank you from the bottom of my heart for sharing your hard work, your talent, and your warm heart with us. You may not know it, but you have already been a comfort and a strength to so many people — and to me as well. ❤️‍🩹\nPlease always put your health first, and when you need to, rest as much as you need. We will always be here, cheering you on at every moment, and we will be with you.\nI hope your life is filled with peace and happiness, and that you never run out of reasons to smile. You are someone who deserves all the love in the world.\nI love you. ❤️"
+
         },
 
         "brasil-5": {
@@ -1194,7 +1200,10 @@ I love you. ❤️`
 
 I wish you lots of health, happiness, success, and many achievements in all your dreams and goals. 🫶🏻🇧🇷
 
-I hope that, at the end of a hard day, tiredness and sadness find no room in your heart, and that all your trials give way to full bloom. 🫶🏻🇧🇷`
+I hope that, at the end of a hard day, tiredness and sadness find no room in your heart, and that all your trials give way to full bloom. 🫶🏻🇧🇷`,
+            en: "For two years I've been following the fun, funny person you are. You are exactly the kind of person I want to have close by — someone with good energy, who knows how to enjoy the moments, and with whom I can feel comfortable showing this side of me too. Thank you for being this way. 🫶🏻🇧🇷\n\nI wish you lots of health, happiness, success, and many achievements in all your dreams and goals. 🫶🏻🇧🇷\n\nI hope that, at the end of a hard day, tiredness and sadness find no room in your heart, and that all your trials give way to full bloom. 🫶🏻🇧🇷",
+            ko: "2년 동안 당신이 보여주는 유쾌하고 재미있는 모습을 지켜봐 왔어요. 당신은 제가 곁에 두고 싶은 사람의 모습 그대로예요. 좋은 에너지를 가지고 있고, 순간을 즐길 줄 알며, 저 역시 편안하게 제 이런 모습을 보여줄 수 있게 해주는 사람이에요. 늘 그런 사람으로 있어줘서 고마워요. 🫶🏻🇧🇷\n\n당신에게 언제나 건강과 행복, 성공이 함께하고, 이루고 싶은 모든 꿈과 목표를 마음껏 이루어 나가길 바라요. 🫶🏻🇧🇷\n\n힘든 하루가 끝난 뒤에는 피로와 슬픔이 당신의 마음에 머물 자리를 찾지 못했으면 좋겠어요. 그리고 당신이 마주하는 모든 시련이 지나가고, 그 자리에 아름다운 꽃이 활짝 피어나기를 바라요. 🫶🏻🇧🇷"
+
         },
 
         "brasil-6": {
@@ -1203,15 +1212,21 @@ I hope that, at the end of a hard day, tiredness and sadness find no room in you
         },
 
         "brasil-7": {
-            en: "We will always be with you. Thank you for so much love. I love you! 🖤✨️"
+            en: "We will always be with you. Thank you for so much affection. I love you! 🖤✨️",
+            ko: "우리는 언제나 당신과 함께할 거예요. 이렇게 많은 따뜻한 마음 고마워요. 사랑해요! 🖤✨️"
+
         },
 
         "brasil-8": {
-            en: "Dear Marco, first of all I want to thank God for your existence, for the person you are, for your effort, your work, your dedication, and the attention you always give us! Thank you for always being so caring and hardworking. Your joy is contagious, and I am so happy to have met you."
+            en: "Dear Marco, first of all I want to thank God for your existence, for the person you are, for your effort, your work, your dedication, and the attention you always give us! Thank you for always being so caring and hardworking. Your joy is contagious, and I am so happy to have met you.",
+            ko: "마르코에게, 먼저 당신이 이 세상에 존재해 주는 것과 당신이라는 사람 자체에 대해, 그리고 언제나 저희에게 주는 노력과 일, 헌신과 관심에 대해 하나님께 감사드리고 싶어요! 언제나 다정하고 열심히 노력하는 사람이 되어줘서 고마워요. 당신의 기쁨은 주변 사람들에게도 번져 나가고, 당신을 만나게 되어 정말 행복해요."
+
         },
 
         "brasil-9": {
-            en: "Keep on being this special person you are for everyone who admires you."
+            en: "Keep on being this special person you are for everyone who admires you.",
+            ko: "당신을 동경하는 모든 사람들에게 언제나 지금처럼 특별한 사람으로 있어주세요."
+
         },
 
         "brasil-10": {
@@ -1224,7 +1239,9 @@ I hope that, at the end of a hard day, tiredness and sadness find no room in you
         },
 
         "brasil-12": {
-            en: "I first got to know PLZ1MORETEQUILA at the El Capitxn show here in São Paulo, and I was completely amazed — it was an incredible show. I hope Marco and Arte get much more recognition, because they are amazing, and the energy they bring to their performance is surreal. And I definitely want to get to know much more of their work 🥰🫶🏻"
+            en: "I first got to know PLZ1MORETEQUILA at the El Capitxn show here in São Paulo, and I was completely amazed — it was an incredible show. I hope Marco and Arte get much more recognition, because they are amazing, and the energy they bring to their performance is surreal.\nAnd I definitely want to get to know much more of their work 🥰🫶🏻",
+            ko: "여기 상파울루에서 열린 EL CAPITXN의 공연에서 PLZ1MORETEQUILA를 처음 알게 되었는데, 정말 깊은 인상을 받았어요. 정말 멋진 공연이었어요. 마르코와 아르테가 더 많은 사람들에게 인정받았으면 좋겠어요. 두 사람은 정말 멋진 사람들이고, 무대에서 보여주는 에너지가 정말 놀라웠어요.\n앞으로 두 사람의 활동을 더 많이 알아가고 싶어요. 🥰🫶🏻"
+
         },
 
         "brasil-13": {
@@ -1232,7 +1249,9 @@ I hope that, at the end of a hard day, tiredness and sadness find no room in you
         },
 
         "brasil-14": {
-            en: "I would like to thank you for coming to Recife, for your attention to the audience and for interacting with us — my heart overflowed with joy. Keep being this way, a charismatic and engaging person. I wish you all the best. I will never forget you. Even from far away, I will be praying for you. I love you 💙"
+            en: "I would like to thank you for coming to Recife, for your attention to the audience and for interacting with us — my heart overflowed with joy. Keep being this way, a charismatic and engaging person. I wish you all the best. I will never forget you. Even from far away, I will be praying for you. I love you 💙",
+            ko: "헤시피에 와주셔서 정말 감사해요. 팬들에게 보여주신 관심과 소통 덕분에 제 마음이 기쁨으로 가득 찼어요. 앞으로도 지금처럼 다정하고 매력적이며 팬들과 잘 소통하는 사람으로 있어주세요. 당신에게 언제나 좋은 일들만 가득하기를 바라요. 절대 당신을 잊지 않을 거예요. 멀리 떨어져 있어도 언제나 당신을 위해 기도할게요. 사랑해요 💙"
+
         },
 
         "brasil-15": {
@@ -1242,7 +1261,10 @@ We fans are so, so, so grateful for all the love you share with us and for makin
 
 And I hope that soon we can be talking in Spanish too! It would be so special to speak with you in my own language.
 
-Thank you for being exactly who you are. Muack!`
+Thank you for being exactly who you are. Muack!`,
+            en: "I loved your vibe so much, the way you are with people, and especially the love you share. I also think it is so beautiful how you receive all the love the fans give you. To me, that says a lot about the incredible human being you are. ❤️\n\nWe fans are so, so, so grateful for all the love you share with us and for making every moment feel so special.\n\nAnd I hope that soon we can be talking in Spanish too! It would be so special to speak with you in my own language.\n\nGracias por ser exactamente como eres. Muack!",
+            ko: "당신의 분위기와 사람들을 대하는 모습, 그리고 무엇보다 당신이 전해주는 따뜻한 마음이 정말 좋아요. 팬들이 보내는 모든 사랑을 받아주는 당신의 모습도 정말 아름답다고 생각해요. 저에게는 그것만으로도 당신이 얼마나 멋진 사람인지 알 수 있어요. ❤️\n\n저희 팬들은 당신이 보내주는 이 따뜻한 마음과 모든 순간을 특별하게 만들어주는 것에 정말, 정말, 정말 감사하고 있어요.\n\n그리고 머지않아 우리도 스페인어로 이야기를 나눌 수 있으면 좋겠어요! 당신과 제 모국어로 이야기할 수 있다면 정말 특별할 것 같아요.  Gracias por ser exactamente como eres. Muack!"
+
         },
 
         "brasil-16": {
@@ -1279,7 +1301,7 @@ Abril, 2026.`
         },
 
         "internacional-3": {
-            pt: "Para. MARCO. Heo Jun ssi, sou muito grata por conhecer uma pessoa como você. Você é muito iluminado e tem muita positividade dentro de você. Toda vez que vejo suas postagens ou assisto às suas lives no TikTok, esses seus olhos brilham muito, muito forte. Você tem senso de diversão e profissionalismo ao mesmo tempo. Apesar da sua agenda cheia, você nunca esquece as pessoas que estão esperando por você e sempre faz o possível para vir. Todos os seus esforços valeram muito a pena, e espero que você saiba que todos nós apreciamos isso ao máximo. Você tem muito talento no DJ e tem uma voz muito boa. Espero que você continue fazendo o que ama e o que te faz bem. Estamos sempre aqui, torcendo por você. Hwaiting!"
+            pt: "Para MARCO, Heo Jun ssi, sou muito grata por conhecer uma pessoa como você. Você é muito radiante e tem muita positividade dentro de você. Toda vez que vejo suas postagens ou assisto às suas lives no TikTok, esses seus olhos brilham muito, muito forte. Você tem um lado divertido e profissional ao mesmo tempo. Apesar da sua agenda cheia, você nunca esquece as pessoas que estão esperando por você e sempre faz o possível para vir. Todos os seus esforços valeram muito a pena, e espero que você saiba que todos nós somos muito gratos por tudo isso. Você tem muito talento como DJ e uma voz muito boa. Espero que você continue fazendo o que ama e o que curte. Estamos sempre aqui, torcendo por você. Hwaiting!"
         },
 
         "internacional-4": {
@@ -1331,6 +1353,16 @@ Nunca deixe de ser você mesmo!`
 
 
         if (idiomaAtual === "ko") {
+
+            /* Coreano corrigido e aprovado (2026-12-12): quando
+               existe aqui, vale por cima do coreano da API. */
+            const koCorrigido =
+                traducoesMensagens[mensagem.id] &&
+                traducoesMensagens[mensagem.id].ko;
+
+            if (koCorrigido) {
+                return String(koCorrigido).trim();
+            }
 
             return String(
                 mensagem.mensagem_coreano ||
