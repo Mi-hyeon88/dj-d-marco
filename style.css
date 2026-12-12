@@ -908,3 +908,18 @@ overflow: hidden;
         font-size: 8px;
     }
 }
+
+/* ===== FADINHA NO COMPUTADOR (aprovado pela Jamila) ===== */
+@media (min-width: 701px) {
+    .convite-fada-site { right: 56px; }
+    .convite-fada-site .fada-site { width: 70px; }
+    .convite-fada-site .fada-site img.fada { width: 70px; }
+    .convite-fada-site .fada-site img.po { width: 48px; }
+    .convite-fada-site .fada-brilho { width: 105px; height: 105px; animation: fadaBrilhoPulsa 1.6s ease-in-out infinite alternate; }
+    .convite-fada-site .fada-texto { zoom: 0.565; transform: translateY(-48px); }
+    .convite-fada-sub { font-size: 11px; }
+}
+@keyframes fadaBrilhoPulsa {
+    0% { opacity: 0.35; transform: translate(-50%, -50%) scale(0.85); }
+    100% { opacity: 1; transform: translate(-50%, -50%) scale(1.15); }
+}
