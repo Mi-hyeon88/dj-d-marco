@@ -408,6 +408,7 @@ body {
 ========================================================= */
 
 @media (min-width: 701px) {
+    .navegacao { width: min(693px, 88%); }
 
     .card,
     .card:nth-child(3) {
@@ -423,15 +424,19 @@ body {
         background-image:
             linear-gradient(
                 to bottom,
-                rgba(3, 3, 3, 0.72),
-                rgba(3, 3, 3, 0.82)
+                rgba(3, 3, 3, 0.62) 0%,
+                rgba(3, 3, 3, 0.52) 38%,
+                rgba(3, 3, 3, 0.34) 52%,
+                rgba(3, 3, 3, 0.10) 68%,
+                rgba(3, 3, 3, 0.04) 100%
             ),
             url("cards-bg.jpg");
 
         background-size: cover;
-        background-position: center;
+        background-position: center 64%;
     }
 
+    .card p, .card:nth-child(3) p { font-size: 11px; }
 }
 
 /* =========================================================
