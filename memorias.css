@@ -771,7 +771,13 @@ body {
 
 
 .musica-nota {
-    display: block;
+    display: -webkit-box;
+
+    -webkit-line-clamp: 1;
+
+    -webkit-box-orient: vertical;
+
+    overflow: hidden;
 
     margin: 0 0 4px;
 
@@ -1535,4 +1541,27 @@ video.galeria-video {
 }
 @media (min-width:701px) and (max-width:899px) {
     .memorias-lista { grid-template-columns:repeat(3,1fr); }
+}
+
+/* Nota da fã: prévia de 1 linha, expande no lugar (sem pop-up).
+   "ver mais" em rosa suave, diferente do dourado das plataformas. */
+.musica-nota.expandida {
+    display: block;
+    -webkit-line-clamp: unset;
+    overflow: visible;
+}
+.musica-nota-ver-mais {
+    display: block;
+    margin: 0 0 4px;
+    padding: 0;
+    background: none;
+    border: 0;
+    color: #edaebb;
+    font-family: inherit;
+    font-size: 11px;
+    cursor: pointer;
+}
+.musica-nota-ver-mais:hover { color: #f6ccd5; text-decoration: underline; }
+@media (min-width: 1024px) {
+    .musica-nota-ver-mais { grid-column: 2/4; }
 }

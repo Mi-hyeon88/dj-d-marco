@@ -1851,6 +1851,8 @@ document.addEventListener("DOMContentLoaded", async () => {
             item.appendChild(nome);
 
 
+            let notaEl = null;
+
             /* Nota da fã, no idioma selecionado. */
             if (limpa && limpa.nota) {
                 const textoNota =
@@ -1864,9 +1866,9 @@ document.addEventListener("DOMContentLoaded", async () => {
                     nota.className = "musica-nota";
                     nota.textContent = textoNota;
                     item.appendChild(nota);
+                    notaEl = nota;
                 }
             }
-
 
             /* Sem música específica: só a mensagem da fã,
                sem links de plataforma. */
@@ -1911,6 +1913,26 @@ document.addEventListener("DOMContentLoaded", async () => {
 
 
             lista.appendChild(item);
+
+            /* Prévia de 1 linha: se a nota foi cortada,
+               "ver mais" expande ali mesmo (sem pop-up). */
+            if (notaEl && notaEl.scrollHeight > notaEl.clientHeight + 2) {
+                const rotulos = {
+                    pt: ["ver mais", "ver menos"],
+                    en: ["see more", "see less"],
+                    ko: ["더 보기", "접기"]
+                };
+                const rotulo = rotulos[idiomaAtual] || rotulos.pt;
+                const botao = document.createElement("button");
+                botao.type = "button";
+                botao.className = "musica-nota-ver-mais";
+                botao.textContent = rotulo[0];
+                botao.addEventListener("click", () => {
+                    const aberta = notaEl.classList.toggle("expandida");
+                    botao.textContent = aberta ? rotulo[1] : rotulo[0];
+                });
+                notaEl.after(botao);
+            }
 
         });
 
