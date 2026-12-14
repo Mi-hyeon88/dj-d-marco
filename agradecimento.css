@@ -509,6 +509,21 @@ body {
     color: rgba(201, 164, 106, .9);
 }
 
+/* flores da caixa final: no celular ficam nos cantos da seção,
+   exatamente como antes (a caixa é estática; a referência é
+   .conteudo, que termina 60px acima do fim da seção — daí os
+   bottom compensados: 20-60 e 64-60). No computador a caixa
+   vira a referência (ver bloco 701px) */
+.agradecimento-conteudo .flor-caixa-esquerda {
+    bottom: -40px;
+    left: 22px;
+}
+
+.agradecimento-conteudo .flor-caixa-direita {
+    bottom: 4px;
+    right: 30px;
+}
+
 /* moldura de flores (flores-ramos.png) — opcional, desligada
    no HTML por padrão. Se ligar, cobre a seção inteira. */
 .agradecimento-flores {
@@ -1897,14 +1912,22 @@ body {
         padding: 6px 20px;
     }
 
-    .agradecimento-conteudo .flor.dourada {
-        left: calc(50% - 138px);
-        bottom: 82px;
+    /* flores dentro da caixa final, nos cantos inferiores internos:
+       posicionadas em relação à própria caixa */
+    .agradecimento-conteudo .convite {
+        position: relative;
     }
 
-    .agradecimento-conteudo .flor[style*="bottom:64px"] {
-        right: calc(50% - 138px);
-        bottom: 82px;
+    .agradecimento-conteudo .flor-caixa-esquerda {
+        left: 10px;
+        bottom: 6px;
+        line-height: 1;
+    }
+
+    .agradecimento-conteudo .flor-caixa-direita {
+        right: 10px;
+        bottom: 6px;
+        line-height: 1;
     }
 
     .agradecimento-assinatura {
