@@ -1236,3 +1236,21 @@ body {
     .inicio-assinatura { bottom: 30px; }
     .linha-vertical { top: 170px; height: 470px; }
 }
+
+/* APROVADO 2026-12-14 — Para Voce: seletor menor celular, musica ao lado do idioma; PT celular conjunto desce abaixo do menu (previa previa-para-voce-pc) */
+@media (max-width: 700px) {
+    .inicio-idiomas { top:19px; right:51px; }
+    .inicio-musica { width:22px; height:22px; font-size:18px; }
+    .idioma-botao { height:21px; gap:4px; padding:0 7px; border:1px solid rgba(201,164,106,.75); border-radius:11px; font-size:9.5px; letter-spacing:.4px; line-height:1; }
+    .idioma-seta { font-size:7px; }
+    .idioma-menu button { padding:6px 2px; font-size:12px; }
+    html[lang="pt"] .inicio-idiomas { top:44px; right:51px; }
+    html[lang="pt"] .inicio-musica { position:absolute; top:44px; right:21px; z-index:11; }
+}
+@media (max-width: 380px) {
+    .inicio-idiomas { right:44px; }
+    .inicio-musica { width:20px; height:20px; font-size:17px; }
+    .idioma-botao { height:20px; padding:0 6px; font-size:9px; }
+    html[lang="pt"] .inicio-idiomas { top:42px; right:44px; }
+    html[lang="pt"] .inicio-musica { top:42px; right:17px; }
+}

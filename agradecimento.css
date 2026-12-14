@@ -2010,3 +2010,15 @@ body {
     .agradecimento-idiomas { right: 45px; }
     html[lang="pt"] .agradecimento-musica { right: 17px; }
 }
+
+/* APROVADO 2026-12-14 — seletor menor celular, centros alinhados com a musica (previa previa-agradecimento-balao-da-boneca) */
+@media (max-width: 700px) {
+    .agradecimento-idiomas { top:20px; }
+    .idioma-botao { height:20px; gap:3px; padding:0 7px; border-color:rgba(201,164,106,.8); border-radius:10px; font-size:9.5px; letter-spacing:.3px; line-height:1; }
+    .idioma-seta { font-size:7.5px; }
+    .idioma-menu button { padding:4px 2px; font-size:11px; }
+    html[lang="pt"] .agradecimento-idiomas { top:52px; }
+}
+@media (max-width: 380px) {
+    .idioma-botao { height:19px; padding:0 6px; border-radius:9.5px; font-size:9px; }
+}

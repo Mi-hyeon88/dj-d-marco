@@ -1607,3 +1607,12 @@ video.galeria-video {
     .memorias-idiomas { right: 45px; }
     html[lang="pt"] .memorias-musica { right: 17px; }
 }
+
+/* APROVADO 2026-12-14 — seletor menor celular, centros alinhados com a musica (previa previa-memorias-pc) */
+@media (max-width: 700px) {
+    .memorias-idiomas { top:20px; }
+    .idioma-botao { height:20px; gap:3px; padding:0 7px; border-radius:10px; font-size:10px; letter-spacing:.3px; line-height:1; }
+    .idioma-seta { font-size:7px; }
+    .idioma-menu button { padding:4px 2px; font-size:11px; }
+    html[lang="pt"] .memorias-idiomas { top:50px; }
+}
