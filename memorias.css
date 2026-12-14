@@ -1565,3 +1565,45 @@ video.galeria-video {
 @media (min-width: 1024px) {
     .musica-nota-ver-mais { grid-column: 2/4; }
 }
+
+/* =========================================================
+   APROVADO 2026-12-13 — botões lado a lado + caixas Músicas
+   celular mais baixas (prévia previa-memorias-pc).
+   Idioma à esquerda, música à direita, mesma linha.
+   Caixa do idioma no tamanho aprovado, um pouco para
+   frente (à esquerda) para a música caber ao lado.
+   Só no celular em português o conjunto desce para
+   abaixo da linha do menu (menu no tamanho normal).
+========================================================= */
+@media (max-width: 700px) {
+    .memorias-idiomas { top: 18px; right: 51px; }
+    html[lang="pt"] .memorias-idiomas { top: 48px; }
+    html[lang="pt"] .memorias-musica {
+        position: absolute; top: 48px; right: 21px; z-index: 11;
+    }
+    .musicas-colunas { gap: 10px; }
+    .musica-coluna { padding: 10px 9px 6px; }
+    .musica-coluna-titulo { margin-bottom: 6px; font-size: 13px; line-height: 1.3; }
+    .musica-item {
+        display: grid;
+        grid-template-columns: 18px minmax(0, 1fr);
+        grid-template-areas: "numero nome" "nota nota" "ver-mais ver-mais" "plataformas plataformas" "quem quem";
+        align-items: baseline; column-gap: 5px; row-gap: 1px;
+        padding: 5px 0 6px; margin-bottom: 6px;
+    }
+    .musica-item:last-child { margin-bottom: 2px; }
+    .musica-numero { grid-area: numero; font-size: 10px; }
+    .musica-nome { grid-area: nome; margin: 0; font-size: 12.5px; line-height: 1.35; }
+    .musica-nota { grid-area: nota; margin: 0; min-height: 1.35em; font-size: 11px; line-height: 1.35; }
+    .musica-nota-ver-mais { grid-area: ver-mais; margin: 0; font-size: 11px; line-height: 1.35; }
+    .musica-plataformas { grid-area: plataformas; flex-wrap: nowrap; gap: 6px; margin-top: 1px; min-width: 0; }
+    .musica-plataformas a { padding: 2px 0; font-size: clamp(8px, 2.55vw, 10px); letter-spacing: 0; line-height: 1.35; white-space: nowrap; }
+    .musica-quem { grid-area: quem; margin: 0; font-size: 10.5px; line-height: 1.35; }
+    .musica-paginacao { flex-wrap: nowrap; justify-content: space-between; gap: 4px; padding: 5px 0 4px; margin: 0; }
+    .musica-paginacao-botao { padding: 4px 1px; font-size: 10.5px; letter-spacing: .5px; }
+    .musica-paginacao-indicador { font-size: 10.5px; }
+}
+@media (max-width: 380px) {
+    .memorias-idiomas { right: 45px; }
+    html[lang="pt"] .memorias-musica { right: 17px; }
+}

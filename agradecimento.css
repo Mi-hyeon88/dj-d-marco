@@ -1987,3 +1987,26 @@ body {
     aspect-ratio: 1 / 2;
     height: auto;
 }
+
+/* =========================================================
+   APROVADO 2026-12-13 — idioma e música lado a lado
+   (prévia previa-agradecimento-balao-da-boneca).
+   Idioma à esquerda, música à direita, mesma linha,
+   celular e computador. Caixa do idioma um pouco para
+   frente para a música caber ao lado. Só no celular
+   em português o conjunto desce abaixo do menu.
+========================================================= */
+@media (min-width: 701px) {
+    .agradecimento-idiomas { top: 64px; right: calc(clamp(45px, 7vw, 95px) + 46px); }
+}
+@media (max-width: 700px) {
+    .agradecimento-idiomas { top: 18px; right: 51px; }
+    html[lang="pt"] .agradecimento-idiomas { top: 50px; }
+    html[lang="pt"] .agradecimento-musica {
+        position: absolute; top: 50px; right: 21px; z-index: 11;
+    }
+}
+@media (max-width: 380px) {
+    .agradecimento-idiomas { right: 45px; }
+    html[lang="pt"] .agradecimento-musica { right: 17px; }
+}
