@@ -54,8 +54,17 @@ document.addEventListener("DOMContentLoaded", () => {
             assinaturaLugar:
                 "[ sua assinatura rubricada ]",
 
+            assinaturaAmor:
+                "사랑을 담아, 팬페이지 관리자",
+
+            admPrefixo:
+                "",
+
+            admSufixo:
+                " 관리자",
+
             voceConhece:
-                "DMarco를 아시나요?",
+                "D. Marco를 아시나요?",
 
             dataNascimento:
                 "1993년 12월 29일",
@@ -97,7 +106,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 "프로젝트 기획",
 
             assinatura2:
-                "ADM DA @fanpage.d.marco"
+                "@fanpage.d.marco 관리자"
         },
 
 
@@ -138,7 +147,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 "O dia a dia é corrido, a gente sempre acha que vai poder dizer amanhã. Mas o amor precisa ser dito agora, enquanto a pessoa está aqui, podendo ouvir.",
 
             agradecimento5:
-                "Que todo esse amor chegue até o coração do D. Marco. E quê, nos dias nublados, este site possa ser a sua luz.",
+                "Que todo esse amor chegue até o coração do D. Marco. E que, nos dias nublados, este site possa ser a sua luz.",
 
             agradecimento6:
                 "E, ao final desta página, você também encontrará um espaço especial para deixar novas mensagens, compartilhar uma memória ou dedicar algumas palavras a ele. Mesmo quem já participou pode participar novamente.",
@@ -146,8 +155,17 @@ document.addEventListener("DOMContentLoaded", () => {
             assinaturaLugar:
                 "[ sua assinatura rubricada ]",
 
+            assinaturaAmor:
+                "Com amor, ADM da Fanpage",
+
+            admPrefixo:
+                "ADM da",
+
+            admSufixo:
+                "",
+
             voceConhece:
-                "Você conhece o DMarco?",
+                "Você conhece o D. Marco?",
 
             dataNascimento:
                 "29 de dezembro de 1993",
@@ -238,8 +256,17 @@ document.addEventListener("DOMContentLoaded", () => {
             assinaturaLugar:
                 "[ sua assinatura rubricada ]",
 
+            assinaturaAmor:
+                "With love, Fanpage Admin",
+
+            admPrefixo:
+                "Admin of",
+
+            admSufixo:
+                "",
+
             voceConhece:
-                "Do you know DMarco?",
+                "Do you know D. Marco?",
 
             dataNascimento:
                 "29 December 1993",
@@ -281,7 +308,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 "A PROJECT CREATED BY",
 
             assinatura2:
-                "ADM DA @fanpage.d.marco"
+                "ADMIN OF @fanpage.d.marco"
         }
 
     };
