@@ -766,7 +766,10 @@ document.addEventListener("DOMContentLoaded", async () => {
        APLICAR IDIOMA
     ====================================================== */
 
-    function aplicarIdioma(idioma) {
+    /* So os textos fixos da pagina (menu, titulos, rodape).
+       Separado para poder rodar cedo, antes de buscar os
+       dados, e a pagina ja nascer no idioma certo. */
+    function aplicarTextosIdioma(idioma) {
 
         const traducao = traducoes[idioma];
 
@@ -794,6 +797,12 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         document.documentElement.lang = idioma;
 
+    }
+
+
+    function aplicarIdioma(idioma) {
+
+        aplicarTextosIdioma(idioma);
 
         atualizarProgresso();
         renderizarEtiquetas();
@@ -988,6 +997,13 @@ document.addEventListener("DOMContentLoaded", async () => {
 
 
     marcarBotaoIdioma();
+
+    /* Anti-flash: textos fixos ja no idioma salvo e pagina
+       revelada, sem esperar a busca dos dados (data.json).
+       O aplicarIdioma completo roda depois, igual. */
+    aplicarTextosIdioma(idiomaAtual);
+
+    if (window.revelarPaginaIdioma) window.revelarPaginaIdioma();
 
 
     /* =====================================================

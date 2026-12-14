@@ -1979,3 +1979,11 @@ body {
     .agradecimento-conteudo p, .agradecimento-conteudo h2, .nuvem-poster { text-shadow: 0 1px 8px rgba(0,0,0,.85), 0 0 2px rgba(0,0,0,.6); }
     .balao-flor .ps-texto { text-shadow: none; }
 }
+
+/* Anti-flash: reserva o espaco da boneca (proporcao 1:2 do
+   arquivo) antes de ela baixar, para o texto ao lado nao
+   pular quando a imagem chega. Visual final identico. */
+.agradecimento-boneca .boneca {
+    aspect-ratio: 1 / 2;
+    height: auto;
+}

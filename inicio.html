@@ -6,6 +6,33 @@
 
     <title>D.MARCO — Início</title>
 
+    <!-- Anti-flash de idioma: define o idioma salvo (padrao
+         coreano) antes da primeira pintura e segura a pagina
+         oculta ate o JS aplicar os textos nesse idioma. Sem
+         isso ela nascia em portugues/lang=ko e pulava de
+         formatacao ao trocar. Fallback de 2,5s revela mesmo
+         se o JS principal falhar. -->
+    <script>
+    (function () {
+        var idioma = "ko";
+        try {
+            var salvo = localStorage.getItem("idiomaDMarco");
+            if (salvo === "pt" || salvo === "en" || salvo === "ko") idioma = salvo;
+        } catch (e) { /* sem armazenamento: coreano */ }
+        document.documentElement.lang = idioma;
+        document.documentElement.classList.add("idioma-pendente");
+        var revelar = function () {
+            document.documentElement.classList.remove("idioma-pendente");
+        };
+        var timer = setTimeout(revelar, 2500);
+        window.revelarPaginaIdioma = function () {
+            clearTimeout(timer);
+            revelar();
+        };
+    })();
+    </script>
+    <style>html.idioma-pendente{background:#050505}html.idioma-pendente body{visibility:hidden}</style>
+
     <link rel="stylesheet" href="inicio.css?v=7">
 </head>
 
@@ -287,8 +314,8 @@
     </main>
 
 
-    <script src="inicio.js?v=5"></script>
-    <script src="musica.js?v=12"></script>
+    <script src="inicio.js?v=6"></script>
+    <script src="musica.js?v=13"></script>
 
     <script data-goatcounter="https://jamila.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>

@@ -599,4 +599,7 @@ document.addEventListener("DOMContentLoaded", () => {
     /* Aplica o idioma salvo ao carregar a página. */
     aplicarIdioma(idiomaAtual);
 
+    /* Textos ja no idioma certo: revela a pagina (anti-flash). */
+    if (window.revelarPaginaIdioma) window.revelarPaginaIdioma();
+
 });

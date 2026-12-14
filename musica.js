@@ -3,11 +3,16 @@
    SEM PROPAGANDA)
    -----------------------------------------------------
    NO AR desde 2026-12-08: os 4 arquivos comprados no
-   iTunes estão na pasta `audio/` do site. O botão ♫, a
-   continuidade entre páginas e a regra da inicial
-   (sempre começa com música) continuam iguais, porque
+   iTunes estão na pasta `audio/` do site. O botão ♫ e a
+   continuidade entre páginas continuam iguais, porque
    a chave salva (musicaDMarco) é a mesma do player
    antigo do YouTube.
+
+   REGRA DA MÚSICA (aprovada 2026-12-13): a página
+   inicial só começa com música na PRIMEIRA visita.
+   Depois que a pessoa escolhe no ♫ (ligada/desligada),
+   a escolha persiste entre páginas — inclusive ao
+   voltar para a inicial: se ela desligou, NÃO toca.
 
    As 4 faixas compradas no iTunes (voz, exceto a última):
    1. We Like 2 Party — BIGBANG
@@ -30,8 +35,9 @@
         ".inicio-musica, .mensagens-musica, .memorias-musica, .agradecimento-musica"
     );
 
-    /* Na página inicial não há botão ♫: a música
-       toca sozinha (autoplay). */
+    /* Na página inicial não há botão ♫: é a página do
+       autoplay — mas só na primeira visita (ver regra
+       da escolha salva, abaixo). */
     var autoplay = !botao;
 
 
@@ -77,11 +83,29 @@
 
     /* Mesma chave do player do YouTube (musicaDMarco), para
        a posição salva continuar valendo na troca: a página
-       seguinte retoma a mesma faixa, do mesmo ponto. Se
-       estava pausada, continua pausada. Na página inicial
-       a música sempre começa tocando, mesmo que tenha sido
-       pausada antes. */
+       seguinte retoma a mesma faixa, do mesmo ponto.
+       A ESCOLHA da pessoa no ♫ fica numa chave própria
+       (musicaDMarcoEscolha: "ligada"/"desligada") e vale
+       para todas as páginas, inclusive a inicial. Pausar
+       por vídeo NÃO muda a escolha. */
     var CHAVE_ESTADO = "musicaDMarco";
+    var CHAVE_ESCOLHA = "musicaDMarcoEscolha";
+
+    function lerEscolha() {
+        try {
+            var escolha = localStorage.getItem(CHAVE_ESCOLHA);
+            return (escolha === "ligada" || escolha === "desligada")
+                ? escolha : null;
+        } catch (e) {
+            return null;
+        }
+    }
+
+    function salvarEscolha(escolha) {
+        try {
+            localStorage.setItem(CHAVE_ESCOLHA, escolha);
+        } catch (e) { /* armazenamento indisponível */ }
+    }
 
     function lerEstado() {
         try {
@@ -105,7 +129,11 @@
             localStorage.setItem(CHAVE_ESTADO, JSON.stringify({
                 video: faixaAtual,
                 tempo: Math.max(0, audio.currentTime || 0),
-                tocando: tocando
+                tocando: tocando,
+                /* Intenção de tocar: distingue "autoplay
+                   bloqueado pelo navegador" (queria tocar)
+                   de "pausada de propósito" (não queria). */
+                querTocar: intencaoTocar
             }));
         } catch (e) { /* armazenamento indisponível */ }
     }
@@ -115,14 +143,41 @@
         faixaAtual = estadoSalvo.video;
     }
     var tempoSalvo = estadoSalvo ? (estadoSalvo.tempo || 0) : 0;
-    /* Estava tocando quando saiu da página: retoma. */
-    var retomar = !!(estadoSalvo && estadoSalvo.tocando);
+    var escolhaSalva = lerEscolha();
 
-    /* Página inicial: sempre começa com a música,
-       mesmo que tenha sido pausada antes. Nas outras
-       páginas, a escolha de pausar continua valendo. */
-    if (autoplay) {
+    /* Retomar ou não, nesta ordem:
+       1. Escolha no ♫ manda: ligada retoma em qualquer
+          página (inclusive a inicial), desligada não
+          toca em nenhuma.
+       2. Sem escolha ainda: segue a intenção salva
+          (estava tocando ou o autoplay foi bloqueado).
+          Quem pausou antes desta regra também fica sem
+          música ao voltar, porque o estado salvo diz
+          que não estava tocando.
+       3. Primeira visita (nada salvo): a inicial começa
+          com música; as outras páginas esperam o ♫. */
+    var retomar;
+    if (escolhaSalva === "ligada") {
         retomar = true;
+    } else if (escolhaSalva === "desligada") {
+        retomar = false;
+    } else if (estadoSalvo) {
+        retomar = !!(
+            estadoSalvo.querTocar !== undefined
+                ? estadoSalvo.querTocar
+                : estadoSalvo.tocando
+        );
+    } else {
+        retomar = autoplay;
+    }
+
+    /* Intenção atual de tocar (salva junto do estado). */
+    var intencaoTocar = retomar;
+
+    /* Se não é para retomar e já houve visita, um toque
+       na tela também não pode ligar a música sozinho. */
+    if (!retomar && (escolhaSalva === "desligada" || estadoSalvo)) {
+        pausadoPeloUsuario = true;
     }
 
     /* Salva a posição de 5 em 5 segundos e na saída
@@ -194,6 +249,8 @@
             querTocar = !querTocar;
             tocando = querTocar;
             pausadoPeloUsuario = !querTocar;
+            intencaoTocar = querTocar;
+            salvarEscolha(querTocar ? "ligada" : "desligada");
             atualizarBotao();
             return;
         }
@@ -202,12 +259,19 @@
             audio.pause();
             tocando = false;
             pausadoPeloUsuario = true;
+            intencaoTocar = false;
+            /* Escolha dela: desligada vale para todas as
+               páginas, inclusive voltar para a inicial. */
+            salvarEscolha("desligada");
         } else {
             pausadoPeloUsuario = false;
+            intencaoTocar = true;
+            salvarEscolha("ligada");
             tocar();
         }
 
         atualizarBotao();
+        salvarEstado();
     }
 
 
@@ -223,6 +287,10 @@
         audio.pause();
         tocando = false;
         pausadoPeloUsuario = true;
+        /* Pausa por vídeo não é escolha no ♫: a preferência
+           salva (ligada/desligada) não muda. Nesta página a
+           música fica pausada até o ♫, como antes. */
+        intencaoTocar = false;
         atualizarBotao();
     };
 
@@ -240,7 +308,12 @@
             if (audio.muted) {
                 audio.muted = false;
             }
-            if (audio.paused && !pausadoPeloUsuario) {
+            if (
+                audio.paused &&
+                !pausadoPeloUsuario &&
+                intencaoTocar &&
+                lerEscolha() !== "desligada"
+            ) {
                 tocar();
             }
         };
@@ -256,9 +329,16 @@
 
     /* Se a página voltar do cache do navegador (botão
        voltar), o áudio pode estar parado: tenta retomar
-       na inicial. O som volta no próximo toque. */
+       — mas só se a intenção/escolha for tocar. Se ela
+       desligou no ♫, voltar para a inicial NÃO toca. */
     window.addEventListener("pageshow", function (evento) {
-        if (evento.persisted && autoplay && audio.paused) {
+        if (
+            evento.persisted &&
+            audio.paused &&
+            intencaoTocar &&
+            !pausadoPeloUsuario &&
+            lerEscolha() !== "desligada"
+        ) {
             tocar();
         }
     });
@@ -267,6 +347,7 @@
     /* ---------- eventos do áudio ---------- */
 
     audio.addEventListener("ended", function () {
+        intencaoTocar = true;
         faixaAtual = (faixaAtual + 1) % FAIXAS.length;
         carregarFaixa(faixaAtual, 0);
         tocar();
@@ -309,13 +390,10 @@
     if (retomar) {
         tocar();
         registrarComecarNoToque();
-    } else if (estadoSalvo) {
-        /* Estava pausada: deixa a mesma faixa no mesmo
-           ponto, sem tocar. */
-    } else if (autoplay) {
-        tocar();
-        registrarComecarNoToque();
     }
+    /* Sem retomar: deixa a mesma faixa no mesmo ponto,
+       sem tocar — escolha desligada, pausa anterior ou
+       primeira visita fora da inicial (espera o ♫). */
 
     if (querTocar) {
         tocar();

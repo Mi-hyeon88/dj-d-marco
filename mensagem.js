@@ -445,6 +445,23 @@ let animacaoMensagemId = 0;
     }
 
 
+    /* Anti-flash: aplica ja os textos fixos no idioma salvo e
+       revela a pagina, sem esperar o resto da inicializacao
+       (globo, APIs). A inicializacao reaplica depois, igual. */
+    aplicarIdioma();
+
+    (function () {
+        var rotulo = document.querySelector("[data-idioma-atual]");
+        if (rotulo) {
+            rotulo.textContent =
+                idiomaAtual === "pt" ? "PT" :
+                idiomaAtual === "en" ? "EN" : "KR";
+        }
+    })();
+
+    if (window.revelarPaginaIdioma) window.revelarPaginaIdioma();
+
+
     /* =====================================================
        TROCAR DE IDIOMA NA HORA
        -----------------------------------------------------

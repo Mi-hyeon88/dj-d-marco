@@ -206,6 +206,11 @@ estrela:
 
     aplicarIdioma(idiomaAtual);
 
+    /* Textos ja no idioma certo: revela a pagina (anti-flash).
+       O restante deste script roda no mesmo instante, antes
+       de qualquer pintura. */
+    if (window.revelarPaginaIdioma) window.revelarPaginaIdioma();
+
 
     /* =====================================================
        SELETOR DE IDIOMA

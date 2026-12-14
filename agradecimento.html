@@ -6,7 +6,38 @@
 
     <title>D.MARCO — Agradecimento</title>
 
-    <link rel="stylesheet" href="agradecimento.css?v=42">
+    <!-- Anti-flash de idioma: define o idioma salvo (padrao
+         coreano) antes da primeira pintura e segura a pagina
+         oculta ate o JS aplicar os textos nesse idioma. Sem
+         isso ela nascia em portugues/lang=ko e pulava de
+         formatacao ao trocar. Fallback de 2,5s revela mesmo
+         se o JS principal falhar. -->
+    <script>
+    (function () {
+        var idioma = "ko";
+        try {
+            var salvo = localStorage.getItem("idiomaDMarco");
+            if (salvo === "pt" || salvo === "en" || salvo === "ko") idioma = salvo;
+        } catch (e) { /* sem armazenamento: coreano */ }
+        document.documentElement.lang = idioma;
+        document.documentElement.classList.add("idioma-pendente");
+        var revelar = function () {
+            document.documentElement.classList.remove("idioma-pendente");
+        };
+        var timer = setTimeout(revelar, 2500);
+        window.revelarPaginaIdioma = function () {
+            clearTimeout(timer);
+            revelar();
+        };
+    })();
+    </script>
+    <style>html.idioma-pendente{background:#050505}html.idioma-pendente body{visibility:hidden}</style>
+
+    <link rel="stylesheet" href="agradecimento.css?v=43">
+    <!-- Foto de fundo e boneca chegando junto com a pagina:
+         sem flash de fundo/boneca atrasados empurrando o texto. -->
+    <link rel="preload" as="image" href="IMG_20260209_161003_009.jpg">
+    <link rel="preload" as="image" href="Bonequinha%20com%20a%20roupa%20da%20foto_%20casaco%20azul,%20blusa%20de%20renda%20vermelha%20e%20saia%20vermelha.png">
 </head>
 
 <body>
@@ -15,7 +46,7 @@
         <!-- Foto dele como plano de fundo, fixa na tela: assim ela é
              mostrada no tamanho da tela (sem esticar) e fica nítida.
              A foto NÃO foi alterada — só mudou o jeito de exibir. -->
-        <img class="fundo-marco" src="IMG_20260209_161003_009.jpg" alt="" aria-hidden="true">
+        <img class="fundo-marco" src="IMG_20260209_161003_009.jpg" alt="" aria-hidden="true" fetchpriority="high">
         <div class="fundo-veo" aria-hidden="true"></div>
 
         <!-- =====================================================
@@ -247,7 +278,7 @@
                             <p class="ps-texto" data-i18n="ps">Cada mensagem e memória aqui presente foi compartilhada pelos fãs, com sua autorização para fazer parte deste espaço.</p>
                         </div>
                         <p class="coracoes" aria-hidden="true">♡ ♡</p>
-                        <img class="boneca" src="Bonequinha%20com%20a%20roupa%20da%20foto_%20casaco%20azul,%20blusa%20de%20renda%20vermelha%20e%20saia%20vermelha.png" alt="Bonequinha">
+                        <img class="boneca" src="Bonequinha%20com%20a%20roupa%20da%20foto_%20casaco%20azul,%20blusa%20de%20renda%20vermelha%20e%20saia%20vermelha.png" alt="Bonequinha" width="336" height="672" fetchpriority="high">
                     </div>
 
                     <div class="agradecimento-texto">
@@ -339,8 +370,8 @@
     </main>
 
 
-    <script src="agradecimento.js?v=16"></script>
-    <script src="musica.js?v=12"></script>
+    <script src="agradecimento.js?v=17"></script>
+    <script src="musica.js?v=13"></script>
 
     <script data-goatcounter="https://jamila.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>

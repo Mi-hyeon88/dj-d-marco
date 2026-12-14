@@ -339,6 +339,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     }
 
+    /* Textos ja no idioma certo: revela a pagina (anti-flash). */
+    if (window.revelarPaginaIdioma) window.revelarPaginaIdioma();
+
     /* =========================
        EXPLOSÃO DE PÓ DE FADA
        Tocar na fadinha do convite espalha magia:
