@@ -407,6 +407,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
         });
 
+        const rotuloAtual =
+            document.querySelector(
+                "[data-idioma-atual]"
+            );
+
+        if (rotuloAtual) {
+            rotuloAtual.textContent =
+                idiomaAtual === "pt"
+                    ? "PT"
+                    : idiomaAtual === "en"
+                        ? "EN"
+                        : "KR";
+        }
+
     }
 
 

@@ -1904,7 +1904,7 @@ body {
         line-height: 1.45;
         text-wrap: balance;
         margin-top: 0;
-        margin-bottom: 8px;
+        margin-bottom: 22px;
     }
 
     .agradecimento-conteudo .botao {
@@ -1942,4 +1942,40 @@ body {
         margin-bottom: -32px;
     }
 
+}
+
+/* CELULAR no mesmo estilo do computador aprovado */
+@media (max-width: 700px) {
+    .agradecimento-conteudo { padding-top: 116px; padding-bottom: 64px; }
+    .cabecalho-obrigada { margin-bottom: 10px; }
+    .agradecimento-linha { display: block; }
+    .agradecimento-boneca { float: left; width: 102px; align-items: flex-start; margin: 0 12px 4px -4px; }
+    .balao-flor { width: 102px; min-height: 102px; padding: 29px 21px 25px; }
+    .balao-flor .ps-texto { font-size: 6.8px; line-height: 1.4; }
+    html[lang="pt"] .agradecimento-boneca { width: 112px; }
+    html[lang="pt"] .balao-flor { width: 112px; min-height: 112px; padding: 31px 23px 27px; }
+    html[lang="pt"] .balao-flor .ps-texto { font-size: 7px; line-height: 1.42; }
+    .agradecimento-boneca .coracoes { margin: 4px 0 0 30px; }
+    .agradecimento-boneca .boneca { width: 90px; margin-top: 5px; }
+    .agradecimento-conteudo .agradecimento p,
+    .agradecimento-resto p { font-size: 14.55px; margin-top: 0; margin-bottom: 11px; line-height: 1.55; }
+    .agradecimento-resto { margin-top: 0; }
+    .agradecimento-conteudo .assinatura { clear: left; margin: 14px 0 0; }
+    .marco-apresentacao { margin-top: 40px; }
+    .agradecimento-conteudo .nome-marco { margin: 12px 0 10px; }
+    .divisor-secao { margin: 32px 0 0; }
+    .agradecimento-conteudo .idealizadora { margin: 14px 0 2px; }
+    .agradecimento-conteudo .idealizadora-nome { margin-bottom: 0; }
+    .agradecimento-conteudo .faixa-topico { width: fit-content; max-width: calc(100% - 24px); margin-inline: auto; padding: 2px 8px 2px 9px; font-size: 15px; letter-spacing: 1px; line-height: 1.15; background: rgba(225, 179, 109, .16); }
+    .nuvem-poster { max-width: 350px; gap: 3px 9px; margin-top: 8px; }
+    .agradecimento-conteudo .convite { position: relative; max-width: 264px; margin-top: 40px; margin-inline: auto; padding: 12px 16px 14px; }
+    .agradecimento-conteudo .convite p { font-size: 14px; line-height: 1.45; text-wrap: balance; margin-top: 0; margin-bottom: 22px; }
+    .agradecimento-conteudo .botao { font-size: 12.5px; padding: 6px 18px; }
+    .agradecimento-conteudo .flor-caixa-esquerda { left: 10px; bottom: 6px; font-size: 18px; line-height: 1; }
+    .agradecimento-conteudo .flor-caixa-direita { right: 10px; bottom: 6px; font-size: 18px; line-height: 1; }
+    .agradecimento-assinatura { padding-bottom: 28px; }
+    .fundo-marco { inset: 0; width: 100vw; height: 100svh; object-fit: cover; object-position: 36% 0%; }
+    .fundo-veo { background: linear-gradient(180deg, rgba(3,3,3,.48), rgba(3,3,3,.34) 30%, rgba(3,3,3,.34) 72%, rgba(3,3,3,.54)); }
+    .agradecimento-conteudo p, .agradecimento-conteudo h2, .nuvem-poster { text-shadow: 0 1px 8px rgba(0,0,0,.85), 0 0 2px rgba(0,0,0,.6); }
+    .balao-flor .ps-texto { text-shadow: none; }
 }

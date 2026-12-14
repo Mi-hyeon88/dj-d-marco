@@ -182,7 +182,7 @@ document.addEventListener("DOMContentLoaded", () => {
         ========================== */
 
         if (rotuloIdioma) {
-            rotuloIdioma.textContent = traducao.idioma;
+            rotuloIdioma.textContent = idioma === "pt" ? "PT" : idioma === "en" ? "EN" : "KR";
         }
 
 
