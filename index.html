@@ -1,23 +1,3994 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>D.MARCO</title>
-<style>
-  body{margin:0;min-height:100dvh;display:flex;align-items:center;justify-content:center;background:#050505;color:#f5ead2;font-family:Georgia,serif;text-align:center;padding:24px;box-sizing:border-box}
-  .cartao{border:1px solid rgba(212,175,55,.45);border-radius:18px;padding:40px 28px;max-width:520px;background:rgba(20,16,8,.6)}
-  h1{color:#d4af37;font-weight:500;letter-spacing:.08em;margin:0 0 18px;font-size:26px}
-  p{margin:10px 0;line-height:1.6;font-size:16px}
-  .en{opacity:.85}.pt{opacity:.85}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+
+    <title>D.MARCO</title>
+
+    <!-- Anti-flash de idioma: define o idioma salvo (padrao
+         coreano) antes da primeira pintura e segura a pagina
+         oculta ate o JS aplicar os textos nesse idioma. Sem
+         isso ela nascia em portugues/lang=ko e pulava de
+         formatacao ao trocar. Fallback de 2,5s revela mesmo
+         se o JS principal falhar. A fumaca de abertura e a
+         unica excecao: ela fica visivel desde a primeira
+         pintura, cobrindo a tela enquanto o idioma aplica,
+         para a abertura nunca comecar com o bolo ja exposto. -->
+    <script>
+    (function () {
+        var idioma = "ko";
+        try {
+            var salvo = localStorage.getItem("idiomaDMarco");
+            if (salvo === "pt" || salvo === "en" || salvo === "ko") idioma = salvo;
+        } catch (e) { /* sem armazenamento: coreano */ }
+        document.documentElement.lang = idioma;
+        document.documentElement.classList.add("idioma-pendente");
+        var revelar = function () {
+            document.documentElement.classList.remove("idioma-pendente");
+        };
+        var timer = setTimeout(revelar, 2500);
+        window.revelarPaginaIdioma = function () {
+            clearTimeout(timer);
+            revelar();
+        };
+    })();
+    </script>
+    <style>html.idioma-pendente{background:#050505}html.idioma-pendente body{visibility:hidden}html.idioma-pendente #fumaca-wrap{visibility:visible}html.idioma-pendente #aviso-celular{visibility:visible}</style>
+
+    <meta name="color-scheme" content="dark">
+    <link rel="icon" href="data:,">
+    <!-- fonte manuscrita da placa de menu: tem coreano, portugues e ingles -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&display=swap" rel="stylesheet">
+    <!-- fonte elegante da frase da abertura: Cormorant Garamond
+         (portugues/ingles) e Noto Serif KR (coreano) -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Noto+Serif+KR:wght@500;600&display=swap" rel="stylesheet">
+    <style>
+/* =========================================================
+   D.MARCO — HOME
+========================================================= */
+
+:root {
+    --preto: #030303;
+    --dourado: #c9a46a;
+    --creme: #eee4d8;
+    --cinza: #b8aea5;
+    --borda: rgba(201, 164, 106, 0.45);
+}
+
+
+/* =========================================================
+   BASE
+========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+}
+
+body {
+    background: var(--preto);
+    color: var(--creme);
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+
+/* =========================================================
+   HOME
+========================================================= */
+
+.home {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100svh;
+
+    background-image:
+        linear-gradient(
+            to bottom,
+            rgba(0, 0, 0, 0.05),
+            rgba(0, 0, 0, 0.18) 45%,
+            rgba(0, 0, 0, 0.72) 100%
+        ),
+        url("aniversario-assets/dd36de813b17.jpg");
+
+    background-size: cover;
+    background-position: center 55%;
+    background-repeat: no-repeat;
+
+    overflow-x: hidden;
+}
+
+/* =========================================================
+   DESKTOP — AJUSTE DA IMAGEM DE FUNDO
+========================================================= */
+
+@media (min-width: 701px) {
+
+    .home {
+        background-size: 70%;
+        background-position: center 87%;
+    }
+
+}
+
+/* =========================================================
+   TOPO
+========================================================= */
+
+.topo {
+    position: relative;
+    z-index: 5;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 42px 55px;
+}
+
+.logo {
+    color: var(--dourado);
+
+    font-size: 30px;
+    letter-spacing: 2px;
+}
+
+.topo-direita {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.seletor-topo {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    color: var(--creme);
+
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+}
+
+.globo {
+    color: var(--dourado);
+    font-size: 25px;
+}
+
+.seta {
+    color: var(--dourado);
+    font-size: 18px;
+}
+
+.menu-mobile {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    gap: 6px;
+
+    width: 30px;
+}
+
+.menu-mobile span {
+    display: block;
+
+    width: 100%;
+    height: 2px;
+
+    background: var(--dourado);
+}
+
+
+/* =========================================================
+   BOAS-VINDAS
+========================================================= */
+
+.boas-vindas {
+    position: relative;
+    z-index: 2;
+
+    width: min(1050px, 90%);
+    margin: 7vh auto 0;
+
+    text-align: center;
+}
+
+.boas-vindas h1 {
+    margin: 0 0 42px;
+
+    color: var(--creme);
+
+    font-size: clamp(32px, 4vw, 58px);
+    font-weight: 400;
+
+    letter-spacing: 2px;
+}
+
+/* =========================================================
+   NAVEGAÇÃO — DESKTOP
+========================================================= */
+
+.navegacao {
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 18px;
+
+    width: min(900px, 88%);
+
+    margin: 0 auto;
+}
+
+
+/* =========================================================
+   CARDS — DESKTOP
+========================================================= */
+
+.card,
+.card:nth-child(3) {
+
+    grid-column: auto;
+
+    width: 100%;
+
+    height: 240px;
+    min-height: 240px;
+    max-height: 240px;
+
+    overflow: hidden;
+
+    padding: 18px 12px;
+
+    border: 1px solid var(--borda);
+    border-radius: 15px;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: flex-start;
+
+    text-align: center;
+
+    background-image:
+        linear-gradient(
+            to bottom,
+            rgba(0, 0, 0, 0.10),
+            rgba(0, 0, 0, 0.38)
+        ),
+        url("aniversario-assets/c8b5bd5c8ede.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    font-family: inherit;
+    color: inherit;
+
+    cursor: pointer;
+}
+
+
+/* ---------- ÍCONE ---------- */
+
+.icone {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 38px;
+    height: 38px;
+
+    margin: 0 0 10px;
+
+    color: var(--dourado);
+}
+
+.icone svg {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: visible;
+}
+
+
+/* ---------- TÍTULO ---------- */
+
+.card h2,
+.card:nth-child(3) h2 {
+
+    margin: 0 0 7px;
+
+    color: var(--dourado);
+
+    font-size: 15px;
+    line-height: 1.2;
+
+    letter-spacing: 0.5px;
+}
+
+
+/* ---------- TEXTO ---------- */
+
+.card p,
+.card:nth-child(3) p {
+
+    margin: 0;
+
+    color: var(--creme);
+
+    font-size: 9px;
+    line-height: 1.35;
+
+    max-width: 100%;
+}
+
+
+/* =========================================================
+   IDIOMA
+========================================================= */
+
+.idioma {
+    position: relative;
+}
+
+.idioma-botao {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    height: 28px;
+
+    padding: 0 12px;
+
+    border: 1px solid var(--dourado);
+
+    border-radius: 14px;
+
+    background: transparent;
+
+    color: var(--dourado);
+
+    font-family: Georgia, "Times New Roman", serif;
+
+    font-size: 13px;
+
+    letter-spacing: 0.5px;
+
+    cursor: pointer;
+}
+
+.idioma-botao:hover {
+    background: rgba(201, 164, 106, 0.12);
+}
+
+.idioma-seta {
+    display: inline-block;
+
+    font-size: 9px;
+
+    transition: transform 0.2s ease;
+}
+
+.idioma-botao[aria-expanded="true"] .idioma-seta {
+    transform: rotate(180deg);
+}
+
+.idioma-menu {
+    position: absolute;
+
+    top: calc(100% + 4px);
+    right: 0;
+
+    z-index: 30;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+
+    /* Sem caixa: só as opções aparecem. */
+    padding: 0;
+
+    border: 0;
+
+    background: transparent;
+
+    box-shadow: none;
+}
+
+.idioma-menu[hidden] {
+    display: none;
+}
+
+.idioma-menu button {
+    display: block;
+
+    padding: 5px 2px;
+
+    border: 0;
+
+    background: transparent;
+
+    color: var(--creme);
+
+    font-family: Georgia, "Times New Roman", serif;
+
+    font-size: 13px;
+
+    text-align: right;
+
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8);
+
+    cursor: pointer;
+}
+
+.idioma-menu button:hover {
+    color: var(--dourado);
+
+    background: transparent;
+}
+
+.idioma-menu button.ativo {
+    color: var(--dourado);
+}
+
+.idioma-menu button.ativo::before {
+    content: "✓ ";
+
+    color: var(--dourado);
+}
+
+/* =========================================================
+   DESKTOP — AJUSTE DOS CARDS
+========================================================= */
+
+@media (min-width: 701px) {
+    .navegacao { width: min(693px, 88%); }
+
+    .card,
+    .card:nth-child(3) {
+
+        height: 200px;
+        min-height: 200px;
+        max-height: 200px;
+
+        padding: 18px 18px;
+
+        justify-content: center;
+
+        background-image:
+            linear-gradient(
+                to bottom,
+                rgba(3, 3, 3, 0.62) 0%,
+                rgba(3, 3, 3, 0.52) 38%,
+                rgba(3, 3, 3, 0.34) 52%,
+                rgba(3, 3, 3, 0.10) 68%,
+                rgba(3, 3, 3, 0.04) 100%
+            ),
+            url("aniversario-assets/c8b5bd5c8ede.jpg");
+
+        background-size: cover;
+        background-position: center 64%;
+    }
+
+    .card p, .card:nth-child(3) p { font-size: 11px; }
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 700px) {
+
+    /* ---------- FUNDO PRINCIPAL ---------- */
+
+    .home {
+        min-height: 100svh;
+
+        background: var(--preto);
+
+        overflow-x: hidden;
+        overflow-y: visible;
+    }
+
+    .home::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background-image:
+        linear-gradient(
+            to bottom,
+            rgba(0, 0, 0, 0.05),
+            rgba(0, 0, 0, 0.20) 65%,
+            rgba(0, 0, 0, 0.55)
+        ),
+        url("aniversario-assets/dd36de813b17.jpg");
+
+    background-size: auto 120%;
+    background-position: center 100%;
+
+    background-repeat: no-repeat;
+
+    opacity: 0.35;
+
+    z-index: 0;
+    }
+
+
+    /* ---------- TOPO ---------- */
+
+    .topo {
+        padding: 24px 22px 0;
+    }
+
+    .logo {
+        font-size: 20px;
+        letter-spacing: 1.5px;
+    }
+
+    .topo-direita {
+        gap: 17px;
+    }
+
+    .seletor-topo {
+        gap: 5px;
+
+        font-size: 12px;
+    }
+
+    .globo {
+        font-size: 21px;
+    }
+
+    .seta {
+        font-size: 15px;
+    }
+
+    .menu-mobile {
+        width: 26px;
+        gap: 5px;
+    }
+
+
+    /* ---------- CONTEÚDO ---------- */
+
+    .boas-vindas {
+        width: calc(100% - 40px);
+
+        margin: 0 auto;
+        padding-top: 48vw;
+
+        text-align: center;
+    }
+
+    .boas-vindas h1 {
+        margin: 0 0 22px;
+
+        color: var(--dourado);
+
+        font-size: 28px;
+        font-weight: 400;
+
+        letter-spacing: 1px;
+    }
+
+
+    /* ---------- GRID ---------- */
+
+    .navegacao {
+        display: grid;
+
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+
+        gap: 10px;
+
+        width: 100%;
+    }
+
+
+    /* ---------- CARDS COMPACTOS ---------- */
+
+    .card,
+    .card:nth-child(3) {
+
+        grid-column: auto;
+
+        width: 100%;
+
+        height: 158px;
+min-height: 158px;
+max-height: 158px;
+
+overflow: hidden;
+
+        padding: 12px 7px;
+
+        border-radius: 13px;
+
+        display: flex;
+        flex-direction: column;
+
+        align-items: center;
+        justify-content: flex-start;
+
+        text-align: center;
+
+        background-image:
+            linear-gradient(
+                to bottom,
+                rgba(0, 0, 0, 0.10),
+                rgba(0, 0, 0, 0.38)
+            ),
+            url("aniversario-assets/c8b5bd5c8ede.jpg");
+
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+    }
+
+
+    /* ---------- ÍCONE ---------- */
+
+    .icone {
+    width: 30px;
+    height: 30px;
+
+    margin: 0 0 7px;
+}
+
+.icone svg {
+    width: 100%;
+    height: 100%;
+}
+
+
+    /* ---------- TÍTULO ---------- */
+
+    .card h2,
+    .card:nth-child(3) h2 {
+
+        margin: 0 0 5px;
+
+        font-size: 12px;
+        line-height: 1.2;
+
+        letter-spacing: 0.5px;
+    }
+
+
+    /* ---------- TEXTO ---------- */
+
+    .card p,
+    .card:nth-child(3) p {
+
+        margin: 0;
+
+        font-size: 7.5px;
+        line-height: 1.3;
+
+        max-width: 100%;
+    }
+
+
+    /* ---------- IDIOMA ---------- */
+
+    .idioma {
+        gap: 9px;
+
+        margin-top: 20px;
+        padding-bottom: 28px;
+
+        font-size: 9px;
+
+        letter-spacing: 1.5px;
+    }
+
+    .idiomas {
+        padding: 2px 9px;
+    }
+
+    .idiomas button {
+        padding: 7px 15px;
+
+        font-size: 11px;
+    }
+}
+
+/* ===== CONVITE DA FADINHA NA PAGINA INICIAL ===== */
+.convite-fada-site {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: max-content;
+    max-width: 94%;
+    /* No canto inferior direito da pagina, subido 5% da altura da tela. */
+    position: absolute;
+    right: 16px;
+    bottom: calc(20px + 5vh);
+    margin: 0;
+    text-decoration: none;
+    z-index: 2;
+    /* Sem contorno azul / luz azul ao tocar na fadinha. */
+    -webkit-tap-highlight-color: transparent;
+    outline: none;
+}
+.convite-fada-site:focus,
+.convite-fada-site:active {
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+}
+.convite-fada-site .fada-site {
+    flex: 0 0 auto;
+    position: relative;
+    width: 64px;
+}
+.convite-fada-site .fada-site img.fada {
+    display: block;
+    width: 64px;
+    height: auto;
+    /* Virada para a esquerda, olhando para a frase. */
+    transform: scaleX(-1);
+    filter: drop-shadow(0 0 6px rgba(201, 164, 106, 0.6));
+}
+.convite-fada-site .fada-site img.po {
+    display: block;
+    position: absolute;
+    left: 18px;
+    bottom: -6px;
+    width: 44px;
+    height: auto;
+    opacity: 1;
+    filter: drop-shadow(0 0 6px rgba(201, 164, 106, 0.8));
+    animation: fadaPoPisca 1.6s ease-in-out infinite alternate;
+}
+@keyframes fadaPoPisca {
+    0%   { opacity: 0.65; transform: scale(0.92); }
+    100% { opacity: 1;    transform: scale(1.05); }
+}
+.convite-fada-site .fada-brilho {
+    display: block;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 96px;
+    height: 96px;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle, rgba(255, 240, 190, 0.5) 0%, rgba(225, 179, 109, 0.28) 40%, rgba(225, 179, 109, 0) 70%);
+    border-radius: 50%;
+    filter: blur(4px);
+    animation: fadaPoPisca 1.6s ease-in-out infinite alternate;
+    pointer-events: none;
+}
+.convite-fada-site .po-particula {
+    display: block;
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    clip-path: polygon(50% 0%, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0% 50%, 38% 38%);
+    background: radial-gradient(circle, #fffbe8 0%, #f0d48a 45%, #c9a46a 75%, rgba(201, 164, 106, 0) 100%);
+    opacity: 0;
+    filter: drop-shadow(0 0 4px rgba(232, 200, 119, 0.9));
+    animation: fadaPoFluxoMini 1.8s ease-out infinite, fadaPoBrilho 0.9s ease-in-out infinite alternate;
+}
+.convite-fada-site .po-particula.p1 {
+    width: 10px; height: 10px;
+    left: 6px; bottom: 8px;
+}
+.convite-fada-site .po-particula.p2 {
+    width: 8px; height: 8px;
+    left: 12px; bottom: 14px;
+    animation-delay: 0.36s, 0.36s;
+}
+.convite-fada-site .po-particula.p3 {
+    width: 12px; height: 12px;
+    left: 2px; bottom: 2px;
+    animation-delay: 0.72s, 0.72s;
+}
+.convite-fada-site .po-particula.p4 {
+    width: 7px; height: 7px;
+    left: 14px; bottom: 4px;
+    animation-delay: 1.08s, 1.08s;
+}
+.convite-fada-site .po-particula.p5 {
+    width: 9px; height: 9px;
+    left: 4px; bottom: 20px;
+    animation-delay: 1.44s, 1.44s;
+}
+.convite-fada-site .po-particula.p6 {
+    width: 8px; height: 8px;
+    left: 48px; bottom: 18px;
+    animation-delay: 0.18s, 0.18s;
+}
+.convite-fada-site .po-particula.p7 {
+    width: 6px; height: 6px;
+    left: 56px; bottom: 8px;
+    animation-delay: 0.9s, 0.9s;
+}
+.convite-fada-site .po-brilho {
+    display: block;
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fffbe8 0%, #f0d48a 50%, rgba(201, 164, 106, 0) 100%);
+    filter: drop-shadow(0 0 4px rgba(255, 220, 140, 0.9));
+    animation: fadaPoPisca 1.6s ease-in-out infinite alternate;
+    pointer-events: none;
+}
+@keyframes fadaPoFluxoMini {
+    0%   { opacity: 0; transform: translate(0, 0) scale(0.5); }
+    18%  { opacity: 1; transform: translate(4px, 2px) scale(1); }
+    100% { opacity: 0; transform: translate(18px, 10px) scale(1.5); }
+}
+@keyframes fadaPoBrilho {
+    from { filter: drop-shadow(0 0 3px rgba(232, 200, 119, 0.6)) brightness(0.85); }
+    to   { filter: drop-shadow(0 0 7px rgba(255, 220, 140, 1)) brightness(1.15); }
+}
+/* ===== Explosao de po de fada ao tocar na fadinha ===== */
+.convite-fada-site .fada-site {
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+.convite-fada-site .explosao-particula {
+    display: block;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: var(--tam, 8px);
+    height: var(--tam, 8px);
+    margin-left: calc(var(--tam, 8px) / -2);
+    margin-top: calc(var(--tam, 8px) / -2);
+    background: radial-gradient(circle, #fffbe8 0%, #f0d48a 45%, #c9a46a 75%, rgba(201, 164, 106, 0) 100%);
+    filter: drop-shadow(0 0 4px rgba(232, 200, 119, 0.9));
+    opacity: 0;
+    pointer-events: none;
+    animation: fadaExplosao var(--dur, 1.4s) ease-out var(--delay, 0s) forwards;
+}
+.convite-fada-site .explosao-particula.estrela {
+    clip-path: polygon(50% 0%, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0% 50%, 38% 38%);
+}
+.convite-fada-site .explosao-particula.brilho {
+    border-radius: 50%;
+}
+@keyframes fadaExplosao {
+    0%   { opacity: 0; transform: translate(0, 0) scale(0.3); }
+    15%  { opacity: 1; transform: translate(calc(var(--dx) * 0.25), calc(var(--dy) * 0.25)) scale(1.1); }
+    60%  { opacity: 0.9; transform: translate(calc(var(--dx) * 0.75), calc(var(--dy) * 0.75)) scale(0.9); }
+    100% { opacity: 0; transform: translate(var(--dx), calc(var(--dy) - 10px)) scale(0.5); }
+}
+.convite-fada-site .fada-site.explodindo .fada-brilho {
+    animation: fadaBrilhoExplosao 0.9s ease-out;
+}
+@keyframes fadaBrilhoExplosao {
+    0%   { opacity: 0.6; transform: translate(-50%, -50%) scale(1); }
+    30%  { opacity: 1; transform: translate(-50%, -50%) scale(1.35); }
+    100% { opacity: 0.6; transform: translate(-50%, -50%) scale(1); }
+}
+.convite-fada-site .fada-texto {
+    display: block;
+    position: relative;
+    max-width: 165px;
+    text-align: center;
+    /* Sem balao: so a frase, no mesmo tamanho de antes. */
+    background: none;
+    border: none;
+    padding: 0;
+    /* A frase e encolhida inteira como imagem (zoom): baixar o px
+       da fonte nao funciona no celular, que aumenta letra miuda
+       sozinho para um tamanho minimo. */
+    zoom: 0.413;
+}
+.convite-fada-titulo {
+    display: block;
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    color: #efe3cd;
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 1.35;
+    letter-spacing: 0.3px;
+}
+.convite-fada-titulo .marco {
+    color: #e1b36d;
+    font-size: 1.25em;
+}
+.convite-fada-sub {
+    display: block;
+    margin: 5px 0 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    color: #efe3cd;
+    font-size: 9px;
+    line-height: 1.4;
+}
+@media (max-width: 700px) {
+    .convite-fada-site {
+        right: 12px;
+        bottom: calc(16px + 5vh);
+        gap: 8px;
+    }
+    .convite-fada-site .fada-site {
+        width: 48px;
+    }
+    .convite-fada-site .fada-site img.fada {
+        width: 48px;
+    }
+    .convite-fada-site .fada-site img.po {
+        width: 34px;
+        bottom: -5px;
+        left: 12px;
+    }
+    .convite-fada-site .fada-brilho {
+        width: 72px;
+        height: 72px;
+    }
+    .convite-fada-site .po-particula.p6 {
+        left: 36px; bottom: 14px;
+    }
+    .convite-fada-site .po-particula.p7 {
+        left: 42px; bottom: 6px;
+    }
+    .convite-fada-site .fada-texto {
+        max-width: 145px;
+        padding: 0;
+    }
+    .convite-fada-titulo {
+        font-size: 10px;
+    }
+    .convite-fada-sub {
+        margin-top: 4px;
+        font-size: 8px;
+    }
+}
+
+/* ===== FADINHA NO COMPUTADOR (aprovado pela Jamila) ===== */
+@media (min-width: 701px) {
+    .convite-fada-site { right: 56px; }
+    .convite-fada-site .fada-site { width: 70px; }
+    .convite-fada-site .fada-site img.fada { width: 70px; }
+    .convite-fada-site .fada-site img.po { width: 48px; }
+    .convite-fada-site .fada-brilho { width: 105px; height: 105px; animation: fadaBrilhoPulsa 1.6s ease-in-out infinite alternate; }
+    .convite-fada-site .fada-texto { zoom: 0.565; transform: translateY(-48px); }
+    .convite-fada-sub { font-size: 11px; }
+}
+@keyframes fadaBrilhoPulsa {
+    0% { opacity: 0.35; transform: translate(-50%, -50%) scale(0.85); }
+    100% { opacity: 1; transform: translate(-50%, -50%) scale(1.15); }
+}
+
+/* APROVADO 2026-12-14 — seletor de idioma menor no celular (consistencia) */
+@media (max-width: 700px) {
+    .idioma-botao { height:20px; gap:3px; padding:0 7px; border-radius:10px; border-color:rgba(201,164,106,.8); font-size:10px; letter-spacing:.3px; line-height:1; }
+    .idioma-seta { font-size:7px; }
+    .idioma-menu button { padding:4px 2px; font-size:11px; }
+}
+
+
+/* =========================================================
+   ANIVERSÁRIO DO MARCO — experiência refeita por inteiro
+   Fumaça revela o bolo -> seta -> vídeo -> cafeteria Marco Day.
+   Uma camada só, sem remendos: luz quente, papel, fita
+   adesiva e as artes das fãs coladas na parede.
+========================================================= */
+body.travado { overflow: hidden; }
+body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+
+/* ---------- fumaca de revelacao ---------- */
+/* ao abrir o site a fumaca ja esta cobrindo a tela
+   inteira, por cima do bolo, desde a primeira pintura
+   (inclusive enquanto o idioma ainda esta aplicando: ver
+   o anti-flash no topo). Ela NAO comeca a sumir no
+   carregamento — era isso que fazia ela nao aparecer na
+   tela dela: a dissipacao corria enquanto a pagina ainda
+   estava carregando ou fora da vista, e quando a tela
+   aparecia o bolo ja estava exposto. Ela fica cobrindo,
+   parada, ate o script confirmar que a pagina esta de
+   fato visivel na tela (aba visivel, camada dentro da
+   tela e quadros sendo pintados) e segurar a fumaca
+   densa por mais de um segundo ja na vista dela — ai ele
+   poe a classe fumaca-dissipando no body e so entao ela
+   dissipa, aos poucos, revelando o bolo, a frase e a
+   seta. No fim ela sai da pagina de vez: nao fica
+   fumaca atras do bolo. Ela so existe nessa abertura —
+   ao clicar na seta, o video comeca sem fumaca nenhuma */
+#fumaca-wrap {
+    position: fixed; inset: 0; z-index: 50; pointer-events: none;
+    /* suave, nao branca demais: cinza-azulado translucido
+       cobrindo a tela inteira; o bolo nao aparece de
+       cara, so se insinua atras dela */
+    opacity: .94;
+    background:
+        radial-gradient(ellipse 90% 55% at 18% 22%, rgba(226,231,237,.78) 0%, rgba(226,231,237,0) 62%),
+        radial-gradient(ellipse 85% 60% at 82% 18%, rgba(214,222,231,.78) 0%, rgba(214,222,231,0) 64%),
+        radial-gradient(ellipse 95% 65% at 50% 52%, rgba(222,228,235,.8) 0%, rgba(222,228,235,0) 68%),
+        radial-gradient(ellipse 90% 58% at 22% 84%, rgba(196,207,219,.78) 0%, rgba(196,207,219,0) 64%),
+        radial-gradient(ellipse 90% 58% at 80% 86%, rgba(218,224,232,.78) 0%, rgba(218,224,232,0) 64%),
+        radial-gradient(ellipse at 50% 42%, rgba(228,233,239,.84) 0%, rgba(205,214,224,.84) 48%, rgba(168,183,198,.88) 100%);
+}
+body.fumaca-dissipando #fumaca-wrap {
+    /* dissipacao gradual, sem demorar: revela aos poucos */
+    animation: fumacaRevela 2.6s ease-in-out both;
+}
+@keyframes fumacaRevela {
+    0%   { opacity: .94; }
+    35%  { opacity: .68; }
+    65%  { opacity: .38; }
+    88%  { opacity: .15; }
+    100% { opacity: 0; visibility: hidden; }
+}
+#fumaca { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* ---------- o bolo com as velas acesas, revelado pela
+   fumaca, com a fala da fada escrita acima dele e a seta
+   no canto inferior direito para comecar o video ---------- */
+#bolo-abertura {
+    position: fixed; inset: 0; z-index: 45;
+    background: #000; overflow: hidden;
+    transition: opacity .7s ease;
+}
+#bolo-abertura.saindo { opacity: 0; pointer-events: none; }
+#bolo-velas {
+    /* video novo do bolo (vertical, 704x1248): o bolo
+       inteiro e centralizado no meio de um espaco negro
+       gigante, com a vela fina ondulada e as faiscas sem
+       encostar nas bordas. Ele ocupa a tela toda com
+       "contain": nada e cortado, nada e espremido — as
+       proporcoes do arquivo ficam intactas no celular e
+       no computador. Como o fundo do video e o mesmo
+       preto da pagina, nao aparece caixa retangular em
+       volta dele. */
+    position: absolute; inset: 0;
+    display: block; width: 100%; height: 100%;
+    object-fit: contain; object-position: center;
+    background: #000;
+    transform: scale(var(--bolo-escala, 1));
+    /* recolhido atras da fumaca: nao aparece de cara */
+    opacity: .32; filter: blur(10px) brightness(.8);
+}
+/* o bolo so "surge" quando a fumaca comeca a dissipar,
+   no mesmo relogio dela — nao no carregamento da pagina */
+body.fumaca-dissipando #bolo-velas {
+    animation: boloSurge 2.6s ease-out both;
+}
+/* no computador sobra preto dos lados: o video cresce
+   um pouco e so o preto de cima e de baixo sai da tela
+   — o bolo, a vela e as faiscas continuam inteiros */
+@media (min-width: 701px) {
+    #bolo-velas { --bolo-escala: 1.25; }
+}
+@keyframes boloSurge {
+    from { opacity: .18; transform: scale(calc(var(--bolo-escala, 1) * 1.05)); filter: blur(14px) brightness(.72); }
+    to   { opacity: 1; transform: scale(var(--bolo-escala, 1)); filter: blur(0) brightness(1); }
+}
+#bolo-frase {
+    /* a fala da fada escrita no espaco negro acima do
+       bolo, centralizada na tela. Subiu 22% (de 16svh
+       para 12,5svh) e trocou de fonte: Cormorant
+       Garamond italica, mais elegante e delicada.
+       Diminuiu 10% a pedido dela, na mesma posicao */
+    position: absolute; z-index: 2;
+    left: 0; right: 0;
+    top: calc(env(safe-area-inset-top, 0px) + 12.5svh);
+    margin: 0; padding: 0 6vw; text-align: center;
+    font-family: "Cormorant Garamond", "Noto Serif KR", Georgia, serif;
+    font-style: italic; font-weight: 500;
+    font-size: clamp(25.2px, 6.66vw, 37.8px); line-height: 1.15;
+    letter-spacing: .5px; color: var(--creme);
+    text-shadow: 0 2px 14px rgba(0,0,0,.9), 0 0 22px rgba(225,179,109,.5);
+    opacity: 0;
+}
+/* em coreano a Noto Serif KR nao tem italico de verdade:
+   sem o italico forcado, a frase fica limpa e elegante */
+html[lang="ko"] #bolo-frase {
+    font-style: normal; letter-spacing: 0;
+    font-size: clamp(21.6px, 5.76vw, 32.4px);
+}
+/* a frase aparece no meio da dissipacao, junto com o bolo */
+body.fumaca-dissipando #bolo-frase {
+    animation: boloFrase .8s ease 1.05s both;
+}
+#bolo-frase .especial { color: #e1b36d; font-size: 1.18em; }
+/* celular em pe: o video nao chega ao topo da tela,
+   entao a fala fica um pouco mais baixa que no
+   computador, mais perto do bolo — tambem subiu 22%
+   (de 19svh para 14,8svh) */
+@media (max-width: 700px) and (orientation: portrait) {
+    #bolo-frase { top: calc(env(safe-area-inset-top, 0px) + 14.8svh); }
+}
+@keyframes boloFrase {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+/* seletor de idioma abaixo do bolo: so as siglas
+   KR EN PT, sem a frase "Escolha o seu idioma".
+   Ao tocar numa opcao, a frase acima do bolo muda
+   para aquele idioma (e o site inteiro acompanha,
+   como no seletor do topo). As siglas diminuiram
+   22% (fonte de 20px para 15,6px); os 5px a mais
+   no bottom compensam a altura menor, para elas
+   ficarem no mesmo lugar de antes */
+#bolo-idioma {
+    position: absolute; z-index: 3;
+    left: 0; right: 0;
+    bottom: calc(7svh + 5px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+    text-align: center;
+    opacity: 0; pointer-events: none;
+}
+/* celular em pe: o bolo termina mais alto na tela,
+   entao o seletor sobe junto, logo abaixo dele */
+@media (max-width: 700px) and (orientation: portrait) {
+    #bolo-idioma {
+        bottom: calc(12svh + 5px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+    }
+}
+/* tela baixa (celular deitado): as siglas mais
+   embaixo, para nao encostar no bolo */
+@media (max-height: 500px) {
+    #bolo-idioma {
+        display: flex; align-items: center; justify-content: center; gap: 18px;
+        bottom: calc(3svh + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+    }
+    #bolo-idioma::before { display: none; }
+}
+/* aparece logo depois da frase, ainda na dissipacao */
+body.fumaca-dissipando #bolo-idioma {
+    animation: boloFrase .8s ease 1.3s both;
+}
+/* fiozinho dourado acima das siglas */
+#bolo-idioma::before {
+    content: ""; display: block;
+    width: 38px; height: 1px; margin: 0 auto 12px;
+    background: linear-gradient(to right, transparent, var(--dourado), transparent);
+}
+.bolo-idioma-opcoes {
+    display: flex; align-items: center; justify-content: center; gap: 2px;
+}
+.bolo-idioma-opcoes span {
+    color: rgba(201, 164, 106, .55); font-size: 11.7px;
+}
+.bolo-idioma-opcoes button {
+    background: none; border: 0; cursor: pointer;
+    padding: 8px 10px;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 15.6px; font-weight: 600; letter-spacing: 2.34px;
+    color: rgba(238, 228, 216, .62);
+    text-shadow: 0 1px 10px rgba(0,0,0,.9);
+    -webkit-tap-highlight-color: transparent;
+}
+.bolo-idioma-opcoes button:hover { color: var(--creme); }
+.bolo-idioma-opcoes button.ativo {
+    color: var(--dourado);
+    text-decoration: underline;
+    text-decoration-color: rgba(201, 164, 106, .7);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 6px;
+}
+.bolo-idioma-opcoes button:focus-visible {
+    outline: 1px solid var(--dourado); outline-offset: 2px;
+}
+/* a seta no canto inferior direito: aparece quando a
+   fumaca ja revelou o bolo; ao clicar, inicia o video.
+   Sem o circulo: so a seta, mais comprida, menor e
+   mais elegante, em linha fina dourada */
+#btn-seta-video {
+    position: absolute; z-index: 3;
+    right: 14px;
+    bottom: calc(14px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+    display: flex; align-items: center; justify-content: center;
+    padding: 14px 10px;
+    background: transparent; border: 0;
+    color: var(--dourado); cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    /* invisivel e intocavel enquanto a fumaca cobre a tela;
+       o script libera o toque quando ela aparece */
+    opacity: 0; pointer-events: none;
+}
+/* a seta surge com o bolo ja bem revelado, no fim da dissipacao */
+body.fumaca-dissipando #btn-seta-video {
+    animation: setaSurge .7s ease 1.65s both;
+}
+#btn-seta-video svg {
+    width: 46px; height: 23px; fill: none;
+    filter: drop-shadow(0 1px 6px rgba(0,0,0,.85));
+    animation: setaAponta 1.5s ease-in-out infinite;
+}
+@keyframes setaSurge {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes setaAponta {
+    0%, 100% { transform: translateX(-2px); }
+    50% { transform: translateX(3px); }
+}
+#btn-seta-video:focus-visible {
+    outline: 1px solid var(--dourado); outline-offset: 3px;
+}
+/* durante o bolo, os botoes do video esperam a seta */
+body.intro-bolo #btn-pular-video, body.intro-bolo #btn-fechar-video,
+body.intro-bolo #btn-som-video,
+body.intro-bolo #video-progresso, body.intro-bolo #video-carregando {
+    display: none; pointer-events: none;
+}
+#btn-pular-video, #btn-fechar-video, #video-progresso {
+    transition: opacity .6s ease;
+}
+
+/* ---------- vídeo ---------- */
+#video-overlay {
+    /* escondido enquanto a fadinha do bolo se apresenta na
+       frente do site (a fadinha original continua no canto) */
+    position: fixed; inset: 0; z-index: 40; background: #000;
+    /* entra rapido, ainda por baixo da fumaca, para o fundo
+       do site nao aparecer quando a fumaca dissipa */
+    opacity: 0; pointer-events: none; transition: opacity .45s ease;
+}
+#video-overlay.visivel { opacity: 1; pointer-events: auto; }
+#video-overlay.saindo { opacity: 0; pointer-events: none; transition-duration: 1.2s; }
+#video-aniversario {
+    display: block; width: 100%; height: 100%; height: 100svh;
+    object-fit: contain; background: #000; opacity: 0;
+    transform: scale(1.03); filter: blur(10px) brightness(.8);
+    transition: opacity 1.4s ease-out, transform 2.2s cubic-bezier(.22,.8,.3,1), filter 1.8s ease-out;
+}
+#video-overlay.visivel #video-aniversario { opacity: 1; transform: scale(1); filter: blur(0) brightness(1); }
+/* X do video sem circulo e sem fundo: so o X em linha
+   fina dourada, encostado no topo da tela, longe do
+   cenario do video. A area de toque continua grande. */
+.video-botao {
+    position: absolute; z-index: 55; width: 44px; height: 44px;
+    display: flex; align-items: center; justify-content: center;
+    background: transparent; border: 0; border-radius: 0;
+    color: var(--dourado); cursor: pointer; -webkit-tap-highlight-color: transparent;
+    box-shadow: none;
+}
+.video-botao svg {
+    width: 19px; height: 19px; fill: none;
+    filter: drop-shadow(0 1px 5px rgba(0,0,0,.9));
+}
+.video-botao:focus-visible, #btn-pular-video:focus-visible, #btn-som-video:focus-visible,
+#lightbox-fechar:focus-visible {
+    outline: 3px solid #ff7aa8; outline-offset: 3px;
+}
+#btn-fechar-video { top: max(2px, env(safe-area-inset-top, 0px)); right: 6px; }
+#video-carregando {
+    position: fixed; z-index: 55; left: 50%; top: 50%; transform: translate(-50%,-50%);
+    display: none; align-items: center; gap: 10px; padding: 12px 20px; border-radius: 999px;
+    background: rgba(255,248,232,.94); color: #5a3a22;
+    font-family: Georgia, serif; font-size: 16px; white-space: nowrap; pointer-events: none;
+    box-shadow: 0 10px 30px rgba(30,10,5,.35);
+}
+#video-carregando.visivel { display: flex; }
+#video-carregando .girando {
+    width: 18px; height: 18px; border-radius: 50%; flex: 0 0 auto;
+    border: 2px solid rgba(217,108,133,.35); border-top-color: #d96c85;
+    animation: videoGira .9s linear infinite;
+}
+@keyframes videoGira { to { transform: rotate(360deg); } }
+#btn-pular-video, #btn-som-video {
+    position: absolute; z-index: 55; min-height: 46px; padding: 0 18px; border-radius: 999px;
+    display: flex; align-items: center; gap: 8px;
+    background: rgba(255,248,232,.9); border: 1px solid rgba(122,74,43,.35);
+    color: #5a3a22; font-family: Georgia, serif; font-size: 15px; cursor: pointer;
+    -webkit-tap-highlight-color: transparent; box-shadow: 0 6px 20px rgba(30,10,5,.3);
+}
+#btn-pular-video {
+    /* No topo, do lado esquerdo, na mesma linha do X
+       (que fica no topo do outro lado): mesmo top e
+       mesma altura de toque dele, frase centrada nela. */
+    left: 12px;
+    top: max(2px, env(safe-area-inset-top, 0px));
+    height: 44px;
+    /* Sem contorno e sem fundo: so a frase, menor, na
+       formatacao do site (Georgia dourada, espacada).
+       A frase muda com o idioma escolhido (ver o script). */
+    min-height: 44px; padding: 0 2px; border-radius: 0;
+    background: transparent; border: 0; box-shadow: none;
+    color: var(--dourado); font-size: 13px; letter-spacing: .8px;
+    text-shadow: 0 1px 8px rgba(0,0,0,.9), 0 0 3px rgba(0,0,0,.8);
+}
+#btn-pular-video:hover { color: var(--creme); }
+/* "Pular para o mural" nao aparece no primeiro acesso ao
+   video: ele so existe depois que a pessoa ja assistiu ao
+   video inteiro uma vez (estado guardado no aparelho; ver
+   o script) e so enquanto o video esta aberto — fora dele
+   (bolo, pagina inicial, cafeteria) ele nao aparece. */
+#btn-pular-video { display: none; }
+body.ja-assistiu.video-aberto #btn-pular-video { display: flex; }
+#btn-fechar-video:focus-visible, #btn-pular-video:focus-visible {
+    outline: 1px solid var(--dourado); outline-offset: 3px;
+}
+/* o "toque para ouvir" desce uma linha, para nao ficar
+   por cima do "pular para o mural" no topo esquerdo */
+#btn-som-video { top: calc(max(2px, env(safe-area-inset-top, 0px)) + 48px); left: 12px; display: none; }
+#btn-som-video.visivel { display: flex; animation: somPulsa 1.7s ease-in-out infinite; }
+#video-progresso { position: fixed; z-index: 55; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(255,244,224,.22); }
+#video-progresso-barra { height: 100%; width: 0; background: #ff7aa8; }
+
+/* ---------- bolo pequeno na pagina inicial ----------
+   Do lado oposto da fadinha (canto inferior esquerdo, na
+   mesma altura dela), pequeno e sutil como ela, sem caixa
+   em volta: o bolo de luz dourada com a vela fina ondulada
+   rosa/dourada que a Jamila aprovou, inteiro e sem deformar,
+   com o fundo preto virado transparente para fundir com a
+   pagina (aniversario-assets/cb091c758bc6.webp).
+   Ele so aparece depois que a pessoa inicia o video pela
+   seta — inclusive se ela apertar o X sem querer antes de
+   concluir tudo, o bolo continua aqui para nao se perder.
+   Tocando nele, a experiencia recomeca. */
+#bolo-inicial {
+    display: none;
+    position: absolute; z-index: 2;
+    left: 16px;
+    bottom: calc(20px + 5vh);
+    padding: 0;
+    background: transparent; border: 0;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+body.bolo-na-home #bolo-inicial { display: block; }
+#bolo-inicial img {
+    display: block; width: 64px; height: auto;
+    opacity: .94;
+    filter: drop-shadow(0 0 7px rgba(225, 179, 109, .45));
+    animation: boloFlutua 3.2s ease-in-out infinite alternate;
+}
+@keyframes boloFlutua {
+    from { transform: translateY(0); }
+    to   { transform: translateY(-3px); }
+}
+#bolo-inicial:focus-visible {
+    outline: 1px solid var(--dourado); outline-offset: 3px;
+}
+@media (max-width: 700px) {
+    #bolo-inicial {
+        left: 12px;
+        bottom: calc(16px + 5vh);
+    }
+    #bolo-inicial img { width: 48px; }
+}
+@media (min-width: 701px) {
+    #bolo-inicial { left: 56px; }
+    #bolo-inicial img { width: 70px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    #bolo-inicial img { animation: none; }
+}
+
+/* ---------- cafeteria Marco Day ---------- */
+#mural {
+    display: none; position: fixed; inset: 0; z-index: 30;
+    height: 100vh; height: 100dvh; overflow: hidden; background: #201512;
+}
+#mural.aberto { display: block; }
+.cafe-fundo {
+    position: absolute; inset: -5%;
+    /* a imagem corrigida e aprovada pela Jamila como fundo
+       ("Marco Day" com o Y inteiro visivel e o bilhete da
+       mesa nitido: 생일 축하해요, 나의 가을 햇살), so com as
+       artes/nomes do mural e os textos da placa retirados
+       (parede e papel limpos): as artes reais e os botoes
+       da placa entram por cima, nos mesmos lugares */
+    background: url("aniversario-assets/e658e3d8c328.webp") center / cover no-repeat;
+    filter: blur(34px) brightness(.5) saturate(1.15);
+}
+.cafe-palco-wrap { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+.cafe-palco {
+    position: relative; flex: 0 0 auto;
+    width: min(56.25dvh, 100vw); aspect-ratio: 9 / 16;
+    container-type: inline-size;
+    box-shadow: 0 30px 90px rgba(0,0,0,.7);
+}
+.cafe-foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+/* recorte da mesa (bolo e Monchhichi): so existe na tela
+   larga deitada, onde a cena se espalha pela largura */
+.cafe-mesa { display: none; }
+
+/* O mural mora na parede creme da arte (centro-esquerda),
+   ocupando a parede com respiro — nem poster, nem miniatura.
+   Gaby bem no centro de tudo:
+        Gisele   Silvia
+     Jana    Gaby    PamPam
+        Julia    Nabi          */
+.parede {
+    /* as artes reais por cima da parede limpa do fundo,
+       cada uma no mesmo lugar e tamanho da imagem
+       aprovada (medido nela: artes quadradas de 170px
+       numa imagem de 1152x2048) */
+    position: absolute; inset: 0; pointer-events: none;
+}
+.parede-meio { position: absolute; inset: 0; }
+/* A pedido da Jamila: as duas artes de cima (Gisele e
+   Silvia Duarte) e as duas debaixo (Julia M e Minnabi)
+   afastadas uma da outra na horizontal, com a distancia
+   entre elas 10% maior — cada uma anda metade desse
+   aumento para o seu lado, mantendo o par no mesmo
+   centro de antes (os nomes acompanham, pois moram
+   dentro de cada arte). As tres do meio nao mudam. */
+.mural-gisele { left: 20.85%; top: 23.68%; }
+.mural-silvia { left: 39.57%; top: 23.68%; }
+.mural-jana   { left: 13.37%; top: 37.01%; }
+.cafe-tv      { left: 30.30%; top: 37.01%; }
+.mural-pampam { left: 47.13%; top: 37.01%; }
+.mural-julia  { left: 21.04%; top: 49.90%; }
+.mural-nabi   { left: 39.47%; top: 49.90%; }
+
+.polaroid, .cafe-tv {
+    position: absolute; margin: 0; display: block;
+    width: 14.76%; height: 8.30%;
+    pointer-events: auto;
+    cursor: zoom-in; -webkit-tap-highlight-color: transparent;
+}
+.polaroid img, .cafe-tv .tela {
+    display: block; width: 100%; height: 100%; object-fit: cover;
+    border-radius: .7cqw; background: #fffdf6;
+    box-shadow: 0 .8cqw 1.8cqw rgba(61,39,24,.35), 0 .25cqw .6cqw rgba(61,39,24,.22);
+}
+.mural-gisele img { object-position: center 28%; }
+.mural-silvia img { object-position: center 16%; }
+.mural-jana img { object-position: center 34%; }
+.mural-julia img { object-position: center 30%; }
+.mural-pampam img { object-position: center 42%; }
+.mural-nabi img { object-position: center 40%; }
+.cafe-tv .tela { position: relative; overflow: hidden; }
+.cafe-tv .tela video {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; object-position: center 32%; display: block; background: #241610;
+}
+/* fita adesiva colorida segurando cada arte */
+.polaroid::before, .cafe-tv::before {
+    content: ""; position: absolute; z-index: 3; top: -1.15cqw; left: 50%;
+    width: 36%; height: 2.25cqw; transform: translateX(-50%) rotate(-4deg);
+    background: rgba(244,183,198,.85);
+    border-left: .25cqw dashed rgba(255,255,255,.75);
+    border-right: .25cqw dashed rgba(255,255,255,.75);
+    box-shadow: 0 .3cqw .7cqw rgba(61,39,24,.2);
+}
+.mural-silvia::before { background: rgba(168,216,190,.72); transform: translateX(-50%) rotate(3deg); }
+.mural-jana::before { background: rgba(250,214,140,.75); transform: translateX(-50%) rotate(-2deg); }
+.cafe-tv::before { background: rgba(170,200,235,.75); transform: translateX(-50%) rotate(2.5deg); }
+.mural-pampam::before { background: rgba(244,183,198,.72); transform: translateX(-50%) rotate(4deg); }
+.mural-julia::before { background: rgba(196,181,253,.68); transform: translateX(-50%) rotate(-3.5deg); }
+.mural-nabi::before { background: rgba(165,220,230,.75); transform: translateX(-50%) rotate(2deg); }
+/* nomezinho em etiquetinha de papel */
+.polaroid figcaption, .cafe-tv .tv-rotulo {
+    position: absolute; left: 50%; top: calc(100% + .95cqw);
+    transform: translateX(-50%);
+    padding: .5cqw 2.3cqw; border-radius: .55cqw;
+    background: rgba(255,250,238,.97); color: #5a3a22;
+    box-shadow: 0 .45cqw 1cqw rgba(61,39,24,.28);
+    font-family: Georgia, "Times New Roman", serif; font-style: italic;
+    font-size: 2.8cqw; line-height: 1.15; white-space: nowrap;
+}
+/* artes retinhas, como na imagem aprovada: sem giro */
+.polaroid:focus-visible, .cafe-tv:focus-visible { outline: 3px solid #d96c85; outline-offset: 4px; border-radius: 4px; }
+
+/* entrada: cada arte pousa na parede, uma depois da outra */
+#mural.aberto .surge { animation: muralPousa .95s cubic-bezier(.22,1.25,.36,1) both; }
+@keyframes muralPousa {
+    from { opacity: 0; translate: 0 26px; scale: .9; }
+    to { opacity: 1; translate: 0 0; scale: 1; }
+}
+#mural.aberto .d1 { animation-delay: .15s; } #mural.aberto .d2 { animation-delay: .32s; }
+#mural.aberto .d3 { animation-delay: .49s; } #mural.aberto .d4 { animation-delay: .66s; }
+#mural.aberto .d5 { animation-delay: .83s; } #mural.aberto .d6 { animation-delay: 1s; }
+#mural.aberto .d7 { animation-delay: 1.17s; }
+#mural.aberto .d8 { animation-delay: 1.34s; }
+
+/* ---------- placa de menu da cafeteria ----------
+   Cavalete de madeira clara com papel creme, no canto onde
+   ficavam a cadeira e a mesinha com abajur, a direita do
+   mural. Todos os comandos moram nela: a dica de tocar na
+   arte, casinha (inicio), musica, idiomas e o X de fechar.
+   Os textos mudam com o idioma do site. */
+.placa-menu {
+    /* por cima do papel da placa que ja esta na imagem de
+       fundo (cavalete, pinos, pernas e papel sao os da
+       imagem aprovada, atras do Monchhichi e da mesa):
+       aqui entram so a dica e os quatro botoes, nos
+       mesmos lugares e tamanhos dela */
+    position: absolute; z-index: 6;
+    left: 68.75%; top: 41.6%; width: 23.35%; height: 19.3%;
+    transform: rotate(.8deg);
+    font-family: "Gaegu", "Segoe Print", cursive;
+    color: #6b4226;
+    -webkit-tap-highlight-color: transparent;
+}
+.placa-pino, .placa-pe, .placa-prateleira { display: none; }
+.placa-menu::before, .placa-menu::after { display: none; }
+.placa-pino {
+    position: absolute; z-index: 2; top: -3.1cqw;
+    width: 2.5cqw; height: 4.4cqw;
+    background: linear-gradient(to right, #f6d7ab, #eec493 55%, #e2ac72);
+    border: .34cqw solid #c98f57; border-radius: 1.25cqw 1.25cqw .7cqw .7cqw;
+    box-shadow: 0 .5cqw 1cqw rgba(61,39,24,.25);
+}
+.placa-pino::after {
+    content: ""; position: absolute; left: 50%; bottom: .55cqw;
+    width: .95cqw; height: .95cqw; border-radius: 50%;
+    transform: translateX(-50%);
+    background: radial-gradient(circle at 35% 35%, #ffe9c4, #c98f57);
+}
+.placa-pino.esq { left: 11%; } .placa-pino.dir { right: 11%; }
+/* pernas do cavalete: saem de tras do papel e descem
+   atras da mesa (os pes ficam escondidos atras da caixa
+   do bolo, da cadeira e da mesa, como um cavalete de
+   verdade naquele canto). Quem esconde a parte de baixo
+   das pernas e a camada .cafe-frente, logo abaixo: a
+   mesma arte recortada na silhueta da caixa do bolo, da
+   cadeira com a bonequinha e da mesa, por cima da placa.
+   E ela que poe a placa ATRAS do Monchhichi e da mesa —
+   o papel fica inteiro, sem corte reto atravessando ele;
+   so o cantinho que o Monchhichi cobre de verdade some
+   atras da cabeca dele, como na cena. As pernas sao
+   estreitas e apagadas para a placa recuar na cena em
+   vez de ficar na frente dela. */
+.placa-pe {
+    position: absolute; z-index: 0; bottom: -24cqw;
+    width: 1.85cqw; height: 27cqw;
+    background: linear-gradient(to right, #e8c491, #dcb27c 55%, #cfa66e);
+    border: .3cqw solid #b98a58; border-radius: .7cqw .7cqw 1cqw 1cqw;
+    transform-origin: top center;
+}
+.placa-pe.esq { left: 9%; transform: rotate(5deg); }
+.placa-pe.dir { right: 9%; transform: rotate(-5deg); }
+/* perna de tras do cavalete, no meio: e ela que aparece
+   descendo no vao de chao entre a caixa do bolo e a
+   cadeira, ate sumir atras da cadeira */
+.placa-pe.centro {
+    left: calc(50% - .93cqw);
+    background: linear-gradient(to right, #dcb27c, #cfa66e 55%, #c2955c);
+}
+/* travessa de madeira ligando as pernas, bem baixa,
+   atras da mesa: a camada da frente esconde ela atras
+   da caixa do bolo, da cadeira e da mesa */
+.placa-menu::before {
+    content: ""; position: absolute; z-index: 0;
+    left: 6%; right: 6%; bottom: -16.5cqw; height: 1.4cqw;
+    background: linear-gradient(to bottom, #e8c491, #d9ae76);
+    border: .3cqw solid #b98a58; border-radius: .7cqw;
+    pointer-events: none;
+}
+/* sombra de contato no chao de madeira, embaixo do
+   cavalete: quase toda escondida atras da mesa, sobra
+   so o pedaco no vao de chao entre o bolo e a cadeira */
+.placa-menu::after {
+    content: ""; position: absolute; z-index: -1;
+    left: 1%; right: 1%; bottom: -17.5cqw; height: 3.2cqw;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at center,
+        rgba(61,39,24,.3) 0%, rgba(61,39,24,.15) 45%, rgba(61,39,24,0) 72%);
+    pointer-events: none;
+}
+/* a frente da cafeteria por cima das pernas da placa:
+   a mesma arte, recortada na silhueta da caixa do bolo,
+   da cadeira com a bonequinha e da mesa. Como sao os
+   mesmos pixels do fundo, a camada e invisivel — ela so
+   faz as pernas sumirem atras dessas coisas, apoiadas
+   no chao atras da mesa, em vez de terminarem no ar. */
+.cafe-frente {
+    position: absolute; inset: 0; z-index: 7;
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    pointer-events: none;
+    /* contorno colado nas silhuetas reais da arte: topo da
+       caixa do bolo, encosto da cadeira e cabeca do
+       Monchhichi, descendo pela mesa. A placa fica atras
+       deles, inteira, sem corte reto atravessando o papel */
+    clip-path: polygon(
+        58% 65.9%, 63% 65.6%, 68% 66%, 71% 66.6%,
+        72.4% 66.9%, 72.6% 69.5%, 73.2% 70.8%,
+        74.2% 68.8%, 76% 67.4%, 78.5% 66.6%, 80.8% 66.1%,
+        82.3% 65.6%, 83% 63.4%, 84.6% 61.7%, 87% 60.8%,
+        90% 60.55%, 93.5% 60.7%, 96.5% 61.3%, 98.6% 62.8%,
+        100% 64.5%, 100% 100%, 58% 100%
+    );
+}
+.placa-papel {
+    /* transparente: o papel e a borda tracejada sao os
+       da imagem de fundo */
+    position: absolute; inset: 0; z-index: 1;
+    padding: 0; background: none; border: 0; box-shadow: none;
+}
+.placa-papel::before { display: none; }
+.placa-prateleira {
+    position: absolute; z-index: 2; left: -1.8%; right: -1.8%; bottom: -1.55cqw;
+    height: 1.7cqw; border-radius: .7cqw;
+    background: linear-gradient(to bottom, #f6d7ab, #e8b57e);
+    border: .34cqw solid #c98f57;
+    box-shadow: 0 .4cqw .9cqw rgba(61,39,24,.2);
+    pointer-events: none;
+}
+.placa-dica {
+    position: absolute; z-index: 1;
+    left: 8%; top: 5.2%; width: 84%;
+    margin: 0;
+    text-align: center; font-size: 2.65cqw; font-weight: 700; line-height: 1.08;
+}
+.placa-dica em {
+    font-style: normal; color: #e56b84;
+    text-decoration: underline #f2b183 .42cqw; text-underline-offset: .55cqw;
+}
+.placa-botoes {
+    position: absolute; z-index: 1;
+    left: 12.6%; top: 31.4%; width: 72.8%;
+    display: flex; flex-direction: column; gap: .52cqw;
+}
+.placa-btn {
+    display: flex; align-items: center; gap: 1.1cqw;
+    width: calc(100% - .78cqw); height: 4.6cqw; padding: .35cqw 1.2cqw .35cqw .45cqw;
+    background: rgba(255,251,243,.94);
+    border: .28cqw solid #e3b98d; border-radius: 1.55cqw;
+    box-shadow: 0 .35cqw .8cqw rgba(107,66,38,.12);
+    font-family: inherit; font-size: 3cqw; font-weight: 700; line-height: 1;
+    color: #6b4226; text-align: left; cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+/* na imagem cada botao desce um pouquinho para a direita */
+#placa-musica { margin-left: .26cqw; }
+#placa-idiomas { margin-left: .52cqw; }
+#placa-fechar { margin-left: .78cqw; }
+.placa-btn:active { transform: scale(.97); }
+.placa-btn:focus-visible { outline: 3px solid #e56b84; outline-offset: 2px; }
+/* So o coreano e o ingles, sem mexer no portugues (que
+   esta bom): "처음으로" quebrava em duas linhas e
+   "Languages" estourava o botao. Cada uma dessas duas
+   palavras diminui so o necessario para caber inteira,
+   numa linha so, dentro do mesmo botao — posicao,
+   tamanho da placa e o resto ficam iguais. */
+html[lang="ko"] [data-placa-inicio] {
+    font-size: 2.85cqw; white-space: nowrap;
+}
+html[lang="en"] [data-placa-idiomas] {
+    font-size: 2.15cqw; white-space: nowrap;
+}
+.placa-icone {
+    position: relative; flex: 0 0 4.05cqw; height: 4.05cqw; border-radius: 50%;
+    display: grid; place-items: center;
+    font-size: 2.15cqw; font-weight: 700; color: #7a4a2b;
+}
+.placa-icone svg {
+    width: 2.65cqw; height: 2.65cqw; display: block;
+    fill: none; stroke: #7a4a2b; stroke-width: 1.7;
+    stroke-linecap: round; stroke-linejoin: round;
+}
+.placa-icone.casa { background: #fbd9c8; }
+.placa-icone.musica { background: #cfe6f7; }
+/* "lingua", nao "idioma": a classe .idioma ja existe no
+   seletor de idioma do topo e, no celular, ela tem
+   margin-top/padding-bottom que esticavam esta bolinha
+   verde para baixo, invadindo o botao de fechar */
+.placa-icone.lingua { background: #d7ecd2; }
+.placa-icone.lingua svg { width: 3.2cqw; height: 3.2cqw; }
+.placa-icone.fechar { background: #f3d7ec; }
+.placa-icone .coracao { fill: #e56b84; stroke: none; }
+/* musica tocando: a notinha danca; pausada: risquinho por cima */
+#placa-musica.tocando .placa-icone svg { animation: notaBalanca .9s ease-in-out infinite alternate; }
+@keyframes notaBalanca { from { transform: rotate(-10deg); } to { transform: rotate(10deg); } }
+#placa-musica.pausada .placa-icone { opacity: .62; filter: grayscale(.35); }
+#placa-musica.pausada .placa-icone::after {
+    content: ""; position: absolute; left: 12%; right: 12%; top: 50%;
+    height: .42cqw; border-radius: 999px; background: #c2546e;
+    transform: rotate(-38deg);
+}
+#placa-musica.bloqueado { animation: musicaPulsa 1.7s ease-in-out infinite; }
+@keyframes musicaPulsa { 0%, 100% { opacity: 1; } 50% { opacity: .55; } }
+.placa-enfeite { position: absolute; z-index: 2; pointer-events: none; }
+.placa-enfeite svg { display: block; width: 100%; height: auto; }
+.placa-enfeite.flor { left: .5%; top: 3%; width: 2.9cqw; }
+.placa-enfeite.gatinho { right: 1.5%; top: 17%; width: 3.2cqw; }
+.placa-enfeite.copinho { right: 1.8%; bottom: 2.2%; width: 4.2cqw; }
+@keyframes somPulsa {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(255,122,168,.5); }
+    50% { box-shadow: 0 0 0 13px rgba(255,122,168,0); }
+}
+
+/* ---------- arte ampliada, com a mensagem ---------- */
+#lightbox {
+    display: none; position: fixed; inset: 0; z-index: 60;
+    background: rgba(32,17,14,.9); backdrop-filter: blur(10px);
+    align-items: center; justify-content: center;
+    padding: 20px 16px calc(24px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+}
+#lightbox.aberto { display: flex; }
+#lightbox-cartao {
+    max-width: min(94vw, 680px); max-height: 100%; overflow-y: auto; scrollbar-width: thin;
+    display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 6px 2px;
+    animation: lightboxSurge .45s cubic-bezier(.22,1.2,.36,1) both;
+}
+@keyframes lightboxSurge { from { opacity: 0; transform: scale(.88) translateY(22px); } to { opacity: 1; transform: none; } }
+#lightbox-moldura { position: relative; transform: rotate(-.7deg); }
+#lightbox-moldura::before {
+    content: ""; position: absolute; z-index: 2; top: -14px; left: 50%;
+    width: 116px; height: 30px; transform: translateX(-50%) rotate(-3deg);
+    background: rgba(244,183,198,.72);
+    border-left: 2px dashed rgba(255,255,255,.75); border-right: 2px dashed rgba(255,255,255,.75);
+    box-shadow: 0 3px 8px rgba(0,0,0,.3);
+}
+#lightbox-moldura img {
+    display: block; max-width: 92vw; max-height: 54dvh; width: auto; height: auto;
+    object-fit: contain; border-radius: 4px; box-shadow: 0 34px 90px rgba(0,0,0,.75);
+}
+#lightbox-video {
+    display: none; height: min(68dvh, 600px); aspect-ratio: 9/16; max-width: 92vw;
+    border-radius: 6px; background: #000; transform: rotate(.6deg);
+    box-shadow: 0 34px 90px rgba(0,0,0,.75);
+}
+#lightbox-nome {
+    margin: 0; color: #ffd9e4; font-family: Georgia, serif; text-align: center;
+    font-size: clamp(18px,4.4vw,24px); letter-spacing: .4px; text-shadow: 0 2px 10px rgba(0,0,0,.7);
+}
+#lightbox-mensagem {
+    margin: 0; max-width: min(92vw, 600px); padding: 18px 22px; border-radius: 3px;
+    background: linear-gradient(to bottom, #fffaf0, #fdf1dc); color: #43301f;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(15.5px,4vw,18px); line-height: 1.68; text-align: left; white-space: pre-wrap;
+    box-shadow: 0 18px 44px rgba(0,0,0,.5); transform: rotate(-.4deg);
+}
+/* baixar o arquivo original: pilulazinha discreta entre o
+   nome e a mensagem, sem cobrir a arte nem o texto. O
+   rotulo muda com o idioma (ver o script) */
+#lightbox-download {
+    display: inline-flex; align-items: center; gap: 7px;
+    margin-top: -4px; padding: 7px 16px; border-radius: 999px;
+    background: rgba(255,250,238,.14); border: 1px solid rgba(255,217,228,.45);
+    color: #ffeef3; text-decoration: none;
+    font-family: Georgia, "Times New Roman", serif; font-size: 14px; letter-spacing: .4px;
+    -webkit-tap-highlight-color: transparent;
+}
+#lightbox-download:hover, #lightbox-download:active { background: rgba(255,250,238,.26); }
+#lightbox-download svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#lightbox-download:focus-visible { outline: 3px solid #ff7aa8; outline-offset: 3px; }
+/* X menor e sem o fundo redondo: so o X, discreto no topo */
+#lightbox-fechar {
+    position: absolute; z-index: 2; top: max(10px, env(safe-area-inset-top, 0px)); right: 10px;
+    width: 40px; height: 40px;
+    display: flex; align-items: center; justify-content: center;
+    background: transparent; border: 0;
+    color: #fff6e6; cursor: pointer; -webkit-tap-highlight-color: transparent;
+    filter: drop-shadow(0 1px 6px rgba(0,0,0,.8));
+}
+#lightbox-fechar svg { width: 17px; height: 17px; fill: currentColor; }
+
+/* celular em pé: cafeteria na tela inteira, mural na parede */
+@media (max-width: 820px) and (orientation: portrait) {
+    .cafe-fundo { display: none; }
+    .cafe-palco {
+        width: max(100vw, 56.25dvh); height: max(177.78vw, 100dvh);
+        aspect-ratio: auto; box-shadow: none;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    #video-overlay, #video-aniversario { transition: none; }
+    #mural.aberto .surge, #lightbox-cartao, #placa-musica.tocando .placa-icone svg,
+    #placa-musica.bloqueado, #btn-som-video.visivel { animation: none; }
+    /* a fumaca continua existindo mesmo com movimento
+       reduzido no aparelho — sem ela a abertura comecava
+       com o bolo ja exposto. So nao ha movimento: os
+       sopros do canvas nao rodam e a dissipacao e so a
+       opacidade baixando, mais curta. Frase, siglas e
+       seta ja nascem prontas atras dela e aparecem
+       conforme ela some; o toque nelas o script libera
+       no mesmo relogio da dissipacao */
+    #fumaca-wrap { animation: none; }
+    body.fumaca-dissipando #fumaca-wrap { animation: fumacaRevela 1.8s ease-in-out both; }
+    #bolo-velas { animation: none; opacity: 1; filter: none; }
+    #btn-seta-video svg { animation: none; }
+    #bolo-frase { animation: none; opacity: 1; transform: none; }
+    #bolo-idioma { animation: none; opacity: 1; }
+    #btn-seta-video { animation: none; opacity: 1; }
+}
+
+/* =========================================================
+   PC, TABLET E NOTEBOOK — escala equilibrada
+   Tudo identico ao mobile: mesmos arquivos, textos,
+   mensagens, ordem do mural, musica, efeitos e downloads.
+   Na tela maior nada fica gigante nem cortado: a abertura
+   e o video aparecem inteiros, ocupando toda a altura,
+   com o preto preenchendo as laterais; a cafeteria se
+   espalha pela largura com mural, placa e mesa em
+   tamanho proporcional. O mobile (ate 700px) nao muda.
+========================================================= */
+@media (min-width: 701px) {
+    html, body { overflow-x: hidden; }
+
+    /* ----- abertura: frase acima do bolo, siglas abaixo
+       e seta no canto, em tamanho equilibrado ----- */
+    #bolo-frase { font-size: clamp(24px, 3.4dvh, 38px); }
+    html[lang="ko"] #bolo-frase { font-size: clamp(21px, 3dvh, 34px); }
+    .bolo-idioma-opcoes button { font-size: clamp(15.6px, 1.7dvh, 18px); }
+    #btn-seta-video {
+        right: clamp(14px, 2.5vw, 40px);
+        bottom: calc(clamp(14px, 3dvh, 32px) + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+    }
+    #btn-seta-video svg { width: clamp(42px, 3.6vw, 54px); height: auto; }
+
+    /* ----- abertura: bolo inteiro e centralizado, como
+       no mobile, visivel por completo com a vela e as
+       faiscas; o fundo negro preenche a tela larga sem
+       ampliar o bolo ate cortar. Ele cresce so um
+       pouco (1,18x): sai apenas o preto de cima e de
+       baixo do video, nunca o bolo ----- */
+    #bolo-velas {
+        --bolo-escala: 1.18;
+        left: 0; right: 0; width: 100%; height: 100%;
+        object-fit: contain; object-position: center;
+    }
+
+    /* ----- video: inteiro, ocupando toda a altura da
+       tela, sem corte e sem deformar — as legendas de
+       cima e de baixo aparecem completas. O preto do
+       proprio video preenche as laterais da tela larga,
+       sem faixa nem caixa no meio ----- */
+    #video-overlay::before { display: none; content: none; }
+    #video-aniversario {
+        position: relative; width: 100%; height: 100svh;
+        object-fit: contain; object-position: center;
+    }
+    #btn-fechar-video { right: clamp(6px, 1.5vw, 24px); }
+    #btn-pular-video, #btn-som-video { left: clamp(12px, 2vw, 32px); }
+
+    /* ----- cafeteria Marco Day em tablet em pe: a cena
+       ocupa toda a altura e a maior parte da largura,
+       inteira (faixa, Marco Day, mural, placa, mesa,
+       bolo e Monchhichi), com a propria cafeteria
+       desfocada so nas sobras laterais. Na tela deitada
+       a cena se espalha pela largura, logo abaixo ----- */
+    .cafe-fundo { display: block; }
+    .cafe-palco {
+        width: min(100vw, 63dvh); height: auto; aspect-ratio: 63 / 100;
+        transform: none; box-shadow: 0 24px 70px rgba(0,0,0,.55);
+    }
+    .polaroid, .cafe-tv { width: 13.5%; height: auto; aspect-ratio: 1; }
+
+    /* ----- arte ampliada: maior, com a mensagem e o
+       download, aproveitando a tela ----- */
+    #lightbox-cartao { max-width: min(94vw, 760px); }
+    #lightbox-moldura img { max-height: 60dvh; }
+    #lightbox-mensagem { max-width: min(92vw, 680px); }
+    #lightbox-fechar { right: clamp(10px, 2vw, 32px); }
+}
+
+/* =========================================================
+   TELA LARGA DEITADA (PC, notebook, tablet deitado) —
+   escala equilibrada: abertura e video inteiros em toda
+   a altura, com o preto nas laterais; a cafeteria se
+   espalha pela largura — faixa e Marco Day no alto da
+   parede, mural na parede a esquerda, placa no meio e a
+   mesa com o bolo e o Monchhichi no canto inferior
+   direito — sem nada gigante e sem nada cortado.
+   O mobile nao muda em nada.
+========================================================= */
+@media (min-width: 701px) and (orientation: landscape) {
+    /* ----- abertura: bolo inteiro e centralizado no
+       preto; frase acima dele, siglas abaixo e seta no
+       canto inferior direito, nos lugares do mobile ----- */
+    #bolo-frase {
+        top: calc(env(safe-area-inset-top, 0px) + 7svh);
+        text-shadow: 0 2px 10px rgba(0,0,0,1), 0 0 26px rgba(0,0,0,.95), 0 0 22px rgba(225,179,109,.5);
+    }
+    #bolo-idioma {
+        bottom: calc(5svh + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+    }
+    .bolo-idioma-opcoes button {
+        text-shadow: 0 1px 8px rgba(0,0,0,1), 0 0 18px rgba(0,0,0,.95);
+    }
+
+    /* ----- video: inteiro em toda a altura, legendas
+       completas, preto do proprio video nas laterais ----- */
+    #video-aniversario { width: 100%; margin: 0; }
+
+    /* ----- cafeteria espalhada pela tela larga, em
+       escala equilibrada. A composicao tem largura de
+       referencia (178dvh, a tela 16:9) e se centraliza
+       sozinha em tela mais larga que isso; atras, a
+       propria cafeteria desfocada preenche as sobras.
+       A foto nitida fica a esquerda, com a parede, a
+       faixa, o Marco Day e a janela, fundindo na
+       direita com o fundo desfocado ----- */
+    .cafe-palco {
+        --cafe-desloc: max(0px, calc(50vw - 89dvh));
+        width: 100vw; height: 100dvh; aspect-ratio: auto;
+        box-shadow: none;
+    }
+    .cafe-foto {
+        left: var(--cafe-desloc); right: auto; top: 0;
+        width: 96dvh; height: 100dvh;
+        object-position: center 6%;
+        -webkit-mask-image: linear-gradient(to right, #000 88%, transparent 99%);
+        mask-image: linear-gradient(to right, #000 88%, transparent 99%);
+    }
+
+    /* mural na parede, mesma ordem 2-3-2, Gaby no centro,
+       em tamanho proporcional (nao gigante) */
+    .polaroid, .cafe-tv { width: 11dvh; height: 11dvh; }
+    .mural-gisele { left: calc(var(--cafe-desloc) + 19.75dvh); top: 35dvh; }
+    .mural-silvia { left: calc(var(--cafe-desloc) + 35.25dvh); top: 35dvh; }
+    .mural-jana   { left: calc(var(--cafe-desloc) + 12dvh);    top: 53.5dvh; }
+    .cafe-tv      { left: calc(var(--cafe-desloc) + 27.5dvh);  top: 53.5dvh; }
+    .mural-pampam { left: calc(var(--cafe-desloc) + 43dvh);    top: 53.5dvh; }
+    .mural-julia  { left: calc(var(--cafe-desloc) + 19.75dvh); top: 72dvh; }
+    .mural-nabi   { left: calc(var(--cafe-desloc) + 35.25dvh); top: 72dvh; }
+    .polaroid img, .cafe-tv .tela { border-radius: .7dvh; }
+    .polaroid::before, .cafe-tv::before {
+        top: -1.1dvh; height: 2.2dvh;
+        border-left-width: .25dvh; border-right-width: .25dvh;
+    }
+    .polaroid figcaption, .cafe-tv .tv-rotulo {
+        top: calc(100% + .85dvh);
+        padding: .45dvh 2dvh; border-radius: .55dvh;
+        font-size: 2.2dvh;
+    }
+
+    /* placa no meio da cena, sobre o cavalete da arte,
+       com o papel proprio dela em tamanho equilibrado */
+    .placa-menu {
+        left: calc(var(--cafe-desloc) + 65dvh); right: auto;
+        top: 64dvh; width: 23dvh; height: 34dvh;
+        z-index: 6;
+    }
+    .placa-papel {
+        background: linear-gradient(to bottom, #fffaf0, #fdf1dc);
+        border: .4dvh solid #d9ae76; border-radius: 1.1dvh;
+        box-shadow: 0 2dvh 5dvh rgba(61,39,24,.35);
+    }
+    .placa-dica { font-size: 2.2dvh; }
+    .placa-botoes { gap: .7dvh; }
+    .placa-btn {
+        height: 4.6dvh; gap: 1dvh;
+        padding: .35dvh 1.2dvh .35dvh .45dvh;
+        border-width: .3dvh; border-radius: 1.5dvh;
+        font-size: 2.5dvh;
+    }
+    html[lang="ko"] [data-placa-inicio] { font-size: 2.35dvh; }
+    html[lang="en"] [data-placa-idiomas] { font-size: 1.9dvh; }
+    #placa-musica { margin-left: .25dvh; }
+    #placa-idiomas { margin-left: .5dvh; }
+    #placa-fechar { margin-left: .75dvh; }
+    .placa-icone { flex-basis: 3.6dvh; height: 3.6dvh; font-size: 1.9dvh; }
+    .placa-icone svg { width: 2.4dvh; height: 2.4dvh; }
+    .placa-icone.lingua svg { width: 2.9dvh; height: 2.9dvh; }
+    .placa-enfeite.flor { width: 2.6dvh; }
+    .placa-enfeite.gatinho { width: 2.9dvh; }
+    .placa-enfeite.copinho { width: 3.8dvh; }
+
+    /* a mesa com o bolo, os copos, o bilhete e o
+       Monchhichi no canto inferior direito, inteira e
+       em tamanho equilibrado, fundindo com a cena nas
+       bordas de cima e da esquerda (mesma arte, sem
+       caixa retangular) */
+    .cafe-mesa {
+        display: block; position: absolute; z-index: 7;
+        right: var(--cafe-desloc); bottom: 0;
+        width: min(38vw, 68dvh); height: 44dvh;
+        object-fit: cover; object-position: center 88%;
+        pointer-events: none;
+        -webkit-mask-image:
+            linear-gradient(to right, transparent 0, #000 10%),
+            linear-gradient(to bottom, transparent 0, #000 14%);
+        -webkit-mask-composite: source-in;
+        mask-image:
+            linear-gradient(to right, transparent 0, #000 10%),
+            linear-gradient(to bottom, transparent 0, #000 14%);
+        mask-composite: intersect;
+    }
+}
+
+/* tela deitada mais quadrada (tablet deitado 4:3 para
+   baixo, janela estreita): a mesma cena, um pouco menor,
+   para mural, placa e mesa caberem lado a lado sem se
+   cobrirem */
+@media (min-width: 701px) and (orientation: landscape) and (max-aspect-ratio: 13/10) {
+    .cafe-foto { width: 82dvh; object-position: center 4%; }
+    .polaroid, .cafe-tv { width: 10dvh; height: 10dvh; }
+    .mural-gisele { left: calc(var(--cafe-desloc) + 16.5dvh); top: 30dvh; }
+    .mural-silvia { left: calc(var(--cafe-desloc) + 29.5dvh); top: 30dvh; }
+    .mural-jana   { left: calc(var(--cafe-desloc) + 10dvh);   top: 47dvh; }
+    .cafe-tv      { left: calc(var(--cafe-desloc) + 23dvh);   top: 47dvh; }
+    .mural-pampam { left: calc(var(--cafe-desloc) + 36dvh);   top: 47dvh; }
+    .mural-julia  { left: calc(var(--cafe-desloc) + 16.5dvh); top: 64dvh; }
+    .mural-nabi   { left: calc(var(--cafe-desloc) + 29.5dvh); top: 64dvh; }
+    .placa-menu {
+        left: calc(var(--cafe-desloc) + 56dvh);
+        top: 60dvh; width: 20dvh; height: 36dvh;
+    }
+    .placa-dica { font-size: 2dvh; }
+    .placa-btn { height: 4.2dvh; font-size: 2.25dvh; }
+    html[lang="ko"] [data-placa-inicio] { font-size: 2.1dvh; }
+    html[lang="en"] [data-placa-idiomas] { font-size: 1.7dvh; }
+    .placa-icone { flex-basis: 3.2dvh; height: 3.2dvh; }
+    .placa-icone svg { width: 2.1dvh; height: 2.1dvh; }
+    .placa-icone.lingua svg { width: 2.6dvh; height: 2.6dvh; }
+    .cafe-mesa { width: min(34vw, 56dvh); height: 40dvh; }
+}
+
+
+/* =========================================================
+   AVISO NO PC, TABLET E NOTEBOOK
+   A experiencia foi feita para o celular: na tela grande
+   (largura de tablet para cima, sem ser celular deitado)
+   aparece este aviso bonito no estilo da abertura —
+   preto, dourado, o bolinho de luz e a frase elegante —
+   no idioma escolhido (coreano padrao), com o seletor
+   KR EN PT para trocar. No celular nao existe aviso:
+   a experiencia continua igual.
+========================================================= */
+#aviso-celular { display: none; }
+@media (min-width: 701px) and (min-height: 481px) {
+    #aviso-celular {
+        position: fixed; inset: 0; z-index: 80;
+        display: flex; align-items: center; justify-content: center;
+        padding: 32px;
+        background:
+            radial-gradient(ellipse 70% 55% at 50% 42%, rgba(201, 164, 106, .14) 0%, rgba(201, 164, 106, 0) 65%),
+            #030303;
+        text-align: center;
+    }
+    .aviso-cartao {
+        max-width: 760px;
+        display: flex; flex-direction: column; align-items: center;
+    }
+    .aviso-bolo {
+        width: 112px; height: auto;
+        filter: drop-shadow(0 0 18px rgba(225, 179, 109, .45));
+        animation: boloFlutua 3.2s ease-in-out infinite alternate;
+    }
+    .aviso-texto {
+        display: none;
+        margin: 30px 0 0;
+        font-family: "Cormorant Garamond", "Noto Serif KR", Georgia, serif;
+        font-style: italic; font-weight: 500;
+        font-size: clamp(20px, 2.7dvh, 30px); line-height: 1.45;
+        letter-spacing: .4px; color: var(--creme);
+        text-shadow: 0 2px 14px rgba(0,0,0,.9), 0 0 22px rgba(225,179,109,.35);
+    }
+    html[lang="ko"] .aviso-ko { display: block; font-style: normal; letter-spacing: 0; }
+    html[lang="en"] .aviso-en { display: block; }
+    html[lang="pt"] .aviso-pt { display: block; }
+    .aviso-texto.aviso-segundo { margin-top: 18px; }
+    .aviso-linha {
+        width: 54px; height: 1px; margin: 34px auto 16px;
+        background: linear-gradient(to right, transparent, var(--dourado), transparent);
+    }
+    .aviso-idiomas button { font-size: 17px; }
+    /* casinha ao lado do seletor: clicando, vai para a
+       pagina inicial do site normalmente */
+    .aviso-idiomas .aviso-casa {
+        display: flex; align-items: center; justify-content: center;
+        color: rgba(238, 228, 216, .72);
+    }
+    .aviso-casa svg {
+        width: 22px; height: 22px; display: block;
+        fill: none; stroke: currentColor; stroke-width: 1.6;
+        stroke-linecap: round; stroke-linejoin: round;
+        filter: drop-shadow(0 1px 8px rgba(0,0,0,.9));
+    }
+    .aviso-casa .coracao { fill: rgba(201, 164, 106, .45); }
+    .aviso-idiomas .aviso-casa:hover { color: var(--dourado); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .aviso-bolo { animation: none; }
+}
+
+/* tela bem larga e baixa (notebook, PC, tablet deitado):
+   a arte ampliada fica de um lado e o nome, o download e
+   a mensagem do outro, tudo visivel sem descer a pagina.
+   A mensagem longa rola dentro do proprio papel. */
+@media (min-width: 900px) and (min-aspect-ratio: 1/1) {
+    #lightbox-cartao {
+        max-width: min(95vw, 1180px);
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(300px, 480px);
+        grid-template-areas:
+            "arte nome"
+            "arte download"
+            "arte mensagem";
+        grid-template-rows: auto auto minmax(0, 1fr);
+        column-gap: clamp(28px, 4vw, 60px);
+        row-gap: 14px;
+        align-items: center;
+        overflow: visible;
+    }
+    #lightbox-moldura, #lightbox-video {
+        grid-area: arte; justify-self: center; align-self: center;
+    }
+    #lightbox-moldura img { max-width: 52vw; max-height: 84dvh; }
+    #lightbox-video { height: min(84dvh, 720px); max-width: 52vw; }
+    #lightbox-nome { grid-area: nome; text-align: left; align-self: end; }
+    #lightbox-download { grid-area: download; justify-self: start; }
+    #lightbox-mensagem {
+        grid-area: mensagem; align-self: start;
+        max-width: 100%; max-height: calc(84dvh - 110px);
+        overflow-y: auto; scrollbar-width: thin;
+    }
+}
+
+/* tela grande (PC): a pagina inicial / tela de retorno
+   respira no espaco maior, sem mudar nada de lugar */
+@media (min-width: 1400px) {
+    .topo { padding: 48px 72px; }
+    .logo { font-size: 34px; }
+    .boas-vindas h1 { font-size: 64px; }
+    .navegacao { width: min(840px, 88%); }
+    .card, .card:nth-child(3) {
+        height: 232px; min-height: 232px; max-height: 232px;
+    }
+    .card p, .card:nth-child(3) p { font-size: 12px; }
+}
+
 </style>
 </head>
-<body>
-  <div class="cartao">
-    <h1>D.MARCO</h1>
-    <p>잠시 점검 중입니다. 곧 돌아올게요. ✨</p>
-    <p class="en">Under maintenance for a moment. We'll be right back. ✨</p>
-    <p class="pt">Site em manutenção por um instante. Já voltamos. ✨</p>
-  </div>
+
+<body class="travado intro-bolo">
+
+    <main class="home">
+
+        <!-- =========================
+             TOPO
+        ========================== -->
+
+        <header class="topo">
+
+            <div class="logo">D.MARCO</div>
+
+            <div class="topo-direita">
+
+                <div class="idioma">
+
+                    <button
+                        type="button"
+                        class="idioma-botao"
+                        data-idioma-botao aria-label="언어 · Idioma · Language"
+                        aria-haspopup="true"
+                        aria-expanded="false"
+                    >
+                        <span class="idioma-rotulo" data-idioma-atual>KR</span>
+                        <span class="idioma-seta" aria-hidden="true">▾</span>
+                    </button>
+
+                    <div
+                        class="idioma-menu"
+                        role="menu"
+                        hidden
+                    >
+
+                        <button
+                            type="button"
+                            role="menuitem"
+                            data-language="ko"
+                        >
+                            한국어
+                        </button>
+
+                        <button
+                            type="button"
+                            role="menuitem"
+                            data-language="pt"
+                        >
+                            Português
+                        </button>
+
+                        <button
+                            type="button"
+                            role="menuitem"
+                            data-language="en"
+                        >
+                            English
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- =========================
+             CONTEÚDO PRINCIPAL
+        ========================== -->
+
+        <section class="boas-vindas">
+
+            <h1>환영합니다</h1>
+
+
+            <!-- =========================
+                 NAVEGAÇÃO
+            ========================== -->
+
+<div class="navegacao">
+
+    <!-- PARA VOCÊ -->
+
+    <button
+        class="card"
+        onclick="window.location.href='https://mi-hyeon88.github.io/dj-d-marco/inicio.html'"
+    >
+
+        <div class="icone" aria-hidden="true">
+
+            <svg
+                viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg"
+            >
+                <path
+                    d="M12 20.2
+                       C11.7 20.2 4 15.7 4 9.8
+                       C4 6.7 6.2 4.5 9 4.5
+                       C10.4 4.5 11.5 5.2 12 6.2
+                       C12.5 5.2 13.6 4.5 15 4.5
+                       C17.8 4.5 20 6.7 20 9.8
+                       C20 15.7 12.3 20.2 12 20.2Z"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.4"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                />
+            </svg>
+
+        </div>
+
+        <h2>Para Você</h2>
+
+        <p>
+            Tudo começa aqui. O propósito deste espaço.
+        </p>
+
+    </button>
+
+
+    <!-- MENSAGENS -->
+
+    <button
+        class="card"
+        onclick="window.location.href='https://mi-hyeon88.github.io/dj-d-marco/mensagem.html'"
+    >
+
+        <div class="icone" aria-hidden="true">
+
+            <svg
+                viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg"
+            >
+
+                <path
+                    d="M5 5.5
+                       H19
+                       C20.1 5.5 21 6.4 21 7.5
+                       V15
+                       C21 16.1 20.1 17 19 17
+                       H11
+                       L7 20
+                       V17
+                       H5
+                       C3.9 17 3 16.1 3 15
+                       V7.5
+                       C3 6.4 3.9 5.5 5 5.5Z"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.35"
+                    stroke-linejoin="round"
+                />
+
+                <path
+                    d="M12 14.4
+                       C11.8 14.4 8.4 12.3 8.4 9.9
+                       C8.4 8.6 9.3 7.7 10.5 7.7
+                       C11.2 7.7 11.7 8.1 12 8.7
+                       C12.3 8.1 12.8 7.7 13.5 7.7
+                       C14.7 7.7 15.6 8.6 15.6 9.9
+                       C15.6 12.3 12.2 14.4 12 14.4Z"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.2"
+                    stroke-linejoin="round"
+                />
+
+            </svg>
+
+        </div>
+
+        <h2>Mensagens</h2>
+
+        <p>
+            O que os fãs querem te dizer.
+        </p>
+
+    </button>
+
+
+    <!-- MEMÓRIAS -->
+
+    <button
+        class="card"
+        onclick="window.location.href='https://mi-hyeon88.github.io/dj-d-marco/memorias.html'"
+    >
+
+        <div class="icone" aria-hidden="true">
+
+            <svg
+                viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg"
+            >
+
+                <rect
+                    x="3.5"
+                    y="4.5"
+                    width="17"
+                    height="15"
+                    rx="1.5"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.35"
+                />
+
+                <path
+                    d="M5.5 17
+                       L10 12.5
+                       L13 15.2
+                       L15.2 13
+                       L18.5 17"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.35"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                />
+
+                <circle
+                    cx="16.8"
+                    cy="8.5"
+                    r="1.4"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.2"
+                />
+
+            </svg>
+
+        </div>
+
+        <h2>Memórias</h2>
+
+        <p>
+            O que queremos relembrar: momentos, fotos, vídeos e músicas que nos fazem lembrar de você.
+        </p>
+
+    </button>
+
+</div>
+
+
+        </section>
+
+    <div class="convite-fada-site">
+    <span class="po-brilho" style="left:60px;bottom:18px;"></span>
+    <span class="po-brilho" style="left:100px;top:-2px;animation-delay:.8s;"></span>
+    <span class="po-brilho" style="left:70px;top:30px;animation-delay:1.2s;"></span>
+    <span class="fada-texto">
+        <span class="convite-fada-titulo">Quer deixar<br>registrado sua memória<br>com o <span class="marco">Marco?</span></span>
+        <span class="convite-fada-sub">Dentro do site<br>há uma sessão especial<br>para isso.</span>
+    </span>
+    <span class="fada-site">
+        <span class="fada-brilho"></span>
+        <img class="fada" src="aniversario-assets/5eb20abf7709.png" alt="">
+        <img class="po" src="aniversario-assets/a2e91a6a9d3b.png" alt="">
+        <span class="po-particula p1"></span>
+        <span class="po-particula p2"></span>
+        <span class="po-particula p3"></span>
+        <span class="po-particula p4"></span>
+        <span class="po-particula p5"></span>
+        <span class="po-particula p6"></span>
+        <span class="po-particula p7"></span>
+    </span>
+</div>
+
+    <!-- bolo pequeno do lado oposto da fadinha: so aparece
+         depois de iniciar o video (mesmo se o X for apertado
+         sem querer antes do fim); tocando, recomeca tudo -->
+    <button type="button" id="bolo-inicial"
+            aria-label="생일 영상 다시 보기 · Ver o aniversário de novo · Watch the birthday again">
+        <img src="aniversario-assets/cb091c758bc6.webp" alt="">
+    </button>
+</main>
+
+    <!-- ===== Marco Day: cafeteria de aniversário, mural na parede ===== -->
+    <section id="mural" aria-label="Marco Day: cafeteria de aniversário do HeoJun, com o mural na parede">
+        <div class="cafe-fundo" aria-hidden="true"></div>
+        <div class="cafe-palco-wrap">
+            <div class="cafe-palco" id="cafe-palco">
+                <img class="cafe-foto" loading="eager" decoding="async" src="aniversario-assets/e658e3d8c328.webp"
+                     alt="Desenho anime de uma cafeteria coreana de dia comemorando o Marco Day: faixa 생일 축하해요! e Marco Day na parede creme com o mural, janela com árvores verdes e céu azul à direita, placa de menu em cavalete ao lado do mural, e na mesa uma caixa vermelha aberta com o bolo do Sharingan do Itachi, dois copos Marco Day, um Monchhichi sentado numa caixa preta e um cartão em coreano com uma flor de cerejeira">
+                <div class="parede">
+                    <div class="parede-meio">
+                        <figure class="polaroid surge d1 mural-gisele" data-participante="capitxngi"><img loading="lazy" decoding="async" src="aniversario-assets/b5d60b4bbdd2.jpg" alt="Arte da Gisele (CAPITXNGI) para o aniversário do Marco, com tomate"><figcaption>Gisele</figcaption></figure>
+                        <figure class="polaroid surge d2 mural-silvia" data-participante="silvia"><img loading="lazy" decoding="async" src="aniversario-assets/70ff3fecb657.jpg" alt="Arte da Silvia Duarte para o aniversário do Marco"><figcaption>Silvia Duarte</figcaption></figure>
+                        <figure class="polaroid surge d3 mural-jana" data-participante="jana"><img loading="lazy" decoding="async" src="aniversario-assets/c2e0956191b4.jpg" alt="Arte da Jana, da Rússia, para o aniversário do Marco"><figcaption>Jana</figcaption></figure>
+                        <div class="cafe-tv surge d4" data-participante="gaby">
+                            <div class="tela">
+                                <video id="video-gaby" src="aniversario-assets/1b77351914ff.mp4" poster="aniversario-assets/75dc44821c6f.jpg" muted loop playsinline preload="none"></video>
+                            </div>
+                            <span class="tv-rotulo">Gaby</span>
+                        </div>
+                        <figure class="polaroid surge d5 mural-pampam" data-participante="pampam"><img loading="lazy" decoding="async" src="aniversario-assets/379dc47ff627.jpg" alt="Arte da PamPam para o aniversário do Marco: personagem de tomate segurando uma placa Happy Birthday D'Marco, com bolo e balões vermelhos e pretos"><figcaption>PamPam</figcaption></figure>
+                        <figure class="polaroid surge d6 mural-julia" data-participante="julia"><img loading="lazy" decoding="async" src="aniversario-assets/cccd2f3e4281.jpg" alt="Foto enviada pela Julia M para o aniversário do Marco"><figcaption>Julia M</figcaption></figure>
+                        <!-- na parede entra a versao tratada da arte da Minnabi
+                             (nabi-parede.jpg: letras mais nitidas e com mais
+                             contraste, mesmo tamanho); ao abrir, a arte
+                             original dela (nabi.jpg), sem alteracao -->
+                        <figure class="polaroid surge d7 mural-nabi" data-participante="nabi"><img loading="lazy" decoding="async" src="aniversario-assets/31a9c6249ce1.jpg" alt="Arte da Minnabi para o aniversário do Marco: mensagem em coreano sobre fundo aquarela pastel, com uma borboleta azul e florzinhas"><figcaption>Minnabi</figcaption></figure>
+                    </div>
+                </div>
+                <!-- placa de menu no lugar da cadeira e da mesinha com
+                     abajur: dica + casinha, musica, idiomas e X.
+                     Os textos mudam com o idioma do site. -->
+                <nav class="placa-menu" id="placa-menu" aria-label="Menu">
+                    <div class="placa-papel">
+                        <span class="placa-enfeite flor" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 21 C8 16 9 13 11 10" fill="none" stroke="#7ba05b" stroke-width="1.6" stroke-linecap="round"/><path d="M8.5 16 C6 15 4.5 13.5 4.5 11.5 C6.5 11.5 8.2 13 8.5 16Z" fill="#a8c686"/><g fill="#f7a8b8" stroke="#d96c85" stroke-width=".8"><circle cx="12" cy="4.6" r="2.7"/><circle cx="16.6" cy="7.6" r="2.7"/><circle cx="14.8" cy="12.2" r="2.7"/><circle cx="9.4" cy="12.2" r="2.7"/><circle cx="7.6" cy="7.6" r="2.7"/></g><circle cx="12.1" cy="8.6" r="2" fill="#f9d976"/></svg></span>
+                        <span class="placa-enfeite gatinho" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5.5 9 L4.8 4.5 L9 6.8 M18.5 9 L19.2 4.5 L15 6.8" fill="#fffaf0" stroke="#7a4a2b" stroke-width="1.5" stroke-linejoin="round"/><ellipse cx="12" cy="13.5" rx="7.6" ry="6.4" fill="#fffaf0" stroke="#7a4a2b" stroke-width="1.5"/><circle cx="9.3" cy="13" r=".95" fill="#7a4a2b"/><circle cx="14.7" cy="13" r=".95" fill="#7a4a2b"/><path d="M11.2 15.6 Q12 16.3 12.8 15.6 M4.6 14.6 L2 14 M4.8 16.4 L2.4 17 M19.4 14.6 L22 14 M19.2 16.4 L21.6 17" fill="none" stroke="#7a4a2b" stroke-width="1.2" stroke-linecap="round"/><circle cx="7.2" cy="15.6" r="1.25" fill="#f7c3cf"/><circle cx="16.8" cy="15.6" r="1.25" fill="#f7c3cf"/></svg></span>
+                        <p class="placa-dica" data-placa-dica><span>작품을 눌러<br>메시지를<br>확인하세요.</span></p>
+                        <div class="placa-botoes">
+                            <button type="button" class="placa-btn" id="placa-inicio">
+                                <span class="placa-icone casa" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 11.2 L12 4 L20 11.2"/><path d="M6.4 9.6 V19.6 H17.6 V9.6"/><path class="coracao" d="M12 16.9 C11.8 16.9 8.9 14.9 8.9 12.9 C8.9 11.8 9.7 11 10.7 11 C11.3 11 11.8 11.3 12 11.8 C12.2 11.3 12.7 11 13.3 11 C14.3 11 15.1 11.8 15.1 12.9 C15.1 14.9 12.2 16.9 12 16.9Z"/></svg></span>
+                                <span data-placa-inicio>처음으로</span>
+                            </button>
+                            <button type="button" class="placa-btn" id="placa-musica" aria-pressed="false">
+                                <span class="placa-icone musica" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9.5 18.2 V6.2 L19 4.2 V15.4"/><circle cx="6.7" cy="18.2" r="2.8"/><circle cx="16.2" cy="15.4" r="2.8"/></svg></span>
+                                <span data-placa-musica>음악</span>
+                            </button>
+                            <button type="button" class="placa-btn" id="placa-idiomas">
+                                <span class="placa-icone lingua" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="13" r="7.6"/><path d="M3.4 13 H18.6 M11 5.4 C8.6 8 8.6 18 11 20.6 C13.4 18 13.4 8 11 5.4"/><circle cx="18.4" cy="5.6" r="3.7" fill="#fffaf0"/><text x="18.4" y="7.5" text-anchor="middle" font-size="5.2" font-weight="700" fill="#7a4a2b" stroke="none">A</text></svg></span>
+                                <span data-placa-idiomas>언어</span>
+                            </button>
+                            <button type="button" class="placa-btn" id="placa-fechar">
+                                <span class="placa-icone fechar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 6.5 L17.5 17.5 M17.5 6.5 L6.5 17.5" stroke-width="2.5"/></svg></span>
+                                <span data-placa-fechar>닫기</span>
+                            </button>
+                        </div>
+                        <span class="placa-enfeite copinho" aria-hidden="true"><svg viewBox="0 0 24 24"><g fill="#f9c5d5" stroke="#e58aa5" stroke-width=".9"><path d="M12 12 C9.5 8.5 9.8 4.5 12 2.2 C14.2 4.5 14.5 8.5 12 12Z"/><path d="M12 12 C15.8 10.8 19.3 12.2 21.2 14.8 C18.6 16.4 14.8 15.4 12 12Z"/><path d="M12 12 C14.2 15.2 14.6 19.2 13.2 22 C10.4 20.4 9.6 16.2 12 12Z"/><path d="M12 12 C9.8 15.4 6.2 17.2 3.2 16.6 C4.2 13.4 8 11.4 12 12Z"/><path d="M12 12 C8.6 10.4 6.8 6.8 7.6 3.8 C10.8 4.6 12.6 8.2 12 12Z"/></g><circle cx="12" cy="12" r="1.7" fill="#f9d976"/></svg></span>
+                    </div>
+                </nav>
+                <!-- na tela larga deitada, a mesa com o bolo e o
+                     Monchhichi entra grande no canto inferior
+                     direito (mesma arte do fundo); no celular
+                     ela nao existe, a cena ja esta inteira -->
+                <img class="cafe-mesa" loading="eager" decoding="async" aria-hidden="true" alt=""
+                     src="aniversario-assets/e658e3d8c328.webp">
+            </div>
+        </div>
+    </section>
+    <div id="lightbox" role="dialog" aria-modal="true" aria-label="Imagem ampliada do mural">
+        <button type="button" id="lightbox-fechar" aria-label="Fechar imagem ampliada">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12 19 6.4 17.6 5 12 10.6z"/></svg>
+        </button>
+        <div id="lightbox-cartao">
+            <div id="lightbox-moldura"><img id="lightbox-img" alt=""></div>
+            <video id="lightbox-video" src="aniversario-assets/1b77351914ff.mp4" poster="aniversario-assets/75dc44821c6f.jpg" controls playsinline preload="none"></video>
+            <p id="lightbox-nome"></p>
+            <a id="lightbox-download" href="#" download>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5M4 19.5h16"/></svg>
+                <span id="lightbox-download-texto">다운로드</span>
+            </a>
+            <p id="lightbox-mensagem"></p>
+        </div>
+    </div>
+    <!-- a musica da previa: uma fonte so, a faixa completa
+         (Merry-Go-Round of Life). Ela comeca do inicio junto
+         com o video de introducao (que so tem os efeitos
+         sonoros, sem musica embutida), continua na cafeteria
+         do mesmo ponto e no mesmo volume, e o loop repete
+         so o trecho da cafeteria. O botao de musica da placa
+         silencia e liga de novo -->
+    <audio id="musica-aniversario" src="aniversario-assets/67d4967e8e01.mp3" preload="none"></audio>
+
+    <!-- ===== PRÉVIA: o vídeo, iniciado pela seta ===== -->
+    <div id="video-overlay">
+        <!-- preload none: o video comeca a baixar enquanto a
+             fumaca revela o bolo, para a seta abrir ele na hora.
+             Sao 3 versoes, uma por idioma (legendas novas):
+             o src nasce no coreano, que e o padrao, e o script
+             troca para o idioma escolhido no seletor KR EN PT
+             junto ao bolo, antes de assistir -->
+        <video id="video-aniversario" src="aniversario-assets/35b6c280776b.mp4" poster="aniversario-assets/42ce523dcb84.jpg"
+               preload="none" playsinline></video>
+    </div>
+    <div id="video-carregando" role="status"><span class="girando" aria-hidden="true"></span>Carregando o vídeo…</div>
+        <!-- "pular para o mural": nasce em coreano (o padrao) e
+             o script poe a frase no idioma escolhido; so aparece
+             depois de ja ter assistido ao video uma vez -->
+        <button type="button" id="btn-pular-video">벽화로 건너뛰기 →</button>
+        <button type="button" id="btn-som-video"><span aria-hidden="true">♪</span> <span id="btn-som-texto">Toque para ouvir</span></button>
+        <button type="button" class="video-botao" id="btn-fechar-video" aria-label="Fechar">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6 L18 18 M18 6 L6 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        </button>
+    <div id="video-progresso"><div id="video-progresso-barra"></div></div>
+
+    <!-- abertura: a fumaca dissipa revelando o video do bolo
+         preto e vermelho do Sharingan, com a vela rosa acesa
+         e as faiscas, a fala da fada escrita acima dele e a
+         seta no canto inferior direito; ao clicar na seta o
+         video seguinte comeca, sem fumaca nessa sequencia.
+         Sem a fada entrando: so a fala dela escrita. O video
+         do bolo roda mudo e em loop ate a seta ser tocada -->
+    <div id="bolo-abertura">
+        <video id="bolo-velas" src="aniversario-assets/4392e5b72cc7.mp4"
+               poster="aniversario-assets/0db42cbc276a.jpg"
+               autoplay muted loop playsinline preload="auto"
+               aria-label="Bolo de aniversário preto e vermelho do Sharingan, com uma vela rosa acesa e faíscas"></video>
+        <p id="bolo-frase">Trouxe algo <span class="especial">especial</span> para você.</p>
+        <!-- seletor de idioma abaixo do bolo: so as
+             siglas KR EN PT; ao tocar, a frase acima
+             muda para o idioma escolhido e o video de
+             introducao que a seta vai tocar muda junto -->
+        <div id="bolo-idioma" role="group" aria-label="Escolha o seu idioma">
+            <div class="bolo-idioma-opcoes">
+                <button type="button" data-bolo-idioma="ko" aria-pressed="false">KR</button>
+                <span aria-hidden="true">·</span>
+                <button type="button" data-bolo-idioma="en" aria-pressed="false">EN</button>
+                <span aria-hidden="true">·</span>
+                <button type="button" data-bolo-idioma="pt" aria-pressed="false">PT</button>
+            </div>
+        </div>
+        <button type="button" id="btn-seta-video" aria-label="Começar o vídeo">
+            <svg viewBox="0 0 48 24" aria-hidden="true"><path d="M2 12 H44 M36.5 4.5 L45 12 L36.5 19.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+    </div>
+
+    <div id="fumaca-wrap" aria-hidden="true"><canvas id="fumaca"></canvas></div>
+    <!-- aviso no PC, tablet e notebook: o video e so no
+         celular. Na tela grande ele cobre a pagina, no
+         idioma escolhido (coreano padrao), com a casinha
+         para a pagina inicial e o seletor KR EN PT; no
+         celular ele nao aparece -->
+    <div id="aviso-celular" role="dialog" aria-modal="true" aria-label="불편을 드려 죄송합니다 · We apologize for the inconvenience · Pedimos desculpas pelo inconveniente">
+        <div class="aviso-cartao">
+            <img class="aviso-bolo" src="aniversario-assets/cb091c758bc6.webp" alt="">
+            <p class="aviso-texto aviso-ko" lang="ko">불편을 드려 죄송합니다. 현재 생일 영상은 모바일 기기에서만 이용할 수 있습니다. 곧 다른 기기에서도 이용할 수 있게 될 예정입니다.</p>
+            <p class="aviso-texto aviso-ko aviso-segundo" lang="ko">영상 이용은 사이트의 다른 기능에 영향을 주지 않으며, 다른 기능은 평소와 같이 이용하실 수 있습니다.</p>
+            <p class="aviso-texto aviso-en" lang="en">We apologize for the inconvenience. At the moment, the birthday video is available only on mobile devices. Soon, it will also be possible to access it on other devices.</p>
+            <p class="aviso-texto aviso-en aviso-segundo" lang="en">Interacting with the video does not affect the other features of the site, which remain available as usual.</p>
+            <p class="aviso-texto aviso-pt" lang="pt">Pedimos desculpas pelo inconveniente. No momento, o vídeo de aniversário está disponível apenas para dispositivos móveis. Em breve, também será possível acessá-lo por outros dispositivos.</p>
+            <p class="aviso-texto aviso-pt aviso-segundo" lang="pt">A interação com o vídeo não interfere nas demais funcionalidades do site, que continuam disponíveis normalmente.</p>
+            <div class="aviso-linha" aria-hidden="true"></div>
+            <div class="bolo-idioma-opcoes aviso-idiomas" role="group" aria-label="언어 · Idioma · Language">
+                <button type="button" class="aviso-casa" id="aviso-inicio" aria-label="처음으로 · Home · Página inicial" title="처음으로 · Home · Página inicial">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.2 L12 4 L20 11.2"/><path d="M6.4 9.6 V19.6 H17.6 V9.6"/><path class="coracao" d="M12 16.9 C11.8 16.9 8.9 14.9 8.9 12.9 C8.9 11.8 9.7 11 10.7 11 C11.3 11 11.8 11.3 12 11.8 C12.2 11.3 12.7 11 13.3 11 C14.3 11 15.1 11.8 15.1 12.9 C15.1 14.9 12.2 16.9 12 16.9Z"/></svg>
+                </button>
+                <span aria-hidden="true">·</span>
+                <button type="button" data-bolo-idioma="ko" aria-pressed="false">KR</button>
+                <span aria-hidden="true">·</span>
+                <button type="button" data-bolo-idioma="en" aria-pressed="false">EN</button>
+                <span aria-hidden="true">·</span>
+                <button type="button" data-bolo-idioma="pt" aria-pressed="false">PT</button>
+            </div>
+        </div>
+    </div>
+
+    <noscript><style>
+        #fumaca-wrap, #video-overlay, #bolo-abertura { display: none; }
+        body.travado { overflow: auto; }
+        #mural { display: block; }
+    </style></noscript>
+
+    <script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    const idiomas = {
+
+    ko: {
+        pagina: "환영합니다",
+
+        idioma: "언어",
+
+        abertura: {
+            frase: "당신을 위해 <span class=\"especial\">특별한</span> 것을 준비했어요.",
+            escolha: "언어를 선택하세요"
+        },
+
+        placa: {
+            dica: "<em>작품</em>을 눌러<br><em>메시지</em>를<br>확인하세요.",
+            inicio: "처음으로",
+            musica: "음악",
+            idiomas: "언어",
+            fechar: "닫기",
+        },
+
+        convite: {
+            titulo: "<span class=\"marco\">마르코</span>와 함께한<br>추억을 남기고<br>싶으신가요?",
+            subtitulo: "사이트 안에<br>특별한 공간이<br>있어요."
+        },
+
+        cards: [
+            {
+                titulo: "당신을 위해",
+                texto: "모든 것은 여기에서 시작됩니다. 이 공간의 의미입니다."
+            },
+            {
+                titulo: "메시지",
+                texto: "팬들이 당신에게 전하고 싶은 이야기."
+            },
+            {
+                titulo: "추억",
+                texto: "우리가 기억하고 싶은 것: 당신을 떠올리게 하는 순간, 사진, 영상, 음악."
+            }
+        ]
+    },
+
+
+    pt: {
+        pagina: "Bem-vindo",
+
+        idioma: "Idioma",
+
+        abertura: {
+            frase: "Trouxe algo <span class=\"especial\">especial</span> para você.",
+            escolha: "Escolha o seu idioma"
+        },
+
+        placa: {
+            dica: "Toque na <em>arte</em><br>para ver sua<br><em>mensagem.</em>",
+            inicio: "Início",
+            musica: "Música",
+            idiomas: "Idiomas",
+            fechar: "Fechar",
+        },
+
+        convite: {
+            titulo: "Quer deixar<br>registrado sua memória<br>com o <span class=\"marco\">Marco?</span>",
+            subtitulo: "Dentro do site<br>há uma sessão especial<br>para isso."
+        },
+
+        cards: [
+            {
+                titulo: "Para Você",
+                texto: "Tudo começa aqui. O propósito deste espaço."
+            },
+            {
+                titulo: "Mensagens",
+                texto: "O que os fãs querem te dizer."
+            },
+            {
+                titulo: "Memórias",
+                texto: "O que queremos relembrar: momentos, fotos, vídeos e músicas que nos fazem lembrar de você."
+            }
+        ]
+    },
+
+
+    en: {
+        pagina: "Welcome",
+
+        idioma: "Language",
+
+        abertura: {
+            frase: "I brought something <span class=\"especial\">special</span> for you.",
+            escolha: "Choose your language"
+        },
+
+        placa: {
+            dica: "Tap the <em>artwork</em><br>to see your<br><em>message.</em>",
+            inicio: "Home",
+            musica: "Music",
+            idiomas: "Languages",
+            fechar: "Close",
+        },
+
+        convite: {
+            titulo: "Want to leave<br>a memory with<br><span class=\"marco\">Marco?</span>",
+            subtitulo: "Inside the site<br>there's a special place<br>for that."
+        },
+
+        cards: [
+            {
+                titulo: "For You",
+                texto: "Everything starts here. The purpose of this space."
+            },
+            {
+                titulo: "Messages",
+                texto: "What the fans want to tell you."
+            },
+            {
+                titulo: "Memories",
+                texto: "What we want to remember: moments, photos, videos and songs that remind us of you."
+            }
+        ]
+    }
+
+};
+
+
+    const botoes = document.querySelectorAll(
+        ".idioma-menu button[data-language]"
+    );
+
+    const tituloPrincipal = document.querySelector(
+        ".boas-vindas h1"
+    );
+
+    const cards = document.querySelectorAll(
+        ".navegacao .card"
+    );
+
+    const rotuloIdioma = document.querySelector(
+        ".idioma-rotulo"
+    );
+
+
+    function mudarIdioma(idioma) {
+
+        const traducao = idiomas[idioma];
+
+        if (!traducao) return;
+
+
+        /* =========================
+           TÍTULO PRINCIPAL
+        ========================== */
+
+        if (tituloPrincipal) {
+            tituloPrincipal.textContent = traducao.pagina;
+        }
+
+
+        /* =========================
+           CARDS
+        ========================== */
+
+        cards.forEach((card, index) => {
+
+            const dados = traducao.cards[index];
+
+            if (!dados) return;
+
+            const titulo = card.querySelector("h2");
+            const texto = card.querySelector("p");
+
+            if (titulo) {
+                titulo.textContent = dados.titulo;
+            }
+
+            if (texto) {
+                texto.textContent = dados.texto;
+            }
+
+        });
+
+
+        /* =========================
+           CONVITE DA FADINHA
+        ========================== */
+
+        const tituloConvite = document.querySelector(
+            ".convite-fada-titulo"
+        );
+
+        const subConvite = document.querySelector(
+            ".convite-fada-sub"
+        );
+
+        if (tituloConvite && traducao.convite) {
+            tituloConvite.innerHTML = traducao.convite.titulo;
+        }
+
+        if (subConvite && traducao.convite) {
+            subConvite.innerHTML = traducao.convite.subtitulo;
+        }
+
+
+        /* =========================
+           PLACA DE MENU DA CAFETERIA
+           A dica e os quatro botoes mudam
+           junto com o idioma do site.
+        ========================== */
+
+        if (traducao.placa) {
+            const placaDica = document.querySelector("[data-placa-dica]");
+            if (placaDica) placaDica.innerHTML = traducao.placa.dica;
+
+            const placaTextos = {
+                "[data-placa-inicio]": traducao.placa.inicio,
+                "[data-placa-musica]": traducao.placa.musica,
+                "[data-placa-idiomas]": traducao.placa.idiomas,
+                "[data-placa-fechar]": traducao.placa.fechar
+            };
+            Object.keys(placaTextos).forEach(seletor => {
+                const elemento = document.querySelector(seletor);
+                if (elemento) elemento.textContent = placaTextos[seletor];
+            });
+        }
+
+
+        /* =========================
+           ABERTURA DO BOLO
+           A frase acima do bolo e a opcao ativa
+           (KR EN PT) acompanham o idioma.
+        ========================== */
+
+        if (traducao.abertura) {
+            const boloFrase = document.getElementById("bolo-frase");
+            if (boloFrase) boloFrase.innerHTML = traducao.abertura.frase;
+
+            const boloIdioma = document.getElementById("bolo-idioma");
+            if (boloIdioma) boloIdioma.setAttribute("aria-label", traducao.abertura.escolha);
+
+            document.querySelectorAll("[data-bolo-idioma]").forEach(botao => {
+                const ativo = botao.dataset.boloIdioma === idioma;
+                botao.classList.toggle("ativo", ativo);
+                botao.setAttribute("aria-pressed", String(ativo));
+            });
+        }
+
+
+        /* =========================
+           BOTÃO ATIVO
+        ========================== */
+
+        botoes.forEach(botao => {
+
+            botao.classList.toggle(
+                "ativo",
+                botao.dataset.language === idioma
+            );
+
+        });
+
+
+        /* =========================
+           RÓTULO DO BOTÃO
+        ========================== */
+
+        if (rotuloIdioma) {
+            rotuloIdioma.textContent = idioma === "pt" ? "PT" : idioma === "en" ? "EN" : "KR";
+        }
+
+
+        /* =========================
+           HTML LANG
+        ========================== */
+
+        document.documentElement.lang = idioma;
+
+
+        /* =========================
+           SALVAR IDIOMA
+        ========================== */
+
+        try {
+            localStorage.setItem("idiomaDMarco", idioma);
+        } catch (e) { /* armazenamento indisponível */ }
+
+
+        /* avisa a cafeteria, para o rotulo da musica da placa
+           acompanhar o idioma novo */
+        document.dispatchEvent(
+            new CustomEvent("idioma-mudou", { detail: idioma })
+        );
+
+    }
+
+
+    /* =========================
+       CLIQUE NOS IDIOMAS
+    ========================== */
+
+    botoes.forEach(botao => {
+
+        botao.addEventListener("click", () => {
+
+            mudarIdioma(
+                botao.dataset.language
+            );
+
+            fecharMenuIdioma();
+
+        });
+
+    });
+
+
+    /* =========================
+       ABRIR / FECHAR O MENU
+    ========================== */
+
+    const botaoIdioma = document.querySelector(
+        "[data-idioma-botao]"
+    );
+
+    const menuIdioma = document.querySelector(
+        ".idioma-menu"
+    );
+
+
+    function fecharMenuIdioma() {
+
+        if (!menuIdioma) {
+            return;
+        }
+
+        menuIdioma.hidden = true;
+
+        if (botaoIdioma) {
+
+            botaoIdioma.setAttribute(
+                "aria-expanded",
+                "false"
+            );
+
+        }
+
+    }
+
+
+    /* =========================
+       IDIOMA NA PLACA DE MENU
+       Sem mostrar opcoes: cada toque alterna
+       direto o idioma do site inteiro, na ordem
+       coreano (padrao) -> ingles -> portugues
+       -> coreano de novo.
+    ========================== */
+
+    /* =========================
+       SELETOR DE IDIOMA DA ABERTURA
+       KR EN PT abaixo do bolo: cada toque
+       muda a frase e o texto do seletor
+       (e o site inteiro) para aquele idioma.
+    ========================== */
+
+    document.querySelectorAll("[data-bolo-idioma]").forEach(botao => {
+        botao.addEventListener("click", () => {
+            mudarIdioma(botao.dataset.boloIdioma);
+        });
+    });
+
+
+    const placaBotaoIdiomas = document.getElementById("placa-idiomas");
+
+    if (placaBotaoIdiomas) {
+        placaBotaoIdiomas.addEventListener("click", () => {
+            const ordem = ["ko", "en", "pt"];
+            const atual = document.documentElement.lang;
+            const proximo = ordem[(ordem.indexOf(atual) + 1) % ordem.length];
+            mudarIdioma(proximo);
+        });
+    }
+
+
+    if (botaoIdioma && menuIdioma) {
+
+        botaoIdioma.addEventListener(
+            "click",
+            evento => {
+
+                evento.stopPropagation();
+
+                const aberto =
+                    !menuIdioma.hidden;
+
+                menuIdioma.hidden =
+                    aberto;
+
+                botaoIdioma.setAttribute(
+                    "aria-expanded",
+                    String(!aberto)
+                );
+
+            }
+        );
+
+
+        document.addEventListener(
+            "click",
+            evento => {
+
+                if (
+                    !menuIdioma.hidden &&
+                    !menuIdioma.contains(
+                        evento.target
+                    ) &&
+                    !botaoIdioma.contains(
+                        evento.target
+                    )
+                ) {
+
+                    fecharMenuIdioma();
+
+                }
+
+            }
+        );
+
+
+        document.addEventListener(
+            "keydown",
+            evento => {
+
+                if (evento.key === "Escape") {
+
+                    fecharMenuIdioma();
+
+                }
+
+            }
+        );
+
+    }
+
+
+    /* =========================
+       IDIOMA INICIAL
+    ========================== */
+
+    let idiomaSalvo = null;
+    try {
+        idiomaSalvo = localStorage.getItem("idiomaDMarco");
+    } catch (e) { /* armazenamento indisponível */ }
+
+
+    if (
+        idiomaSalvo &&
+        idiomas[idiomaSalvo]
+    ) {
+
+        mudarIdioma(idiomaSalvo);
+
+    } else {
+
+        mudarIdioma("ko");
+
+    }
+
+    /* Textos ja no idioma certo: revela a pagina (anti-flash). */
+    if (window.revelarPaginaIdioma) window.revelarPaginaIdioma();
+
+    /* =========================
+       EXPLOSÃO DE PÓ DE FADA
+       Tocar na fadinha do convite espalha magia:
+       uma explosão delicada de partículas brilhantes
+       ao redor dela. Cada toque gera uma nova animação.
+    ========================== */
+
+    const fadaSite = document.querySelector(
+        ".convite-fada-site .fada-site"
+    );
+
+    if (fadaSite) {
+
+        fadaSite.addEventListener("click", () => {
+
+            /* Limite para não acumular partículas
+               com toques seguidos. */
+            const antigas = fadaSite.querySelectorAll(
+                ".explosao-particula"
+            );
+            if (antigas.length > 40) {
+                antigas.forEach((particula, i) => {
+                    if (i < 14) particula.remove();
+                });
+            }
+
+            const total = 14;
+
+            for (let i = 0; i < total; i++) {
+
+                const particula =
+                    document.createElement("span");
+
+                particula.className =
+                    "explosao-particula " +
+                    (i % 3 === 0 ? "brilho" : "estrela");
+
+                const angulo = Math.random() * Math.PI * 2;
+                const distancia = 18 + Math.random() * 30;
+                const dx = Math.cos(angulo) * distancia;
+                const dy = Math.sin(angulo) * distancia;
+
+                particula.style.setProperty(
+                    "--dx", dx.toFixed(1) + "px"
+                );
+                particula.style.setProperty(
+                    "--dy", dy.toFixed(1) + "px"
+                );
+                particula.style.setProperty(
+                    "--tam",
+                    (5 + Math.random() * 7).toFixed(1) + "px"
+                );
+                particula.style.setProperty(
+                    "--dur",
+                    (1.1 + Math.random() * 0.7).toFixed(2) + "s"
+                );
+                particula.style.setProperty(
+                    "--delay",
+                    (Math.random() * 0.12).toFixed(2) + "s"
+                );
+
+                particula.addEventListener(
+                    "animationend",
+                    () => particula.remove()
+                );
+
+                fadaSite.appendChild(particula);
+
+            }
+
+            /* O brilho da fadinha pulsa junto. */
+            fadaSite.classList.remove("explodindo");
+            void fadaSite.offsetWidth;
+            fadaSite.classList.add("explodindo");
+            setTimeout(
+                () => fadaSite.classList.remove("explodindo"),
+                950
+            );
+
+        });
+
+    }
+
+});
+
+    </script>
+    <script>
+
+/* ===== PRÉVIA: fumaça revela o bolo, a seta inicia o vídeo (efeitos sonoros dele + a faixa completa da música, de uma fonte só); ao fim, mural 생일카페 com a música continuando do mesmo ponto ===== */
+(function () {
+    "use strict";
+    var reduzido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var wrap = document.getElementById("fumaca-wrap");
+    var canvas = document.getElementById("fumaca");
+    var overlay = document.getElementById("video-overlay");
+    var video = document.getElementById("video-aniversario");
+    var mural = document.getElementById("mural");
+    var btnFechar = document.getElementById("btn-fechar-video");
+    var barra = document.getElementById("video-progresso-barra");
+    /* comandos da placa de menu da cafeteria */
+    var btnMusica = document.getElementById("placa-musica");
+    var btnInicio = document.getElementById("placa-inicio");
+    var btnFecharMural = document.getElementById("placa-fechar");
+    var carregando = document.getElementById("video-carregando");
+    var btnPular = document.getElementById("btn-pular-video");
+    var muralAberto = false;
+    var estavaTocando = false;
+    /* ---------- a musica: uma fonte so ----------
+       A faixa completa (Merry-Go-Round of Life) comeca do
+       inicio junto com o video, por cima dos efeitos
+       sonoros dele (os videos nao tem musica embutida),
+       continua na cafeteria do mesmo ponto e no mesmo
+       volume, e ao terminar repete so o trecho da
+       cafeteria: o loop volta ao ponto em que a cafeteria
+       abriu, nunca ao trecho do video de introducao. */
+    var musica = document.getElementById("musica-aniversario");
+    var VOLUME_MUSICA = 0.8;
+    var musicaLigada = true;
+    var musicaComecou = false;
+    var musicaEstavaTocando = false;
+    var pontoCafeteria = null;
+    try { musica.volume = VOLUME_MUSICA; } catch (e) {}
+    function atualizarBotaoMusica() {
+        var tocando = !musica.paused;
+        btnMusica.classList.toggle("tocando", tocando);
+        btnMusica.classList.toggle("pausada", !musicaLigada);
+        /* ligada mas ainda nao tocando na cafeteria (o
+           aparelho segurou o som): a notinha pulsa,
+           convidando a tocar no botao */
+        btnMusica.classList.toggle("bloqueado",
+            musicaLigada && musica.paused && muralAberto);
+        btnMusica.setAttribute("aria-pressed", musicaLigada ? "true" : "false");
+    }
+    function tocarMusica() {
+        if (!musicaLigada) { atualizarBotaoMusica(); return; }
+        try { musica.volume = VOLUME_MUSICA; } catch (e) {}
+        var tentativa = musica.play();
+        if (tentativa && tentativa.then) {
+            tentativa.then(function () {
+                musicaComecou = true;
+                atualizarBotaoMusica();
+            }).catch(function () { atualizarBotaoMusica(); });
+        } else {
+            musicaComecou = true;
+        }
+        atualizarBotaoMusica();
+    }
+    musica.addEventListener("play", atualizarBotaoMusica);
+    musica.addEventListener("pause", atualizarBotaoMusica);
+    /* fim da faixa: na cafeteria, repete so o trecho dela */
+    musica.addEventListener("ended", function () {
+        try {
+            musica.currentTime = (muralAberto && pontoCafeteria !== null)
+                ? pontoCafeteria : 0;
+        } catch (e) {}
+        tocarMusica();
+    });
+    /* fase do bolo: a fumaca revela o bolo, a frase, o
+       seletor KR EN PT e a seta; o video ainda nao comecou.
+       So nessa fase o idioma pode trocar o video que vai
+       tocar — depois da seta, o video nao muda no meio */
+    var faseBolo = true;
+
+    /* trava: o video de introducao nunca toca dentro da
+       cafeteria — la dentro nao ha som nenhum dele.
+       Fora da cafeteria, a musica acompanha o video:
+       pausou o video (toque na tela, aba oculta), a musica
+       pausa junto; voltou o video, a musica volta do
+       mesmo ponto, sem adiantar nem atrasar */
+    video.addEventListener("play", function () {
+        if (muralAberto) {
+            try { video.pause(); video.muted = true; } catch (e) {}
+            return;
+        }
+        if (!faseBolo && musicaLigada && musica.paused) {
+            /* se o aparelho segurou a musica no inicio, ela
+               entra no ponto em que o video ja esta */
+            if (!musicaComecou) {
+                try { musica.currentTime = video.currentTime || 0; } catch (e) {}
+            }
+            tocarMusica();
+        }
+    });
+    video.addEventListener("pause", function () {
+        if (!muralAberto && !faseBolo && !video.ended) {
+            try { musica.pause(); } catch (e) {}
+        }
+    });
+
+    /* ---------- estados guardados no aparelho ----------
+       iniciou: a pessoa tocou na seta e o video comecou.
+       A partir dai o bolo pequeno fica garantido na pagina
+       inicial, do lado oposto da fadinha — mesmo se o X for
+       apertado sem querer antes de concluir tudo, para a
+       experiencia nao se perder. Antes de iniciar, nao ha
+       bolo na pagina inicial.
+       assistiu: o video foi visto inteiro uma vez. So
+       depois disso o "Pular para o mural" passa a existir;
+       na primeira vez ele nao aparece. Apertar o X ou sair
+       antes do fim nao conta como assistido. */
+    var CHAVE_INICIO = "aniversarioMarcoIniciado";
+    /* chave nova (v2): a contagem do "ja assistiu" recomeca
+       nesta versao, para o primeiro acesso ao video ser de
+       verdade sem o "pular para o mural" — inclusive em
+       aparelho que ja tinha assistido a versao anterior da
+       previa. So depois de assistir inteiro de novo e que
+       a frase passa a aparecer. */
+    var CHAVE_ASSISTIU = "aniversarioMarcoAssistidoV2";
+    function lerEstado(chave) {
+        try { return localStorage.getItem(chave) === "1"; }
+        catch (e) { return false; }
+    }
+    function guardarEstado(chave) {
+        try { localStorage.setItem(chave, "1"); }
+        catch (e) { /* sem armazenamento: vale nesta visita */ }
+    }
+    var jaIniciou = lerEstado(CHAVE_INICIO);
+    var jaAssistiu = lerEstado(CHAVE_ASSISTIU);
+    function aplicarEstado() {
+        document.body.classList.toggle("bolo-na-home", jaIniciou);
+        document.body.classList.toggle("ja-assistiu", jaAssistiu);
+    }
+    aplicarEstado();
+    /* tocando no bolo pequeno, a experiencia recomeca do
+       inicio (fumaca, bolo, seta e video) */
+    var btnBoloInicial = document.getElementById("bolo-inicial");
+    if (btnBoloInicial) {
+        btnBoloInicial.addEventListener("click", function () {
+            /* recomecar pelo bolo pequeno nao e um simples
+               atualizar: a experiencia volta do inicio */
+            try { sessionStorage.setItem("aniversarioMarcoRecomecar", "1"); } catch (e) {}
+            window.location.reload();
+        });
+    }
+
+    /* ---------- o video de introducao no idioma escolhido ----------
+       Um arquivo por idioma, com as legendas novas. O video
+       toca no idioma do seletor KR EN PT junto ao bolo, antes
+       de assistir; coreano e o padrao (o src ja nasce nele).
+       Ao trocar o idioma no seletor, o video que vai tocar
+       muda junto — a troca vale para qualquer caminho de
+       idioma do site (seletor do bolo, seletor do topo e
+       placa), porque todos avisam pelo "idioma-mudou".
+       Depois que a seta inicia o video, nao troca mais:
+       o seletor ja saiu da tela e o video nao muda no meio. */
+    /* ?v=sem-musica1: os 3 arquivos mantem a foto dele crianca
+       sentado no sofa na linha do tempo e a duracao de 30,2s,
+       mas o audio agora e SO os efeitos sonoros do video
+       (pops das fotos, erro, whoosh), nos mesmos lugares e
+       no mesmo volume de antes: a musica nao vai embutida
+       nos videos — ela toca de uma fonte so, a faixa
+       completa, por cima dos efeitos (ver o audio
+       musica-aniversario). O sufixo faz o aparelho baixar a versao
+       nova em vez de reusar a guardada em cache */
+    var VIDEOS_INTRO = {
+        ko: "aniversario-assets/35b6c280776b.mp4",
+        en: "aniversario-assets/c364b0d08e7a.mp4",
+        pt: "aniversario-assets/3bd97d40f5c8.mp4"
+    };
+    function aplicarVideoIdioma(idioma) {
+        if (!faseBolo || muralAberto) return;
+        var arquivo = VIDEOS_INTRO[idioma] || VIDEOS_INTRO.ko;
+        if (video.getAttribute("src") === arquivo) return;
+        video.setAttribute("src", arquivo);
+        /* se o pre-carregamento ja comecou (carregarResto),
+           baixa ja a versao nova, para a seta abrir na hora;
+           se ainda nao, o carregarResto pega o src novo */
+        if (video.preload === "auto") {
+            try { video.load(); } catch (e) {}
+        }
+    }
+    document.addEventListener("idioma-mudou", function (evento) {
+        aplicarVideoIdioma(evento.detail);
+    });
+    /* idioma ja definido na abertura da pagina (o salvo no
+       aparelho, ou o coreano padrao): o video nasce nele,
+       mesmo antes do primeiro aviso de troca */
+    aplicarVideoIdioma(document.documentElement.lang);
+
+    /* ---------- "pular para o mural" no idioma escolhido ----------
+       A frase acompanha o seletor KR EN PT (e qualquer troca
+       de idioma do site, pelo mesmo aviso "idioma-mudou"). */
+    var ROTULOS_PULAR = {
+        ko: "벽화로 건너뛰기 →",
+        en: "Skip to the mural →",
+        pt: "Pular para o mural →"
+    };
+    function atualizarRotuloPular(idioma) {
+        btnPular.textContent = ROTULOS_PULAR[idioma] || ROTULOS_PULAR.ko;
+    }
+    document.addEventListener("idioma-mudou", function (evento) {
+        atualizarRotuloPular(evento.detail);
+    });
+    atualizarRotuloPular(document.documentElement.lang);
+
+    /* ---------- fumaca de revelacao ---------- */
+    var ctx = canvas.getContext("2d");
+    /* comeca "segurando": densa, cobrindo a tela, sem sumir.
+       So vira "revelando" quando a pagina ja esta visivel e
+       o bolo pronto (ver aguardarParaDissipar, abaixo) */
+    var sopros = [], fumacaRodando = false, fase = "segurando", alfa = 0.85;
+    /* mesmo relogio do CSS: 2,6s de dissipacao gradual
+       (1,8s so na opacidade, se o aparelho pede movimento
+       reduzido — a fumaca existe do mesmo jeito) */
+    var inicioDissipacao = 0, duracaoDissipacao = reduzido ? 1800 : 2600;
+    /* confete de aniversario caindo na fumaca */
+    var confetes = [];
+    var coresConfete = ["244,114,182", "56,189,248", "250,204,21", "74,222,128", "251,146,60", "238,228,216", "167,139,250"];
+    for (var b = 0; b < 14; b++) {
+        confetes.push({
+            fx: Math.random(), fy: Math.random(),
+            w: 4 + Math.random() * 5, h: 2.5 + Math.random() * 3,
+            cai: 0.025 + Math.random() * 0.05, fase: Math.random() * 6.28,
+            giro: Math.random() * 3.14, vgiro: (Math.random() - 0.5) * 5,
+            forma: Math.random(),
+            cor: coresConfete[Math.floor(Math.random() * coresConfete.length)]
+        });
+    }
+    function dimensionar() {
+        /* fumaca e desfocada: canvas menor, leve para o aparelho */
+        canvas.width = Math.round(window.innerWidth * 0.55);
+        canvas.height = Math.round(window.innerHeight * 0.55);
+    }
+    function novoSopro(qualquerLugar) {
+        var sorteio = Math.random();
+        return {
+            x: Math.random() * canvas.width,
+            y: qualquerLugar ? Math.random() * canvas.height : canvas.height + 130,
+            r: 170 + Math.random() * 280,
+            vx: (Math.random() - 0.5) * 0.5,
+            vy: -(0.14 + Math.random() * 0.4),
+            a: 0.22 + Math.random() * 0.16,
+            /* suave, nao branca demais: cinza-azulado */
+            cor: sorteio < 0.38 ? "228,233,239" : (sorteio < 0.72 ? "212,220,230" : "182,196,210"),
+            giro: Math.random() * Math.PI * 2
+        };
+    }
+    function desenharFumaca() {
+        if (!fumacaRodando) return;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        var cx = canvas.width / 2, cy = canvas.height / 2;
+        for (var i = 0; i < sopros.length; i++) {
+            var p = sopros[i];
+            if (fase === "revelando") {
+                /* abre caminho do centro para fora, em camadas,
+                   devagar: os fiapos ficam um tempo na tela
+                   enquanto o bolo aparece no meio deles */
+                var dx = p.x - cx, dy = p.y - cy;
+                var dist = Math.max(60, Math.sqrt(dx * dx + dy * dy));
+                p.x += p.vx * 2.2 + (dx / dist) * 2;
+                p.y += p.vy * 3.6 + (dy / dist) * 1.4;
+                p.r += 3.4;
+            } else {
+                p.giro += 0.004;
+                p.x += p.vx + Math.sin(p.giro) * 0.45;
+                p.y += p.vy;
+                p.r += 0.55;
+            }
+            if (p.y + p.r < -120 || p.x + p.r < -160 || p.x - p.r > canvas.width + 160) {
+                if (fase === "revelando") { sopros.splice(i, 1); i--; continue; }
+                sopros[i] = novoSopro(false);
+                continue;
+            }
+            var g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r);
+            g.addColorStop(0, "rgba(" + p.cor + "," + (p.a * alfa) + ")");
+            g.addColorStop(0.55, "rgba(" + p.cor + "," + (p.a * alfa * 0.55) + ")");
+            g.addColorStop(1, "rgba(" + p.cor + ",0)");
+            ctx.fillStyle = g;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fill();
+        }
+        var agora = performance.now() / 1000;
+        var alfaConfete = 0.34 * Math.min(1, alfa);
+        for (var j = 0; j < confetes.length; j++) {
+            var cf = confetes[j];
+            var bx = cf.fx * canvas.width + Math.sin(agora * 1.6 + cf.fase) * 22;
+            var by = ((cf.fy + agora * cf.cai) % 1.04) * canvas.height - 14;
+            var ang = cf.giro + agora * cf.vgiro;
+            ctx.save();
+            ctx.translate(bx, by);
+            ctx.rotate(ang);
+            ctx.fillStyle = "rgba(" + cf.cor + "," + alfaConfete + ")";
+            ctx.strokeStyle = "rgba(" + cf.cor + "," + alfaConfete + ")";
+            if (cf.forma < 0.55) {
+                var larg = Math.abs(Math.cos(ang)) * cf.w + 1.5;
+                ctx.fillRect(-larg / 2, -cf.h / 2, larg, cf.h);
+            } else if (cf.forma < 0.8) {
+                ctx.beginPath();
+                ctx.arc(0, 0, cf.w * 0.3, 0, Math.PI * 2);
+                ctx.fill();
+            } else {
+                ctx.lineWidth = 2.4;
+                ctx.beginPath();
+                for (var k = 0; k < 5; k++) {
+                    var px = Math.sin(k * 1.15) * 4.5, py = k * 5 - 10;
+                    if (k === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+                }
+                ctx.stroke();
+            }
+            ctx.restore();
+        }
+        if (fase === "revelando") {
+            /* pelo relogio, nao por quadro: dissipa no mesmo
+               ritmo em qualquer aparelho, junto com o CSS */
+            var progresso = Math.min(1, (performance.now() - inicioDissipacao) / duracaoDissipacao);
+            /* gradual: comeca devagar, abre no meio e pousa
+               suave no fim, revelando o bolo aos poucos */
+            var suave = progresso * progresso * (3 - 2 * progresso);
+            alfa = 0.85 * (1 - suave);
+        }
+        requestAnimationFrame(desenharFumaca);
+    }
+    dimensionar();
+    window.addEventListener("resize", dimensionar);
+    if (!reduzido) {
+        for (var i = 0; i < 135; i++) sopros.push(novoSopro(true));
+        fumacaRodando = true;
+        desenharFumaca();
+    }
+    /* a dissipacao so comeca com a fumaca JA na tela dela:
+       pagina revelada (sem o idioma-pendente que esconde o
+       corpo), aba visivel, a camada da fumaca dentro da
+       tela (IntersectionObserver — se a pagina foi pre-
+       carregada fora da vista, ela espera) e o video do
+       bolo com o primeiro quadro pronto — ou 2,2s de
+       espera no maximo, para nao travar numa conexao
+       lenta (o poster do bolo segura a cena).
+       Cumprido isso, ela ainda segura a fumaca cobrindo a
+       tela por mais de 1s de quadros realmente pintados
+       (o relogio so anda em quadros seguidos do
+       requestAnimationFrame; se a tela congela na
+       transicao de abertura do aplicativo, ou a pagina
+       sai da vista, a contagem recomeca). Era a falta
+       disso que fazia a fumaca "nao aparecer": ela
+       dissipava durante o carregamento/transicao, fora
+       da vista, e a abertura ja comecava com o bolo. */
+    var dissipacaoIniciada = false;
+    function iniciarDissipacao() {
+        if (dissipacaoIniciada) return;
+        dissipacaoIniciada = true;
+        fase = "revelando";
+        inicioDissipacao = performance.now();
+        document.body.classList.add("fumaca-dissipando");
+        /* o seletor de idioma so aceita toque quando ja
+           esta visivel, logo depois da frase */
+        setTimeout(function () {
+            var seletor = document.getElementById("bolo-idioma");
+            if (seletor) seletor.style.pointerEvents = "auto";
+        }, Math.round(duracaoDissipacao * 0.58));
+        /* a seta so aceita toque quando ja esta visivel */
+        setTimeout(function () {
+            var btn = document.getElementById("btn-seta-video");
+            if (btn) btn.style.pointerEvents = "auto";
+        }, Math.round(duracaoDissipacao * 0.72));
+        /* dissipou por completo: a fumaca sai da pagina,
+           nao fica nada atras do bolo */
+        setTimeout(function () {
+            fumacaRodando = false;
+            if (wrap.parentNode) wrap.parentNode.removeChild(wrap);
+        }, duracaoDissipacao + 150);
+    }
+    var fumacaNaTela = !("IntersectionObserver" in window);
+    if ("IntersectionObserver" in window) {
+        var ioRespondeu = false;
+        new IntersectionObserver(function (entradas) {
+            ioRespondeu = true;
+            fumacaNaTela = entradas[0].isIntersecting &&
+                entradas[0].intersectionRatio > 0.5;
+        }, { threshold: [0, 0.5, 1] }).observe(wrap);
+        /* se o observador nem responder, nao trava a abertura */
+        setTimeout(function () { if (!ioRespondeu) fumacaNaTela = true; }, 1500);
+    }
+    /* toque na tela tambem e sinal de que ela esta vendo:
+       se por algum motivo a contagem nao andar, o primeiro
+       toque comeca a dissipacao em vez de travar nela */
+    document.addEventListener("pointerdown", function () {
+        if (!dissipacaoIniciada && !document.hidden) iniciarDissipacao();
+    }, { once: true });
+    var esperaInicio = performance.now();
+    var seguradoNaTela = 0, ultimoQuadro = 0;
+    var segurarMs = reduzido ? 700 : 1050;
+    (function aguardarParaDissipar(agora) {
+        if (dissipacaoIniciada) return;
+        var boloVideo = document.getElementById("bolo-velas");
+        var paginaVisivel = !document.hidden && fumacaNaTela &&
+            !document.documentElement.classList.contains("idioma-pendente");
+        var boloPronto = !boloVideo || boloVideo.readyState >= 2 ||
+            performance.now() - esperaInicio > 2200;
+        if (paginaVisivel && boloPronto && agora) {
+            /* so conta o tempo entre quadros seguidos: um
+               salto grande e a tela congelada na transicao
+               ou a pagina fora da vista — nao conta, e a
+               fumaca continua cobrindo ate ela ver */
+            if (ultimoQuadro) {
+                seguradoNaTela += Math.min(agora - ultimoQuadro, 100);
+            }
+            ultimoQuadro = agora;
+            if (seguradoNaTela >= segurarMs) {
+                iniciarDissipacao();
+                return;
+            }
+        } else {
+            seguradoNaTela = 0;
+            ultimoQuadro = 0;
+        }
+        requestAnimationFrame(aguardarParaDissipar);
+    })();
+
+    /* ---------- o vídeo, iniciado pela seta ---------- */
+    /* um video vertical para celular e computador, na
+       versao do idioma escolhido (ver VIDEOS_INTRO) */
+    var btnSom = document.getElementById("btn-som-video");
+    btnSom.addEventListener("click", function (e) {
+        e.stopPropagation();
+        btnSom.classList.remove("visivel");
+        video.muted = false;
+        video.play().catch(function () {});
+        /* a musica entra junto, no ponto em que o video
+           esta, por cima dos efeitos sonoros dele */
+        if (!musicaComecou) {
+            try { musica.currentTime = video.currentTime || 0; } catch (err) {}
+        }
+        tocarMusica();
+    });
+    function mostrarCarregando() { if (!muralAberto && !faseBolo) carregando.classList.add("visivel"); }
+    function esconderCarregando() { carregando.classList.remove("visivel"); }
+    video.addEventListener("waiting", mostrarCarregando);
+    video.addEventListener("stalled", mostrarCarregando);
+    video.addEventListener("playing", esconderCarregando);
+    video.addEventListener("canplay", function () { if (!video.paused) esconderCarregando(); });
+    btnPular.addEventListener("click", function (e) { e.stopPropagation(); abrirMural(); });
+    /* sair do mural na cafeteria — pela casinha ou pelo X
+       da placa — mostra a pagina principal (sem recomecar
+       a experiencia; para ver de novo, o bolo pequeno no
+       canto da pagina principal recomeca tudo) */
+    function sairDoMural() {
+        muralAberto = false;
+        /* saiu da cafeteria, a musica para junto */
+        try { musica.pause(); } catch (e) {}
+        atualizarBotaoMusica();
+        mural.classList.remove("aberto");
+        var vg = document.getElementById("video-gaby");
+        if (vg) { try { vg.pause(); } catch (e) {} }
+        document.body.classList.remove("travado");
+        document.body.classList.remove("intro-bolo");
+        document.body.classList.remove("video-aberto");
+        aplicarEstado();
+        window.scrollTo(0, 0);
+    }
+    btnInicio.addEventListener("click", sairDoMural);
+    btnFecharMural.addEventListener("click", sairDoMural);
+    /* pagina inicial normalmente, sem a abertura: sai o
+       aviso do PC/tablet, a fumaca, o bolo e o video, e
+       a pagina principal fica utilizavel como sempre.
+       Vale para a casinha do aviso e para quando a pessoa
+       atualiza a pagina na tela grande (no celular, o
+       atualizar continua igual, com a abertura) */
+    function irParaPaginaInicial() {
+        faseBolo = false;
+        muralAberto = false;
+        fumacaRodando = false;
+        dissipacaoIniciada = true;
+        try { musica.pause(); } catch (e) {}
+        atualizarBotaoMusica();
+        mural.classList.remove("aberto");
+        var vg = document.getElementById("video-gaby");
+        if (vg) { try { vg.pause(); } catch (e) {} }
+        try { video.muted = true; video.pause(); } catch (e) {}
+        ["aviso-celular", "fumaca-wrap", "bolo-abertura", "video-overlay", "btn-fechar-video", "btn-pular-video", "btn-som-video", "video-carregando", "video-progresso"]
+            .forEach(function (id) {
+                var el = document.getElementById(id);
+                if (el && el.parentNode) el.parentNode.removeChild(el);
+            });
+        document.body.classList.remove("travado");
+        document.body.classList.remove("intro-bolo");
+        document.body.classList.remove("video-aberto");
+        document.body.classList.remove("fumaca-dissipando");
+        aplicarEstado();
+        window.scrollTo(0, 0);
+    }
+    var btnAvisoInicio = document.getElementById("aviso-inicio");
+    if (btnAvisoInicio) {
+        btnAvisoInicio.addEventListener("click", irParaPaginaInicial);
+    }
+    /* atualizou a pagina na tela grande: vai para a pagina
+       inicial normalmente, sem ficar preso no aviso. So
+       nao vale quando o atualizar veio do bolo pequeno,
+       que recomeca a experiencia de proposito */
+    var recomecando = false;
+    try {
+        recomecando = sessionStorage.getItem("aniversarioMarcoRecomecar") === "1";
+        if (recomecando) sessionStorage.removeItem("aniversarioMarcoRecomecar");
+    } catch (e) {}
+    var navegacao = (window.performance && performance.getEntriesByType)
+        ? performance.getEntriesByType("navigation")[0] : null;
+    var atualizou = navegacao
+        ? navegacao.type === "reload"
+        : !!(window.performance && performance.navigation &&
+             performance.navigation.type === 1);
+    if (atualizou && !recomecando &&
+        window.matchMedia("(min-width: 701px) and (min-height: 481px)").matches) {
+        irParaPaginaInicial();
+    }
+    function iniciarVideo() {
+        if (!faseBolo) return;
+        faseBolo = false;
+        /* iniciou: o bolo pequeno ja fica garantido na
+           pagina inicial a partir deste momento, mesmo se
+           o X for apertado sem querer antes do fim */
+        jaIniciou = true;
+        guardarEstado(CHAVE_INICIO);
+        aplicarEstado();
+        /* sem fumaca nessa sequencia: se ela ainda estiver
+           dissipando, sai na hora; o bolo some e o video
+           entra direto, ja tocando com som (o clique na
+           seta e o toque que libera o audio) */
+        fumacaRodando = false;
+        if (wrap.parentNode) wrap.parentNode.removeChild(wrap);
+        var boloVideo = document.getElementById("bolo-velas");
+        if (boloVideo) { try { boloVideo.muted = true; boloVideo.pause(); } catch (e) {} }
+        document.body.classList.remove("intro-bolo");
+        /* video aberto: e so agora que o "pular para o
+           mural" pode aparecer, e mesmo assim so se a
+           pessoa ja assistiu ao video inteiro uma vez
+           (body.ja-assistiu, no CSS). No primeiro acesso
+           ele nao aparece. */
+        document.body.classList.add("video-aberto");
+        overlay.classList.add("visivel");
+        if (boloAbertura) {
+            boloAbertura.classList.add("saindo");
+            setTimeout(function () {
+                if (boloAbertura.parentNode) boloAbertura.parentNode.removeChild(boloAbertura);
+            }, reduzido ? 0 : 750);
+        }
+        if (video.readyState < 3) mostrarCarregando();
+        /* o video toca com os efeitos sonoros dele e a
+           faixa completa da musica comeca do inicio junto,
+           de uma fonte so (o clique na seta e o toque que
+           libera os dois sons) */
+        video.muted = false;
+        try { video.volume = 1; } catch (e) {}
+        try { musica.currentTime = 0; } catch (e) {}
+        tocarMusica();
+        var tentativa = video.play();
+        if (tentativa && tentativa.catch) {
+            tentativa.catch(function () {
+                /* o aparelho segurou o som do video: ele roda
+                   mudo ate o toque no "Toque para ouvir", e a
+                   musica espera junto, para entrar no ponto
+                   certo do video, sem tocar sozinha antes */
+                try { musica.pause(); musica.currentTime = 0; } catch (e) {}
+                musicaComecou = false;
+                video.muted = true;
+                btnSom.classList.add("visivel");
+                video.play().catch(function () {});
+            });
+        }
+    }
+    /* abertura: a fumaca dissipa revelando o bolo com as
+       velas acesas e a fala da fada acima dele; a seta no
+       canto inferior direito inicia o video, sem fumaca */
+    var boloAbertura = document.getElementById("bolo-abertura");
+    var btnSeta = document.getElementById("btn-seta-video");
+    /* o bolo animado ja nasce tocando (mudo, em loop) por
+       baixo da fumaca, para estar bem visivel quando ela
+       dissipar; a tentativa aqui cobre navegadores que
+       seguram o autoplay ate o script pedir */
+    var boloVideoAbertura = document.getElementById("bolo-velas");
+    if (boloVideoAbertura) {
+        boloVideoAbertura.muted = true;
+        var tentativaBolo = boloVideoAbertura.play();
+        if (tentativaBolo && tentativaBolo.catch) tentativaBolo.catch(function () {});
+    }
+    var restoCarregando = false;
+    function carregarResto() {
+        /* enquanto o bolo e revelado, o video da linha do
+           tempo e a faixa da musica baixam, para a seta
+           abrir os dois na hora, sem espera */
+        if (restoCarregando) return;
+        restoCarregando = true;
+        video.preload = "auto";
+        try { video.load(); } catch (e) {}
+        musica.preload = "auto";
+        try { musica.load(); } catch (e) {}
+    }
+    btnSeta.addEventListener("click", function (e) {
+        e.stopPropagation();
+        iniciarVideo();
+    });
+    setTimeout(carregarResto, 500);
+
+    video.addEventListener("click", function () {
+        if (muralAberto) return;
+        if (video.paused) video.play().catch(function () {});
+        else video.pause();
+
+    });
+    video.addEventListener("timeupdate", function () {
+        if (video.duration) barra.style.width = (video.currentTime / video.duration * 100) + "%";
+    });
+    document.addEventListener("visibilitychange", function () {
+        if (document.hidden) {
+            estavaTocando = !video.paused && !muralAberto;
+            if (estavaTocando) video.pause();
+            /* na cafeteria a musica tambem pausa com a aba
+               oculta (no video ela ja pausa junto com ele) */
+            musicaEstavaTocando = muralAberto && !musica.paused;
+            if (musicaEstavaTocando) {
+                try { musica.pause(); } catch (e) {}
+            }
+        } else {
+            if (estavaTocando && !muralAberto) {
+                video.play().catch(function () {});
+            }
+            estavaTocando = false;
+            if (musicaEstavaTocando && muralAberto) tocarMusica();
+            musicaEstavaTocando = false;
+        }
+    });
+
+    /* ---------- botao de musica da placa: silencia e liga ----------
+       Tocando, o toque silencia a musica no ponto em que
+       ela esta (a notinha ganha o risquinho); tocando de
+       novo, ela volta a tocar do mesmo ponto, no mesmo
+       volume. Se o aparelho segurou o som e a notinha esta
+       pulsando, o toque e o que faz a musica comecar. */
+    atualizarBotaoMusica();
+    btnMusica.addEventListener("click", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (!musica.paused) {
+            musicaLigada = false;
+            try { musica.pause(); } catch (err) {}
+        } else {
+            musicaLigada = true;
+            tocarMusica();
+        }
+        atualizarBotaoMusica();
+    });
+
+    /* ---------- fim do vídeo: abre o mural ---------- */
+    function abrirMural() {
+        if (muralAberto) return;
+        muralAberto = true;
+        faseBolo = false;
+        document.body.classList.remove("intro-bolo");
+        document.body.classList.remove("video-aberto");
+        if (boloAbertura && boloAbertura.parentNode) boloAbertura.parentNode.removeChild(boloAbertura);
+        /* o vídeo de introdução para de vez e fica mudo;
+           a música continua na cafeteria do mesmo ponto e
+           no mesmo volume, sem recomecar. Este ponto e o
+           comeco do trecho da cafeteria: quando a faixa
+           terminar, o loop volta para ca, nunca para o
+           trecho do video de introducao */
+        pontoCafeteria = musicaComecou
+            ? musica.currentTime
+            : (video.currentTime || 0);
+        try { video.muted = true; video.pause(); } catch (e) {}
+        if (musica.paused && musicaLigada) {
+            /* a musica nao tinha comecado (o aparelho segurou
+               o som, ou o video foi pulado com ela pausada):
+               entra agora, no ponto em que o video parou;
+               se o aparelho segurar de novo, a notinha da
+               placa pulsa convidando a tocar nela */
+            if (!musicaComecou) {
+                try { musica.currentTime = pontoCafeteria; } catch (e) {}
+            }
+            tocarMusica();
+        }
+        atualizarBotaoMusica();
+        overlay.classList.add("saindo");
+        /* o "pular para o mural" some pela classe
+           video-aberto (acima), sem display inline, para
+           poder voltar numa proxima vez que o video abrir */
+        [btnFechar, btnSom, carregando,
+         document.getElementById("video-progresso")].forEach(function (el) {
+            if (el) el.style.display = "none";
+        });
+        mural.classList.add("aberto");
+        /* a cafeteria e uma tela so: a pagina continua travada, sem rolagem */
+        esconderCarregando();
+        var vg = document.getElementById("video-gaby");
+        if (vg) { vg.muted = true; vg.play().catch(function () {}); }
+        /* a musica ja vem tocando do video e segue aqui,
+           sem uma segunda fonte por cima */
+        setTimeout(function () {
+            /* o video de introducao sai de vez: sem src, ele
+               nao pode tocar nem soar dentro da cafeteria */
+            try {
+                video.pause(); video.muted = true;
+                video.removeAttribute("src"); video.load();
+            } catch (e) {}
+            if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
+        }, 1300);
+    }
+    /* ---------- clique numa participante: vem para a frente, com a mensagem ---------- */
+    /* identificacao com a bandeira do pais, sem o nome do
+       pais. Mensagens: no coreano, todas em coreano (as que
+       nao vieram em coreano ganham mensagemKo); em PT e EN,
+       sem traduzir — fica exatamente o que a pessoa enviou */
+    var PARTICIPANTES = {
+        gaby: { arquivo: "aniversario-assets/1b77351914ff.mp4", original: "aniversario-assets/6e10540992f8.mov", nome: "Gaby · 🇧🇷 · @Gabykaren02", video: true, mensagem: "" },
+        capitxngi: { arquivo: "aniversario-assets/b5d60b4bbdd2.jpg", original: "aniversario-assets/3118c19db4df.jpg", nome: "Gisele · CAPITXNGI · 🇧🇷 · @capitxngi", mensagem: "Marco, 생일 정말 축하해요! ❤️🎂\n\n오늘은 Marco라는 사람을 축하하는 날이네요! 멀리서나마 Marco라는 사람이 어떤 사람인지 조금씩 알아갈 수 있어서 참 좋다는 말을 전하고 싶었어요.\n\nMarco에게는 정말 주변 사람들까지 신나게 만드는 에너지가 있는 것 같아요! 공연에서 음악을 즐기는 모습을 보면 저절로 눈길이 가요. 춤추고, 뛰고, 관객들 가까이 다가가 함께 즐기고, 모두가 그 분위기에 빠져들게 하잖아요. 단순히 음악을 틀어주는 데 그치지 않고, 공연의 분위기를 더욱 뜨겁게 만들어 주는 사람이에요! 그렇게 꾸밈없고 유쾌하고 매력적인 모습이 정말 특별해요.\n\nArte와 함께하는 Plz1moretequila 활동도 정말 멋져요. Marco만의 음악을 만들어 가고, 자신만의 길을 걸어가는 모습을 보는 것도 참 좋아요.\n\n지난 한 해가 쉽지만은 않았다는 걸 알아요. 사랑하는 사람의 빈자리는 어떤 날과 순간들을 전과는 다르게 만들기도 하니까요. 그래서 이번 새로운 한 해에는 마음이 한결 가벼워지는 순간들, 기쁜 일들, 뜻밖의 좋은 일들, 그리고 웃을 이유가 많이 찾아오기를 진심으로 바라요.\n\n앞으로도 음악과 삶 속에서 춤추고 뛰고 싶어지는 이유를 많이 발견하고, Marco만의 그 좋은 에너지를 오래도록 나눠 주세요.\n\nMarco에게 정말 많은 아름다운 일들이 찾아오기를 바라요!\n\n다시 한번 생일 축하해요! ❤️\n\nCom carinho\nCapitxngi(Giselle)" },
+        silvia: { arquivo: "aniversario-assets/70ff3fecb657.jpg", original: "aniversario-assets/47006a3d5d51.jpg", nome: "Silvia Duarte · 🇧🇷 · @silvinhacpd", mensagem: "Que todos os seus sonhos se tornem realidade e e essa nova jornada seja repleta de alegrias!", mensagemKo: "모든 꿈이 현실이 되고, 새로운 여정이 기쁨으로 가득하길 바라요!" },
+        julia: { arquivo: "aniversario-assets/cccd2f3e4281.jpg", original: "aniversario-assets/8bfac5960ec7.jpg", nome: "Julia M · 🇧🇷 · @llya_muniiz", mensagem: "마르코 생일 축하해요! 앞으로도 그 멋진 재능이 더욱 빛나길 바라며, 모든 새로운 프로젝트가 가장 큰 꿈에 한 걸음 더 다가가는 발판이 되길 바라요. 사랑해요❤️🇧🇷🥳", mensagemKo: "마르코 생일 축하해요! 앞으로도 그 멋진 재능이 더욱 빛나길 바라며, 모든 새로운 프로젝트가 가장 큰 꿈에 한 걸음 더 다가가는 발판이 되길 바라요. 사랑해요❤️🇧🇷🥳", mensagemPt: "Marco, feliz aniversário! Espero que esse seu talento maravilhoso brilhe ainda mais e que cada novo projeto seja um passo em direção aos seus maiores sonhos. Te amo❤️🇧🇷🥳", mensagemEn: "Marco, happy birthday! I hope that wonderful talent of yours shines even brighter, and that every new project is a stepping stone toward your biggest dreams. I love you❤️🇧🇷🥳" },
+        jana: { arquivo: "aniversario-assets/c2e0956191b4.jpg", original: "aniversario-assets/60eae48f73a4.jpg", nome: "Jana · 🇷🇺", mensagem: "Дорогой Марко, солнечный мальчик, поздравляю тебя с твоим днём рождения, хочу пожелать тебе крепкого здоровья, счастья, чтобы твоя улыбка сияла ярче, пусть каждый день будет наполнен хорошими событиями, а твои мечты исполнялись, спасибо тебе большое, что ты есть 🫰 С любовью из Росиия 🇷🇺", mensagemKo: "사랑하는 Marco, 햇살 같은 소년, 생일 축하해요. 건강하고 행복하길, 미소가 더 밝게 빛나길, 매일 좋은 일들로 가득하고 꿈이 이루어지길 바라요. 존재해 줘서 정말 고마워요 🫰 러시아에서 사랑을 담아 🇷🇺" },
+        pampam: { arquivo: "aniversario-assets/379dc47ff627.jpg", original: "aniversario-assets/379dc47ff627.jpg", nome: "PamPam · 🇧🇷", mensagem: "" },
+        nabi: { arquivo: "aniversario-assets/43315d9e839e.jpg", original: "aniversario-assets/43315d9e839e.jpg", nome: "Minnabi · 🇧🇷", mensagem: "" }
+    };
+    var lightbox = document.getElementById("lightbox");
+    var lbMoldura = document.getElementById("lightbox-moldura");
+    var lbImg = document.getElementById("lightbox-img");
+    var lbVideo = document.getElementById("lightbox-video");
+    var lbNome = document.getElementById("lightbox-nome");
+    var lbMensagem = document.getElementById("lightbox-mensagem");
+    var lbFechar = document.getElementById("lightbox-fechar");
+    var lbDownload = document.getElementById("lightbox-download");
+    var lbDownloadTexto = document.getElementById("lightbox-download-texto");
+    /* rotulo do download no idioma selecionado */
+    function rotuloDownload() {
+        var lang = document.documentElement.lang;
+        var textos = {
+            ko: ["다운로드", "원본 파일 다운로드"],
+            en: ["Download", "Download original file"],
+            pt: ["Baixar", "Baixar arquivo original"]
+        };
+        var t = textos[lang] || textos.ko;
+        lbDownloadTexto.textContent = t[0];
+        lbDownload.setAttribute("aria-label", t[1]);
+        lbDownload.title = t[1];
+    }
+    var lbOrigem = null;
+    var lbChaveAtual = null;
+    function textoMensagem(dados) {
+        /* Gisele: a resposta inteira como veio no
+           formulario, igual em qualquer idioma, sem
+           separar por idioma (decisao da Jamila em
+           28/12/2026) — por isso ela so tem "mensagem".
+           Julia: texto exato do formulario em cada idioma.
+           As demais: coreano na versao em coreano quando
+           existe, PT e EN exatamente como a pessoa enviou */
+        var lang = document.documentElement.lang;
+        if (lang === "ko" && dados.mensagemKo) return dados.mensagemKo;
+        if (lang === "pt" && dados.mensagemPt) return dados.mensagemPt;
+        if (lang === "en" && dados.mensagemEn) return dados.mensagemEn;
+        return dados.mensagem || "";
+    }
+    function abrirParticipante(chave, origem) {
+        var dados = PARTICIPANTES[chave];
+        if (!dados) return;
+        lbOrigem = origem || null;
+        lbChaveAtual = chave;
+        lbNome.textContent = dados.nome;
+        /* download entrega o arquivo ORIGINAL de cada
+           participante (sem reducao nem recompressao);
+           a exibicao na parede e ao abrir segue em
+           dados.arquivo, exatamente como estava */
+        var arquivoOriginal = dados.original || dados.arquivo;
+        lbDownload.href = arquivoOriginal;
+        lbDownload.setAttribute("download", arquivoOriginal.split("/").pop());
+        rotuloDownload();
+        var texto = textoMensagem(dados);
+        lbMensagem.textContent = texto;
+        lbMensagem.style.display = texto ? "block" : "none";
+        if (dados.video) {
+            lbMoldura.style.display = "none";
+            lbVideo.style.display = "block";
+            lbVideo.muted = false;
+            lbVideo.play().catch(function () {});
+        } else {
+            lbVideo.style.display = "none";
+            var img = origem.querySelector("img");
+            /* ao abrir, sempre a arte original, sem alteracao
+               (na parede a da Minnabi e a versao tratada) */
+            lbImg.src = dados.arquivo;
+            lbImg.alt = img.alt;
+            lbMoldura.style.display = "block";
+        }
+        lightbox.classList.add("aberto");
+        lbFechar.focus();
+    }
+    /* se o idioma mudar com a mensagem aberta, ela acompanha:
+       coreano mostra a versao em coreano, PT/EN o original */
+    document.addEventListener("idioma-mudou", function () {
+        if (!lbChaveAtual || !lightbox.classList.contains("aberto")) return;
+        rotuloDownload();
+        var texto = textoMensagem(PARTICIPANTES[lbChaveAtual]);
+        lbMensagem.textContent = texto;
+        lbMensagem.style.display = texto ? "block" : "none";
+    });
+    function fecharLightbox() {
+        lbChaveAtual = null;
+        lightbox.classList.remove("aberto");
+        lbImg.removeAttribute("src");
+        try { lbVideo.pause(); } catch (e) {}
+        if (lbOrigem && lbOrigem.focus) lbOrigem.focus();
+    }
+    lbFechar.addEventListener("click", fecharLightbox);
+    lightbox.addEventListener("click", function (e) {
+        if (e.target === lightbox) fecharLightbox();
+    });
+    document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && lightbox.classList.contains("aberto")) fecharLightbox();
+    });
+    document.querySelectorAll("[data-participante]").forEach(function (el) {
+        var chave = el.getAttribute("data-participante");
+        el.setAttribute("role", "button");
+        el.setAttribute("tabindex", "0");
+        el.setAttribute("aria-label", "Ampliar: " + PARTICIPANTES[chave].nome);
+        el.addEventListener("click", function (e) { e.stopPropagation(); abrirParticipante(chave, el); });
+        el.addEventListener("keydown", function (e) {
+            if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.stopPropagation(); abrirParticipante(chave, el); }
+        });
+    });
+
+    /* assistiu ao video inteiro: guarda o estado e so
+       entao o "Pular para o mural" passa a existir nas
+       proximas vezes */
+    video.addEventListener("ended", function () {
+        jaAssistiu = true;
+        guardarEstado(CHAVE_ASSISTIU);
+        aplicarEstado();
+        abrirMural();
+    });
+    video.addEventListener("error", function () { setTimeout(abrirMural, 400); });
+    btnFechar.addEventListener("click", function (e) {
+        e.stopPropagation();
+        abrirMural();
+    });
+})();
+
+    </script>
 </body>
 </html>
