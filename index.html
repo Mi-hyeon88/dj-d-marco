@@ -3692,6 +3692,33 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     btnInicio.addEventListener("click", sairDoMural);
     btnFecharMural.addEventListener("click", sairDoMural);
+    /* somente no primeiro acesso abre o bolo; depois,
+       sempre a pagina inicial, com o bolo pequeno para
+       voltar se quiser. Remove bolo/fumaca/overlay da
+       pagina para nada da abertura aparecer por cima */
+    function irParaPaginaInicial() {
+        faseBolo = false;
+        muralAberto = false;
+        fumacaRodando = false;
+        dissipacaoIniciada = true;
+        try { musica.pause(); } catch (e) {}
+        atualizarBotaoMusica();
+        mural.classList.remove("aberto");
+        var vg = document.getElementById("video-gaby");
+        if (vg) { try { vg.pause(); } catch (e) {} }
+        try { video.muted = true; video.pause(); } catch (e) {}
+        ["fumaca-wrap", "bolo-abertura", "video-overlay", "btn-fechar-video", "btn-pular-video", "btn-som-video", "video-carregando", "video-progresso"]
+            .forEach(function (id) {
+                var el = document.getElementById(id);
+                if (el && el.parentNode) el.parentNode.removeChild(el);
+            });
+        document.body.classList.remove("travado");
+        document.body.classList.remove("intro-bolo");
+        document.body.classList.remove("video-aberto");
+        document.body.classList.remove("fumaca-dissipando");
+        aplicarEstado();
+        window.scrollTo(0, 0);
+    }
     var recomecando = false;
     try {
         recomecando = sessionStorage.getItem("aniversarioMarcoRecomecar") === "1";
@@ -3701,7 +3728,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!recomecando && lerEstado(CHAVE_ACESSO)) {
         jaIniciou = true;
         guardarEstado(CHAVE_INICIO);
-        sairDoMural();
+        irParaPaginaInicial();
     } else {
         guardarEstado(CHAVE_ACESSO);
     }
