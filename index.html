@@ -34,7 +34,7 @@
         };
     })();
     </script>
-    <style>html.idioma-pendente{background:#050505}html.idioma-pendente body{visibility:hidden}html.idioma-pendente #fumaca-wrap{visibility:visible}html.idioma-pendente #aviso-celular{visibility:visible}</style>
+    <style>html.idioma-pendente{background:#050505}html.idioma-pendente body{visibility:hidden}html.idioma-pendente #fumaca-wrap{visibility:visible}</style>
 
     <meta name="color-scheme" content="dark">
     <link rel="icon" href="data:,">
@@ -1044,15 +1044,19 @@ body.fumaca-dissipando #fumaca-wrap {
 }
 #bolo-abertura.saindo { opacity: 0; pointer-events: none; }
 #bolo-velas {
-    /* video novo do bolo (vertical, 704x1248): o bolo
-       inteiro e centralizado no meio de um espaco negro
-       gigante, com a vela fina ondulada e as faiscas sem
-       encostar nas bordas. Ele ocupa a tela toda com
-       "contain": nada e cortado, nada e espremido — as
-       proporcoes do arquivo ficam intactas no celular e
-       no computador. Como o fundo do video e o mesmo
-       preto da pagina, nao aparece caixa retangular em
-       volta dele. */
+    /* o bolo inteiro e centralizado no meio de um espaco
+       negro gigante, com a vela fina ondulada e as
+       faiscas se mexendo. No celular (ate 700px) e o
+       video vertical de sempre (704x1248), intocado.
+       Acima disso — PC, notebook e tablet — e o video
+       horizontal 16:9 aprovado (1280x720, bolo claro e
+       inteiro, luz equilibrada dos dois lados), escolhido
+       no <source media> e no script. Ele ocupa a tela
+       toda com "contain": nada e cortado, nada e
+       espremido — as proporcoes do arquivo ficam
+       intactas. Como o fundo do video e o mesmo preto
+       da pagina, nao aparece caixa retangular em volta
+       dele; a frase, os idiomas e a seta ficam por cima. */
     position: absolute; inset: 0;
     display: block; width: 100%; height: 100%;
     object-fit: contain; object-position: center;
@@ -1066,9 +1070,13 @@ body.fumaca-dissipando #fumaca-wrap {
 body.fumaca-dissipando #bolo-velas {
     animation: boloSurge 2.6s ease-out both;
 }
-/* no computador sobra preto dos lados: o video cresce
-   um pouco e so o preto de cima e de baixo sai da tela
-   — o bolo, a vela e as faiscas continuam inteiros */
+/* tablet em pe: o video horizontal sobra preto em cima
+   e embaixo, entao ele cresce um pouco e so o preto
+   das laterais sai da tela — o bolo, a vela e as
+   faiscas, todos no centro do quadro, continuam
+   inteiros. Na tela deitada ele nao cresce nada
+   (ver o bloco da tela larga deitada, mais abaixo):
+   o quadro 16:9 inteiro cabe na tela, sem corte. */
 @media (min-width: 701px) {
     #bolo-velas { --bolo-escala: 1.25; }
 }
@@ -1384,7 +1392,7 @@ body.bolo-na-home #bolo-inicial { display: block; }
        artes/nomes do mural e os textos da placa retirados
        (parede e papel limpos): as artes reais e os botoes
        da placa entram por cima, nos mesmos lugares */
-    background: url("aniversario-assets/e658e3d8c328.webp") center / cover no-repeat;
+    background: url("aniversario-assets/e658e3d8c328.webp?v=y-e-bilhete") center / cover no-repeat;
     filter: blur(34px) brightness(.5) saturate(1.15);
 }
 .cafe-palco-wrap { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
@@ -1394,6 +1402,7 @@ body.bolo-na-home #bolo-inicial { display: block; }
     container-type: inline-size;
     box-shadow: 0 30px 90px rgba(0,0,0,.7);
 }
+.cafe-foto-wrap { display: contents; }
 .cafe-foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 /* recorte da mesa (bolo e Monchhichi): so existe na tela
    larga deitada, onde a cena se espalha pela largura */
@@ -1798,10 +1807,12 @@ html[lang="en"] [data-placa-idiomas] {
    Tudo identico ao mobile: mesmos arquivos, textos,
    mensagens, ordem do mural, musica, efeitos e downloads.
    Na tela maior nada fica gigante nem cortado: a abertura
-   e o video aparecem inteiros, ocupando toda a altura,
-   com o preto preenchendo as laterais; a cafeteria se
-   espalha pela largura com mural, placa e mesa em
-   tamanho proporcional. O mobile (ate 700px) nao muda.
+   aparece inteira e o video de introducao e a versao
+   horizontal 16:9 (vertical e so no celular), em tamanho
+   confortavel e ajustavel a cada aparelho, com respiro
+   em volta, sem esticar nem cortar; a cafeteria usa
+   a arte larga aprovada, com mural, placa e mesa nos
+   lugares dela. O mobile (ate 700px) nao muda.
 ========================================================= */
 @media (min-width: 701px) {
     html, body { overflow-x: hidden; }
@@ -1817,37 +1828,89 @@ html[lang="en"] [data-placa-idiomas] {
     }
     #btn-seta-video svg { width: clamp(42px, 3.6vw, 54px); height: auto; }
 
-    /* ----- abertura: bolo inteiro e centralizado, como
-       no mobile, visivel por completo com a vela e as
+    /* ----- abertura: o video horizontal 16:9 aprovado
+       (bolo claro, inteiro e centralizado, faiscas se
+       mexendo), visivel por completo com a vela e as
        faiscas; o fundo negro preenche a tela larga sem
-       ampliar o bolo ate cortar. Ele cresce so um
-       pouco (1,18x): sai apenas o preto de cima e de
-       baixo do video, nunca o bolo ----- */
+       ampliar o bolo ate cortar. No tablet em pe ele
+       cresce so um pouco (1,18x): sai apenas o preto
+       das laterais do quadro, nunca o bolo — na tela
+       deitada a escala volta a 1, quadro inteiro ----- */
     #bolo-velas {
         --bolo-escala: 1.18;
         left: 0; right: 0; width: 100%; height: 100%;
         object-fit: contain; object-position: center;
     }
 
-    /* ----- video: inteiro, ocupando toda a altura da
-       tela, sem corte e sem deformar — as legendas de
-       cima e de baixo aparecem completas. O preto do
-       proprio video preenche as laterais da tela larga,
-       sem faixa nem caixa no meio ----- */
+    /* ----- video de introducao HORIZONTAL (16:9),
+       em tamanho confortavel e ajustavel ao aparelho:
+       vertical e so no celular (ate 700px, intocado).
+       No PC, notebook e tablet toca a versao larga
+       (video-intro-*-largo.mp4, mesma sequencia, frases,
+       efeitos e musica), mas sem ocupar a tela toda:
+       ele fica emoldurado no centro, com respiro em
+       volta, e o tamanho se calcula sozinho para cada
+       tela — no maximo 90% da largura, no maximo
+       1200px (monitor grande nao vira gigante) e
+       sempre cabendo na altura com folga em cima e
+       embaixo (tablet, monitor menor e janela baixa
+       encolhem junto, sem cortar nada). "contain"
+       mantem a proporcao sem esticar nem deformar. Dentro
+       do arquivo largo, os recortes dele, o "?", os baloes
+       e os titulos ficaram menores e com respiro (cenas
+       pretas a 72%), com as legendas legiveis e sem
+       sobrepor nada; so a cena do Happy Birthday ficou
+       no tamanho aprovado, com o video real dele de
+       laranja se mexendo de verdade, nao imagem parada.
+       Os controles acompanham a moldura: "pular" no
+       canto superior esquerdo dela, o X no superior
+       direito, o "toque para ouvir" (se o som segurar)
+       logo abaixo do "pular" e o progresso na largura
+       exata do video, logo abaixo dele ----- */
+    :root {
+        --video-largura: min(90vw, 1200px, calc((100dvh - 132px) * 16 / 9));
+        --video-altura: calc(var(--video-largura) * 9 / 16);
+        --video-margem-lado: calc((100vw - var(--video-largura)) / 2);
+        --video-margem-topo: calc((100dvh - var(--video-altura)) / 2);
+    }
+    #video-overlay {
+        background: #000;
+        display: flex; align-items: center; justify-content: center;
+    }
     #video-overlay::before { display: none; content: none; }
     #video-aniversario {
-        position: relative; width: 100%; height: 100svh;
+        width: var(--video-largura); height: auto;
+        aspect-ratio: 16 / 9;
         object-fit: contain; object-position: center;
+        border: 1px solid rgba(225, 179, 109, .28);
+        border-radius: 14px;
+        box-shadow: 0 24px 70px rgba(0,0,0,.75), 0 0 42px rgba(225,179,109,.08);
     }
-    #btn-fechar-video { right: clamp(6px, 1.5vw, 24px); }
-    #btn-pular-video, #btn-som-video { left: clamp(12px, 2vw, 32px); }
+    #btn-fechar-video {
+        top: calc(var(--video-margem-topo) + 6px);
+        right: calc(var(--video-margem-lado) + 6px);
+    }
+    #btn-pular-video {
+        top: calc(var(--video-margem-topo) + 6px);
+        left: calc(var(--video-margem-lado) + 16px);
+    }
+    #btn-som-video {
+        top: calc(var(--video-margem-topo) + 54px);
+        left: calc(var(--video-margem-lado) + 16px);
+    }
+    #video-progresso {
+        left: var(--video-margem-lado); right: auto;
+        width: var(--video-largura);
+        bottom: calc(var(--video-margem-topo) - 12px);
+        border-radius: 999px; overflow: hidden;
+    }
 
     /* ----- cafeteria Marco Day em tablet em pe: a cena
        ocupa toda a altura e a maior parte da largura,
        inteira (faixa, Marco Day, mural, placa, mesa,
        bolo e Monchhichi), com a propria cafeteria
        desfocada so nas sobras laterais. Na tela deitada
-       a cena se espalha pela largura, logo abaixo ----- */
+       entra a arte larga aprovada, logo abaixo ----- */
     .cafe-fundo { display: block; }
     .cafe-palco {
         width: min(100vw, 63dvh); height: auto; aspect-ratio: 63 / 100;
@@ -1865,224 +1928,177 @@ html[lang="en"] [data-placa-idiomas] {
 
 /* =========================================================
    TELA LARGA DEITADA (PC, notebook, tablet deitado) —
-   escala equilibrada: abertura e video inteiros em toda
-   a altura, com o preto nas laterais; a cafeteria se
-   espalha pela largura — faixa e Marco Day no alto da
-   parede, mural na parede a esquerda, placa no meio e a
-   mesa com o bolo e o Monchhichi no canto inferior
-   direito — sem nada gigante e sem nada cortado.
+   abertura inteira e video horizontal 16:9 preenchendo
+   a tela, sem esticar nem cortar; a cafeteria e
+   a arte larga aprovada (16:9) inteira, com o mural na
+   parede branca, a placa no quadro do cavalete e a
+   mesa com o bolo e o Monchhichi como na arte.
    O mobile nao muda em nada.
 ========================================================= */
 @media (min-width: 701px) and (orientation: landscape) {
-    /* ----- abertura: bolo inteiro e centralizado no
-       preto; frase acima dele, siglas abaixo e seta no
-       canto inferior direito, nos lugares do mobile ----- */
+    /* ----- abertura: o video horizontal 16:9 aprovado
+       inteiro, sem crescer nada (escala 1) e sem corte
+       nenhum, mas um pouco menor e subido na tela: ele
+       ocupa 80% da altura a partir de 8% do topo, para
+       sobrar uma faixa livre em cima, onde a frase fica
+       sem encostar nas faiscas (que no comeco do video
+       chegam ao topo do quadro: com o respiro acima do
+       quadro, a ponta delas termina no preto, sem corte
+       na tela), e uma faixa livre
+       embaixo, onde o seletor de idioma entra maior e
+       com respiro, sem ficar espremido no pe do bolo.
+       A seta continua no canto inferior direito. So
+       nesta tela larga deitada: o celular nao muda ----- */
+    #bolo-velas {
+        --bolo-escala: 1;
+        top: 8svh; bottom: auto; height: 80svh;
+        /* no comeco do video a coluna de faiscas chega a
+           borda de cima do quadro largo e terminaria de
+           repente, como cortada: o topo do video dissolve
+           no preto, entao a ponta das faiscas some aos
+           poucos, sem borda dura e sem encostar na frase.
+           O bolo, bem abaixo, nao e afetado */
+        -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 16%);
+        mask-image: linear-gradient(to bottom, transparent 0, #000 16%);
+    }
     #bolo-frase {
-        top: calc(env(safe-area-inset-top, 0px) + 7svh);
+        top: calc(env(safe-area-inset-top, 0px) + 2.4svh);
+        font-size: clamp(22px, 3.4dvh, 38px);
         text-shadow: 0 2px 10px rgba(0,0,0,1), 0 0 26px rgba(0,0,0,.95), 0 0 22px rgba(225,179,109,.5);
     }
+    html[lang="ko"] #bolo-frase { font-size: clamp(20px, 3dvh, 34px); }
     #bolo-idioma {
-        bottom: calc(5svh + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        bottom: calc(2.8svh + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
     }
+    #bolo-idioma::before { width: 56px; margin-bottom: 10px; }
+    .bolo-idioma-opcoes { gap: 12px; }
+    .bolo-idioma-opcoes span { font-size: 16px; }
     .bolo-idioma-opcoes button {
+        padding: 10px 16px;
+        font-size: clamp(20px, 2.7dvh, 28px);
+        letter-spacing: 3.6px;
         text-shadow: 0 1px 8px rgba(0,0,0,1), 0 0 18px rgba(0,0,0,.95);
     }
+    .bolo-idioma-opcoes button.ativo { text-underline-offset: 8px; }
 
-    /* ----- video: inteiro em toda a altura, legendas
-       completas, preto do proprio video nas laterais ----- */
-    #video-aniversario { width: 100%; margin: 0; }
+    /* ----- video de introducao: horizontal 16:9 no
+       tamanho confortavel e ajustavel do bloco acima
+       (emoldurado no centro, com respiro em volta e os
+       controles acompanhando a moldura; o arquivo largo
+       e escolhido no script e o vertical fica so no
+       celular) ----- */
+    #video-aniversario {
+        width: var(--video-largura); height: auto;
+        margin: 0;
+    }
 
-    /* ----- cafeteria espalhada pela tela larga, em
-       escala equilibrada. A composicao tem largura de
-       referencia (178dvh, a tela 16:9) e se centraliza
-       sozinha em tela mais larga que isso; atras, a
-       propria cafeteria desfocada preenche as sobras.
-       A foto nitida fica a esquerda, com a parede, a
-       faixa, o Marco Day e a janela, fundindo na
-       direita com o fundo desfocado ----- */
+    /* ----- cafeteria Marco Day larga: a arte nova
+       aprovada pela Jamila (16:9) inteira, sem esticar
+       nem cortar, no lugar do aviso so-celular. O palco
+       tem a mesma proporcao da arte e se centraliza; se
+       a tela for mais larga ou mais quadrada que 16:9, a
+       propria arte desfocada preenche as sobras. Mural e
+       placa moram nos lugares da arte, em % do palco,
+       entao acompanham qualquer tamanho de tela larga.
+       A mesa, o bolo e o Monchhichi ja estao na arte.
+       No celular nada muda: a cena continua a vertical */
+    .cafe-fundo {
+        background: url("aniversario-assets/cafeteria-marco-day-larga.webp") center / cover no-repeat;
+    }
     .cafe-palco {
-        --cafe-desloc: max(0px, calc(50vw - 89dvh));
-        width: 100vw; height: 100dvh; aspect-ratio: auto;
-        box-shadow: none;
+        width: min(100vw, 177.78dvh);
+        height: min(100dvh, 56.25vw);
+        aspect-ratio: auto;
+        box-shadow: 0 24px 70px rgba(0,0,0,.55);
     }
     .cafe-foto {
-        left: var(--cafe-desloc); right: auto; top: 0;
-        width: 96dvh; height: 100dvh;
-        object-position: center 6%;
-        -webkit-mask-image: linear-gradient(to right, #000 88%, transparent 99%);
-        mask-image: linear-gradient(to right, #000 88%, transparent 99%);
+        left: 0; right: auto; top: 0;
+        width: 100%; height: 100%;
+        object-fit: cover; object-position: center;
+        -webkit-mask-image: none; mask-image: none;
     }
+    .cafe-mesa { display: none; }
 
-    /* mural na parede, mesma ordem 2-3-2, Gaby no centro,
-       em tamanho proporcional (nao gigante) */
-    .polaroid, .cafe-tv { width: 11dvh; height: 11dvh; }
-    .mural-gisele { left: calc(var(--cafe-desloc) + 19.75dvh); top: 35dvh; }
-    .mural-silvia { left: calc(var(--cafe-desloc) + 35.25dvh); top: 35dvh; }
-    .mural-jana   { left: calc(var(--cafe-desloc) + 12dvh);    top: 53.5dvh; }
-    .cafe-tv      { left: calc(var(--cafe-desloc) + 27.5dvh);  top: 53.5dvh; }
-    .mural-pampam { left: calc(var(--cafe-desloc) + 43dvh);    top: 53.5dvh; }
-    .mural-julia  { left: calc(var(--cafe-desloc) + 19.75dvh); top: 72dvh; }
-    .mural-nabi   { left: calc(var(--cafe-desloc) + 35.25dvh); top: 72dvh; }
-    .polaroid img, .cafe-tv .tela { border-radius: .7dvh; }
+    /* mural com as artes reais na parede branca da arte
+       larga, mesma ordem 2-3-2 com a Gaby no centro,
+       um pouco menores (6% da largura do palco) e
+       reorganizadas numa grade limpa centrada na parede
+       (centro em 28%, sob o Marco Day): colunas a cada
+       9,5% com margem igual dos dois lados da parede e
+       fileiras a cada 15,7% da altura, respiro bastante
+       para a etiquetinha de nome de uma fileira nunca
+       encostar no adesivo colorido da fileira de baixo.
+       A fileira de cima fica centrada entre as colunas;
+       a de baixo fica nas colunas da esquerda e do
+       centro porque a coluna da direita, embaixo, e o
+       lugar das margaridas e da mesa em primeiro plano
+       — assim nenhuma arte, nomezinho ou adesivo
+       encosta nelas, na mesa nem na cadeira */
+    .polaroid, .cafe-tv { width: 6%; height: auto; aspect-ratio: 1; }
+    .mural-gisele { left: 20.25%; top: 23%; }
+    .mural-silvia { left: 29.75%; top: 23%; }
+    .mural-jana   { left: 15.5%; top: 38.7%; }
+    .cafe-tv      { left: 25%; top: 38.7%; }
+    .mural-pampam { left: 34.5%; top: 38.7%; }
+    .mural-julia  { left: 15.5%; top: 54.4%; }
+    .mural-nabi   { left: 25%; top: 54.4%; }
+    .polaroid img, .cafe-tv .tela {
+        border-radius: .32cqw;
+        box-shadow: 0 .36cqw .8cqw rgba(61,39,24,.35), 0 .1cqw .26cqw rgba(61,39,24,.22);
+    }
     .polaroid::before, .cafe-tv::before {
-        top: -1.1dvh; height: 2.2dvh;
-        border-left-width: .25dvh; border-right-width: .25dvh;
+        top: -.45cqw; width: 32%; height: .95cqw;
+        border-left-width: .11cqw; border-right-width: .11cqw;
     }
     .polaroid figcaption, .cafe-tv .tv-rotulo {
-        top: calc(100% + .85dvh);
-        padding: .45dvh 2dvh; border-radius: .55dvh;
-        font-size: 2.2dvh;
+        top: calc(100% + .38cqw);
+        padding: .18cqw .8cqw; border-radius: .28cqw;
+        font-size: .92cqw;
+        box-shadow: 0 .2cqw .45cqw rgba(61,39,24,.28);
     }
 
-    /* placa no meio da cena, sobre o cavalete da arte,
-       com o papel proprio dela em tamanho equilibrado */
+    /* placa funcionando sobre o quadro do cavalete da
+       arte larga: o papel e o do desenho; aqui entram
+       so a dica e os quatro botoes, dentro dele */
     .placa-menu {
-        left: calc(var(--cafe-desloc) + 65dvh); right: auto;
-        top: 64dvh; width: 23dvh; height: 34dvh;
+        left: 59.9%; right: auto; top: 36.4%;
+        width: 9.1%; height: 19.6%;
+        transform: rotate(-.4deg);
         z-index: 6;
     }
     .placa-papel {
-        background: linear-gradient(to bottom, #fffaf0, #fdf1dc);
-        border: .4dvh solid #d9ae76; border-radius: 1.1dvh;
-        box-shadow: 0 2dvh 5dvh rgba(61,39,24,.35);
+        background: none; border: 0; border-radius: 0; box-shadow: none;
     }
-    .placa-dica { font-size: 2.2dvh; }
-    .placa-botoes { gap: .7dvh; }
+    .placa-dica {
+        left: 4%; top: 3%; width: 92%;
+        font-size: .98cqw; line-height: 1.08;
+    }
+    .placa-botoes { left: 7%; top: 32%; width: 86%; gap: .24cqw; }
     .placa-btn {
-        height: 4.6dvh; gap: 1dvh;
-        padding: .35dvh 1.2dvh .35dvh .45dvh;
-        border-width: .3dvh; border-radius: 1.5dvh;
-        font-size: 2.5dvh;
+        width: 100%; height: 1.55cqw; gap: .45cqw;
+        padding: .12cqw .5cqw .12cqw .18cqw;
+        border-width: .12cqw; border-radius: .7cqw;
+        font-size: .98cqw;
     }
-    html[lang="ko"] [data-placa-inicio] { font-size: 2.35dvh; }
-    html[lang="en"] [data-placa-idiomas] { font-size: 1.9dvh; }
-    #placa-musica { margin-left: .25dvh; }
-    #placa-idiomas { margin-left: .5dvh; }
-    #placa-fechar { margin-left: .75dvh; }
-    .placa-icone { flex-basis: 3.6dvh; height: 3.6dvh; font-size: 1.9dvh; }
-    .placa-icone svg { width: 2.4dvh; height: 2.4dvh; }
-    .placa-icone.lingua svg { width: 2.9dvh; height: 2.9dvh; }
-    .placa-enfeite.flor { width: 2.6dvh; }
-    .placa-enfeite.gatinho { width: 2.9dvh; }
-    .placa-enfeite.copinho { width: 3.8dvh; }
-
-    /* a mesa com o bolo, os copos, o bilhete e o
-       Monchhichi no canto inferior direito, inteira e
-       em tamanho equilibrado, fundindo com a cena nas
-       bordas de cima e da esquerda (mesma arte, sem
-       caixa retangular) */
-    .cafe-mesa {
-        display: block; position: absolute; z-index: 7;
-        right: var(--cafe-desloc); bottom: 0;
-        width: min(38vw, 68dvh); height: 44dvh;
-        object-fit: cover; object-position: center 88%;
-        pointer-events: none;
-        -webkit-mask-image:
-            linear-gradient(to right, transparent 0, #000 10%),
-            linear-gradient(to bottom, transparent 0, #000 14%);
-        -webkit-mask-composite: source-in;
-        mask-image:
-            linear-gradient(to right, transparent 0, #000 10%),
-            linear-gradient(to bottom, transparent 0, #000 14%);
-        mask-composite: intersect;
-    }
+    html[lang="ko"] [data-placa-inicio] { font-size: .94cqw; }
+    html[lang="en"] [data-placa-idiomas] { font-size: .76cqw; }
+    #placa-musica { margin-left: .1cqw; }
+    #placa-idiomas { margin-left: .2cqw; }
+    #placa-fechar { margin-left: .3cqw; }
+    .placa-icone { flex-basis: 1.22cqw; height: 1.22cqw; font-size: .7cqw; }
+    .placa-icone svg { width: .88cqw; height: .88cqw; }
+    .placa-icone.lingua svg { width: 1.05cqw; height: 1.05cqw; }
+    #placa-musica.pausada .placa-icone::after { height: .14cqw; }
+    .placa-enfeite.flor { width: .95cqw; }
+    .placa-enfeite.gatinho { width: 1.05cqw; }
+    .placa-enfeite.copinho { width: 1.25cqw; }
 }
 
-/* tela deitada mais quadrada (tablet deitado 4:3 para
-   baixo, janela estreita): a mesma cena, um pouco menor,
-   para mural, placa e mesa caberem lado a lado sem se
-   cobrirem */
-@media (min-width: 701px) and (orientation: landscape) and (max-aspect-ratio: 13/10) {
-    .cafe-foto { width: 82dvh; object-position: center 4%; }
-    .polaroid, .cafe-tv { width: 10dvh; height: 10dvh; }
-    .mural-gisele { left: calc(var(--cafe-desloc) + 16.5dvh); top: 30dvh; }
-    .mural-silvia { left: calc(var(--cafe-desloc) + 29.5dvh); top: 30dvh; }
-    .mural-jana   { left: calc(var(--cafe-desloc) + 10dvh);   top: 47dvh; }
-    .cafe-tv      { left: calc(var(--cafe-desloc) + 23dvh);   top: 47dvh; }
-    .mural-pampam { left: calc(var(--cafe-desloc) + 36dvh);   top: 47dvh; }
-    .mural-julia  { left: calc(var(--cafe-desloc) + 16.5dvh); top: 64dvh; }
-    .mural-nabi   { left: calc(var(--cafe-desloc) + 29.5dvh); top: 64dvh; }
-    .placa-menu {
-        left: calc(var(--cafe-desloc) + 56dvh);
-        top: 60dvh; width: 20dvh; height: 36dvh;
-    }
-    .placa-dica { font-size: 2dvh; }
-    .placa-btn { height: 4.2dvh; font-size: 2.25dvh; }
-    html[lang="ko"] [data-placa-inicio] { font-size: 2.1dvh; }
-    html[lang="en"] [data-placa-idiomas] { font-size: 1.7dvh; }
-    .placa-icone { flex-basis: 3.2dvh; height: 3.2dvh; }
-    .placa-icone svg { width: 2.1dvh; height: 2.1dvh; }
-    .placa-icone.lingua svg { width: 2.6dvh; height: 2.6dvh; }
-    .cafe-mesa { width: min(34vw, 56dvh); height: 40dvh; }
-}
-
-
-/* =========================================================
-   AVISO NO PC, TABLET E NOTEBOOK
-   A experiencia foi feita para o celular: na tela grande
-   (largura de tablet para cima, sem ser celular deitado)
-   aparece este aviso bonito no estilo da abertura —
-   preto, dourado, o bolinho de luz e a frase elegante —
-   no idioma escolhido (coreano padrao), com o seletor
-   KR EN PT para trocar. No celular nao existe aviso:
-   a experiencia continua igual.
-========================================================= */
+/* Sem aviso so-celular: no PC e no tablet a abertura, o
+   video e a cafeteria abrem normalmente (na tela larga,
+   com a arte larga acima). O elemento do aviso saiu da
+   pagina; esta regra so garante que ele nunca volte. */
 #aviso-celular { display: none; }
-@media (min-width: 701px) and (min-height: 481px) {
-    #aviso-celular {
-        position: fixed; inset: 0; z-index: 80;
-        display: flex; align-items: center; justify-content: center;
-        padding: 32px;
-        background:
-            radial-gradient(ellipse 70% 55% at 50% 42%, rgba(201, 164, 106, .14) 0%, rgba(201, 164, 106, 0) 65%),
-            #030303;
-        text-align: center;
-    }
-    .aviso-cartao {
-        max-width: 760px;
-        display: flex; flex-direction: column; align-items: center;
-    }
-    .aviso-bolo {
-        width: 112px; height: auto;
-        filter: drop-shadow(0 0 18px rgba(225, 179, 109, .45));
-        animation: boloFlutua 3.2s ease-in-out infinite alternate;
-    }
-    .aviso-texto {
-        display: none;
-        margin: 30px 0 0;
-        font-family: "Cormorant Garamond", "Noto Serif KR", Georgia, serif;
-        font-style: italic; font-weight: 500;
-        font-size: clamp(20px, 2.7dvh, 30px); line-height: 1.45;
-        letter-spacing: .4px; color: var(--creme);
-        text-shadow: 0 2px 14px rgba(0,0,0,.9), 0 0 22px rgba(225,179,109,.35);
-    }
-    html[lang="ko"] .aviso-ko { display: block; font-style: normal; letter-spacing: 0; }
-    html[lang="en"] .aviso-en { display: block; }
-    html[lang="pt"] .aviso-pt { display: block; }
-    .aviso-texto.aviso-segundo { margin-top: 18px; }
-    .aviso-linha {
-        width: 54px; height: 1px; margin: 34px auto 16px;
-        background: linear-gradient(to right, transparent, var(--dourado), transparent);
-    }
-    .aviso-idiomas button { font-size: 17px; }
-    /* casinha ao lado do seletor: clicando, vai para a
-       pagina inicial do site normalmente */
-    .aviso-idiomas .aviso-casa {
-        display: flex; align-items: center; justify-content: center;
-        color: rgba(238, 228, 216, .72);
-    }
-    .aviso-casa svg {
-        width: 22px; height: 22px; display: block;
-        fill: none; stroke: currentColor; stroke-width: 1.6;
-        stroke-linecap: round; stroke-linejoin: round;
-        filter: drop-shadow(0 1px 8px rgba(0,0,0,.9));
-    }
-    .aviso-casa .coracao { fill: rgba(201, 164, 106, .45); }
-    .aviso-idiomas .aviso-casa:hover { color: var(--dourado); }
-}
-@media (prefers-reduced-motion: reduce) {
-    .aviso-bolo { animation: none; }
-}
 
 /* tela bem larga e baixa (notebook, PC, tablet deitado):
    a arte ampliada fica de um lado e o nome, o download e
@@ -2383,8 +2399,8 @@ html[lang="en"] [data-placa-idiomas] {
     <span class="po-brilho" style="left:100px;top:-2px;animation-delay:.8s;"></span>
     <span class="po-brilho" style="left:70px;top:30px;animation-delay:1.2s;"></span>
     <span class="fada-texto">
-        <span class="convite-fada-titulo">Quer deixar<br>registrado sua memória<br>com o <span class="marco">Marco?</span></span>
-        <span class="convite-fada-sub">Dentro do site<br>há uma sessão especial<br>para isso.</span>
+        <span class="convite-fada-titulo">Quer deixar<br>registrada sua memória<br>com o <span class="marco">Marco?</span></span>
+        <span class="convite-fada-sub">Dentro do site<br>há uma seção especial<br>para isso.</span>
     </span>
     <span class="fada-site">
         <span class="fada-brilho"></span>
@@ -2414,8 +2430,11 @@ html[lang="en"] [data-placa-idiomas] {
         <div class="cafe-fundo" aria-hidden="true"></div>
         <div class="cafe-palco-wrap">
             <div class="cafe-palco" id="cafe-palco">
-                <img class="cafe-foto" loading="eager" decoding="async" src="aniversario-assets/e658e3d8c328.webp"
+                <picture class="cafe-foto-wrap">
+                    <source media="(min-width: 701px) and (orientation: landscape)" srcset="aniversario-assets/cafeteria-marco-day-larga.webp">
+                    <img class="cafe-foto" loading="eager" decoding="async" src="aniversario-assets/e658e3d8c328.webp?v=y-e-bilhete"
                      alt="Desenho anime de uma cafeteria coreana de dia comemorando o Marco Day: faixa 생일 축하해요! e Marco Day na parede creme com o mural, janela com árvores verdes e céu azul à direita, placa de menu em cavalete ao lado do mural, e na mesa uma caixa vermelha aberta com o bolo do Sharingan do Itachi, dois copos Marco Day, um Monchhichi sentado numa caixa preta e um cartão em coreano com uma flor de cerejeira">
+                </picture>
                 <div class="parede">
                     <div class="parede-meio">
                         <figure class="polaroid surge d1 mural-gisele" data-participante="capitxngi"><img loading="lazy" decoding="async" src="aniversario-assets/b5d60b4bbdd2.jpg" alt="Arte da Gisele (CAPITXNGI) para o aniversário do Marco, com tomate"><figcaption>Gisele</figcaption></figure>
@@ -2423,7 +2442,7 @@ html[lang="en"] [data-placa-idiomas] {
                         <figure class="polaroid surge d3 mural-jana" data-participante="jana"><img loading="lazy" decoding="async" src="aniversario-assets/c2e0956191b4.jpg" alt="Arte da Jana, da Rússia, para o aniversário do Marco"><figcaption>Jana</figcaption></figure>
                         <div class="cafe-tv surge d4" data-participante="gaby">
                             <div class="tela">
-                                <video id="video-gaby" src="aniversario-assets/1b77351914ff.mp4" poster="aniversario-assets/75dc44821c6f.jpg" muted loop playsinline preload="none"></video>
+                                <video id="video-gaby" src="aniversario-assets/1b77351914ff.mp4?v=legendado-coreano" poster="aniversario-assets/75dc44821c6f.jpg" muted loop playsinline preload="none"></video>
                             </div>
                             <span class="tv-rotulo">Gaby</span>
                         </div>
@@ -2465,12 +2484,6 @@ html[lang="en"] [data-placa-idiomas] {
                         <span class="placa-enfeite copinho" aria-hidden="true"><svg viewBox="0 0 24 24"><g fill="#f9c5d5" stroke="#e58aa5" stroke-width=".9"><path d="M12 12 C9.5 8.5 9.8 4.5 12 2.2 C14.2 4.5 14.5 8.5 12 12Z"/><path d="M12 12 C15.8 10.8 19.3 12.2 21.2 14.8 C18.6 16.4 14.8 15.4 12 12Z"/><path d="M12 12 C14.2 15.2 14.6 19.2 13.2 22 C10.4 20.4 9.6 16.2 12 12Z"/><path d="M12 12 C9.8 15.4 6.2 17.2 3.2 16.6 C4.2 13.4 8 11.4 12 12Z"/><path d="M12 12 C8.6 10.4 6.8 6.8 7.6 3.8 C10.8 4.6 12.6 8.2 12 12Z"/></g><circle cx="12" cy="12" r="1.7" fill="#f9d976"/></svg></span>
                     </div>
                 </nav>
-                <!-- na tela larga deitada, a mesa com o bolo e o
-                     Monchhichi entra grande no canto inferior
-                     direito (mesma arte do fundo); no celular
-                     ela nao existe, a cena ja esta inteira -->
-                <img class="cafe-mesa" loading="eager" decoding="async" aria-hidden="true" alt=""
-                     src="aniversario-assets/e658e3d8c328.webp">
             </div>
         </div>
     </section>
@@ -2480,7 +2493,7 @@ html[lang="en"] [data-placa-idiomas] {
         </button>
         <div id="lightbox-cartao">
             <div id="lightbox-moldura"><img id="lightbox-img" alt=""></div>
-            <video id="lightbox-video" src="aniversario-assets/1b77351914ff.mp4" poster="aniversario-assets/75dc44821c6f.jpg" controls playsinline preload="none"></video>
+            <video id="lightbox-video" src="aniversario-assets/1b77351914ff.mp4?v=legendado-coreano" poster="aniversario-assets/75dc44821c6f.jpg" controls playsinline preload="none"></video>
             <p id="lightbox-nome"></p>
             <a id="lightbox-download" href="#" download>
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5M4 19.5h16"/></svg>
@@ -2496,25 +2509,26 @@ html[lang="en"] [data-placa-idiomas] {
          do mesmo ponto e no mesmo volume, e o loop repete
          so o trecho da cafeteria. O botao de musica da placa
          silencia e liga de novo -->
-    <audio id="musica-aniversario" src="aniversario-assets/67d4967e8e01.mp3" preload="none"></audio>
+    <audio id="musica-aniversario" src="aniversario-assets/67d4967e8e01.mp3?v=musica1" preload="none"></audio>
 
     <!-- ===== PRÉVIA: o vídeo, iniciado pela seta ===== -->
     <div id="video-overlay">
         <!-- preload none: o video comeca a baixar enquanto a
              fumaca revela o bolo, para a seta abrir ele na hora.
-             Sao 3 versoes, uma por idioma (legendas novas):
-             o src nasce no coreano, que e o padrao, e o script
-             troca para o idioma escolhido no seletor KR EN PT
-             junto ao bolo, antes de assistir -->
-        <video id="video-aniversario" src="aniversario-assets/35b6c280776b.mp4" poster="aniversario-assets/42ce523dcb84.jpg"
+             Sao 3 versoes, uma por idioma (legendas novas), em
+             vertical so para o celular e em horizontal 16:9
+             para PC, notebook e tablet: o src nasce no coreano
+             vertical, que e o padrao, e o script troca para o
+             idioma e o formato da tela antes de assistir -->
+        <video id="video-aniversario" src="aniversario-assets/35b6c280776b.mp4?v=sem-musica1" poster="aniversario-assets/42ce523dcb84.jpg"
                preload="none" playsinline></video>
     </div>
-    <div id="video-carregando" role="status"><span class="girando" aria-hidden="true"></span>Carregando o vídeo…</div>
+    <div id="video-carregando" role="status"><span class="girando" aria-hidden="true"></span><span id="video-carregando-texto">영상을 불러오는 중…</span></div>
         <!-- "pular para o mural": nasce em coreano (o padrao) e
              o script poe a frase no idioma escolhido; so aparece
              depois de ja ter assistido ao video uma vez -->
         <button type="button" id="btn-pular-video">벽화로 건너뛰기 →</button>
-        <button type="button" id="btn-som-video"><span aria-hidden="true">♪</span> <span id="btn-som-texto">Toque para ouvir</span></button>
+        <button type="button" id="btn-som-video"><span aria-hidden="true">♪</span> <span id="btn-som-texto">눌러서 듣기</span></button>
         <button type="button" class="video-botao" id="btn-fechar-video" aria-label="Fechar">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6 L18 18 M18 6 L6 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
         </button>
@@ -2526,12 +2540,20 @@ html[lang="en"] [data-placa-idiomas] {
          seta no canto inferior direito; ao clicar na seta o
          video seguinte comeca, sem fumaca nessa sequencia.
          Sem a fada entrando: so a fala dela escrita. O video
-         do bolo roda mudo e em loop ate a seta ser tocada -->
+         do bolo roda mudo e em loop ate a seta ser tocada.
+         No celular e o video vertical de sempre; no PC,
+         notebook e tablet (acima de 700px) e o video
+         horizontal 16:9 aprovado, com o bolo inteiro e
+         claro e as faiscas se mexendo, sem corte nas
+         laterais — a frase, os idiomas e a seta por cima -->
     <div id="bolo-abertura">
-        <video id="bolo-velas" src="aniversario-assets/4392e5b72cc7.mp4"
+        <video id="bolo-velas"
                poster="aniversario-assets/0db42cbc276a.jpg"
                autoplay muted loop playsinline preload="auto"
-               aria-label="Bolo de aniversário preto e vermelho do Sharingan, com uma vela rosa acesa e faíscas"></video>
+               aria-label="Bolo de aniversário preto e vermelho do Sharingan, com uma vela rosa acesa e faíscas">
+            <source media="(min-width: 701px)" src="aniversario-assets/bolo-abertura-largo.mp4?v=claro1" type="video/mp4">
+            <source src="aniversario-assets/4392e5b72cc7.mp4?v=sem-audio1" type="video/mp4">
+        </video>
         <p id="bolo-frase">Trouxe algo <span class="especial">especial</span> para você.</p>
         <!-- seletor de idioma abaixo do bolo: so as
              siglas KR EN PT; ao tocar, a frase acima
@@ -2552,35 +2574,6 @@ html[lang="en"] [data-placa-idiomas] {
     </div>
 
     <div id="fumaca-wrap" aria-hidden="true"><canvas id="fumaca"></canvas></div>
-    <!-- aviso no PC, tablet e notebook: o video e so no
-         celular. Na tela grande ele cobre a pagina, no
-         idioma escolhido (coreano padrao), com a casinha
-         para a pagina inicial e o seletor KR EN PT; no
-         celular ele nao aparece -->
-    <div id="aviso-celular" role="dialog" aria-modal="true" aria-label="불편을 드려 죄송합니다 · We apologize for the inconvenience · Pedimos desculpas pelo inconveniente">
-        <div class="aviso-cartao">
-            <img class="aviso-bolo" src="aniversario-assets/cb091c758bc6.webp" alt="">
-            <p class="aviso-texto aviso-ko" lang="ko">불편을 드려 죄송합니다. 현재 생일 영상은 모바일 기기에서만 이용할 수 있습니다. 곧 다른 기기에서도 이용할 수 있게 될 예정입니다.</p>
-            <p class="aviso-texto aviso-ko aviso-segundo" lang="ko">영상 이용은 사이트의 다른 기능에 영향을 주지 않으며, 다른 기능은 평소와 같이 이용하실 수 있습니다.</p>
-            <p class="aviso-texto aviso-en" lang="en">We apologize for the inconvenience. At the moment, the birthday video is available only on mobile devices. Soon, it will also be possible to access it on other devices.</p>
-            <p class="aviso-texto aviso-en aviso-segundo" lang="en">Interacting with the video does not affect the other features of the site, which remain available as usual.</p>
-            <p class="aviso-texto aviso-pt" lang="pt">Pedimos desculpas pelo inconveniente. No momento, o vídeo de aniversário está disponível apenas para dispositivos móveis. Em breve, também será possível acessá-lo por outros dispositivos.</p>
-            <p class="aviso-texto aviso-pt aviso-segundo" lang="pt">A interação com o vídeo não interfere nas demais funcionalidades do site, que continuam disponíveis normalmente.</p>
-            <div class="aviso-linha" aria-hidden="true"></div>
-            <div class="bolo-idioma-opcoes aviso-idiomas" role="group" aria-label="언어 · Idioma · Language">
-                <button type="button" class="aviso-casa" id="aviso-inicio" aria-label="처음으로 · Home · Página inicial" title="처음으로 · Home · Página inicial">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.2 L12 4 L20 11.2"/><path d="M6.4 9.6 V19.6 H17.6 V9.6"/><path class="coracao" d="M12 16.9 C11.8 16.9 8.9 14.9 8.9 12.9 C8.9 11.8 9.7 11 10.7 11 C11.3 11 11.8 11.3 12 11.8 C12.2 11.3 12.7 11 13.3 11 C14.3 11 15.1 11.8 15.1 12.9 C15.1 14.9 12.2 16.9 12 16.9Z"/></svg>
-                </button>
-                <span aria-hidden="true">·</span>
-                <button type="button" data-bolo-idioma="ko" aria-pressed="false">KR</button>
-                <span aria-hidden="true">·</span>
-                <button type="button" data-bolo-idioma="en" aria-pressed="false">EN</button>
-                <span aria-hidden="true">·</span>
-                <button type="button" data-bolo-idioma="pt" aria-pressed="false">PT</button>
-            </div>
-        </div>
-    </div>
-
     <noscript><style>
         #fumaca-wrap, #video-overlay, #bolo-abertura { display: none; }
         body.travado { overflow: auto; }
@@ -2600,6 +2593,11 @@ document.addEventListener("DOMContentLoaded", () => {
         abertura: {
             frase: "당신을 위해 <span class=\"especial\">특별한</span> 것을 준비했어요.",
             escolha: "언어를 선택하세요"
+        },
+
+        video: {
+            carregando: "영상을 불러오는 중…",
+            ouvir: "눌러서 듣기"
         },
 
         placa: {
@@ -2642,6 +2640,11 @@ document.addEventListener("DOMContentLoaded", () => {
             escolha: "Escolha o seu idioma"
         },
 
+        video: {
+            carregando: "Carregando o vídeo…",
+            ouvir: "Toque para ouvir"
+        },
+
         placa: {
             dica: "Toque na <em>arte</em><br>para ver sua<br><em>mensagem.</em>",
             inicio: "Início",
@@ -2651,8 +2654,8 @@ document.addEventListener("DOMContentLoaded", () => {
         },
 
         convite: {
-            titulo: "Quer deixar<br>registrado sua memória<br>com o <span class=\"marco\">Marco?</span>",
-            subtitulo: "Dentro do site<br>há uma sessão especial<br>para isso."
+            titulo: "Quer deixar<br>registrada sua memória<br>com o <span class=\"marco\">Marco?</span>",
+            subtitulo: "Dentro do site<br>há uma seção especial<br>para isso."
         },
 
         cards: [
@@ -2680,6 +2683,11 @@ document.addEventListener("DOMContentLoaded", () => {
         abertura: {
             frase: "I brought something <span class=\"especial\">special</span> for you.",
             escolha: "Choose your language"
+        },
+
+        video: {
+            carregando: "Loading the video…",
+            ouvir: "Tap to listen"
         },
 
         placa: {
@@ -2833,6 +2841,21 @@ document.addEventListener("DOMContentLoaded", () => {
                 botao.classList.toggle("ativo", ativo);
                 botao.setAttribute("aria-pressed", String(ativo));
             });
+        }
+
+
+        /* =========================
+           VÍDEO
+           "Carregando o vídeo…" e "Toque para
+           ouvir" acompanham o idioma escolhido.
+        ========================== */
+
+        if (traducao.video) {
+            const carregandoTexto = document.getElementById("video-carregando-texto");
+            if (carregandoTexto) carregandoTexto.textContent = traducao.video.carregando;
+
+            const somTexto = document.getElementById("btn-som-texto");
+            if (somTexto) somTexto.textContent = traducao.video.ouvir;
         }
 
 
@@ -3311,14 +3334,37 @@ document.addEventListener("DOMContentLoaded", () => {
        completa, por cima dos efeitos (ver o audio
        musica-aniversario). O sufixo faz o aparelho baixar a versao
        nova em vez de reusar a guardada em cache */
+    /* vertical (9:16) e so no celular, ate 700px, como
+       sempre foi. Acima disso — PC, notebook e tablet —
+       toca a versao horizontal 16:9 (arquivos -largo),
+       remontada dos mesmos arquivos reais: mesma sequencia,
+       mesmas frases e legendas, mesmos efeitos sonoros
+       e a mesma musica por cima, sem esticar, sem deformar
+       e sem cortar nada. Nas cenas pretas os recortes dele,
+       o "?", os baloes e os titulos estao menores e
+       confortaveis, com respiro e legendas legiveis; a cena
+       do Happy Birthday manteve o tamanho aprovado, com o
+       video real dele de laranja se mexendo (recorte do
+       video de verdade, nao imagem parada) */
     var VIDEOS_INTRO = {
-        ko: "aniversario-assets/35b6c280776b.mp4",
-        en: "aniversario-assets/c364b0d08e7a.mp4",
-        pt: "aniversario-assets/3bd97d40f5c8.mp4"
+        ko: "aniversario-assets/35b6c280776b.mp4?v=sem-musica1",
+        en: "aniversario-assets/c364b0d08e7a.mp4?v=sem-musica1",
+        pt: "aniversario-assets/3bd97d40f5c8.mp4?v=sem-musica1"
     };
+    var VIDEOS_INTRO_LARGO = {
+        ko: "aniversario-assets/video-intro-kr-largo.mp4?v=largo3",
+        en: "aniversario-assets/video-intro-en-largo.mp4?v=largo3",
+        pt: "aniversario-assets/video-intro-pt-largo.mp4?v=largo3"
+    };
+    var telaLarga = window.matchMedia("(min-width: 701px)");
+    var idiomaVideo = document.documentElement.lang;
     function aplicarVideoIdioma(idioma) {
+        idiomaVideo = idioma;
         if (!faseBolo || muralAberto) return;
-        var arquivo = VIDEOS_INTRO[idioma] || VIDEOS_INTRO.ko;
+        var tabela = telaLarga.matches ? VIDEOS_INTRO_LARGO : VIDEOS_INTRO;
+        var arquivo = tabela[idioma] || tabela.ko;
+        video.setAttribute("poster", telaLarga.matches
+            ? "aniversario-assets/video-poster-largo.jpg?v=largo3" : "aniversario-assets/42ce523dcb84.jpg");
         if (video.getAttribute("src") === arquivo) return;
         video.setAttribute("src", arquivo);
         /* se o pre-carregamento ja comecou (carregarResto),
@@ -3331,9 +3377,46 @@ document.addEventListener("DOMContentLoaded", () => {
     document.addEventListener("idioma-mudou", function (evento) {
         aplicarVideoIdioma(evento.detail);
     });
+    /* o bolo da abertura acompanha a mesma regra: no
+       celular, o video vertical de sempre; acima de
+       700px (PC, notebook e tablet), o video horizontal
+       16:9 aprovado, com o bolo inteiro e as faiscas
+       se mexendo. O <source media> ja nasce no arquivo
+       certo; aqui so o poster acompanha e a troca
+       acontece se a janela cruzar o limite ainda na
+       abertura (girar o tablet, redimensionar a janela),
+       sem reiniciar o video que ja esta tocando certo */
+    var BOLO_VERTICAL = "aniversario-assets/4392e5b72cc7.mp4?v=sem-audio1";
+    var BOLO_LARGO = "aniversario-assets/bolo-abertura-largo.mp4?v=claro1";
+    function aplicarVideoBolo() {
+        var bolo = document.getElementById("bolo-velas");
+        if (!bolo) return;
+        var arquivo = telaLarga.matches ? BOLO_LARGO : BOLO_VERTICAL;
+        bolo.setAttribute("poster", telaLarga.matches
+            ? "aniversario-assets/bolo-abertura-largo-poster.jpg?v=claro1"
+            : "aniversario-assets/0db42cbc276a.jpg");
+        if (bolo.getAttribute("src") === arquivo) return;
+        if (bolo.currentSrc && bolo.currentSrc.indexOf(arquivo) !== -1) return;
+        bolo.setAttribute("src", arquivo);
+        try { bolo.load(); } catch (e) {}
+        bolo.muted = true;
+        var tentativa = bolo.play();
+        if (tentativa && tentativa.catch) tentativa.catch(function () {});
+    }
+    /* se a janela cruzar o limite celular/tela larga ainda
+       na fase do bolo (girar o tablet, redimensionar a
+       janela), os arquivos trocam junto, no mesmo idioma;
+       depois da seta o video nao troca no meio */
+    function aoMudarLargura() {
+        aplicarVideoBolo();
+        aplicarVideoIdioma(idiomaVideo);
+    }
+    if (telaLarga.addEventListener) telaLarga.addEventListener("change", aoMudarLargura);
+    else if (telaLarga.addListener) telaLarga.addListener(aoMudarLargura);
     /* idioma ja definido na abertura da pagina (o salvo no
        aparelho, ou o coreano padrao): o video nasce nele,
        mesmo antes do primeiro aviso de troca */
+    aplicarVideoBolo();
     aplicarVideoIdioma(document.documentElement.lang);
 
     /* ---------- "pular para o mural" no idioma escolhido ----------
@@ -3609,67 +3692,16 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     btnInicio.addEventListener("click", sairDoMural);
     btnFecharMural.addEventListener("click", sairDoMural);
-    /* pagina inicial normalmente, sem a abertura: sai o
-       aviso do PC/tablet, a fumaca, o bolo e o video, e
-       a pagina principal fica utilizavel como sempre.
-       Vale para a casinha do aviso e para quando a pessoa
-       atualiza a pagina na tela grande (no celular, o
-       atualizar continua igual, com a abertura) */
-    function irParaPaginaInicial() {
-        faseBolo = false;
-        muralAberto = false;
-        fumacaRodando = false;
-        dissipacaoIniciada = true;
-        try { musica.pause(); } catch (e) {}
-        atualizarBotaoMusica();
-        mural.classList.remove("aberto");
-        var vg = document.getElementById("video-gaby");
-        if (vg) { try { vg.pause(); } catch (e) {} }
-        try { video.muted = true; video.pause(); } catch (e) {}
-        ["aviso-celular", "fumaca-wrap", "bolo-abertura", "video-overlay", "btn-fechar-video", "btn-pular-video", "btn-som-video", "video-carregando", "video-progresso"]
-            .forEach(function (id) {
-                var el = document.getElementById(id);
-                if (el && el.parentNode) el.parentNode.removeChild(el);
-            });
-        document.body.classList.remove("travado");
-        document.body.classList.remove("intro-bolo");
-        document.body.classList.remove("video-aberto");
-        document.body.classList.remove("fumaca-dissipando");
-        aplicarEstado();
-        window.scrollTo(0, 0);
-    }
-    var btnAvisoInicio = document.getElementById("aviso-inicio");
-    if (btnAvisoInicio) {
-        btnAvisoInicio.addEventListener("click", irParaPaginaInicial);
-    }
-    /* atualizou a pagina na tela grande: vai para a pagina
-       inicial normalmente, sem ficar preso no aviso. So
-       nao vale quando o atualizar veio do bolo pequeno,
-       que recomeca a experiencia de proposito */
     var recomecando = false;
     try {
         recomecando = sessionStorage.getItem("aniversarioMarcoRecomecar") === "1";
         if (recomecando) sessionStorage.removeItem("aniversarioMarcoRecomecar");
     } catch (e) {}
-    var navegacao = (window.performance && performance.getEntriesByType)
-        ? performance.getEntriesByType("navigation")[0] : null;
-    var atualizou = navegacao
-        ? navegacao.type === "reload"
-        : !!(window.performance && performance.navigation &&
-             performance.navigation.type === 1);
-    if (atualizou && !recomecando &&
-        window.matchMedia("(min-width: 701px) and (min-height: 481px)").matches) {
-        irParaPaginaInicial();
-    }
-    /* somente no primeiro acesso ao link abre o aniversario;
-       depois, sempre a pagina inicial, com o bolo pequeno
-       para voltar se quiser. O bolo pequeno recomeca de
-       proposito (recomecando), sem cair aqui */
     var CHAVE_ACESSO = "aniversarioMarcoPrimeiroAcesso";
     if (!recomecando && lerEstado(CHAVE_ACESSO)) {
         jaIniciou = true;
         guardarEstado(CHAVE_INICIO);
-        irParaPaginaInicial();
+        sairDoMural();
     } else {
         guardarEstado(CHAVE_ACESSO);
     }
