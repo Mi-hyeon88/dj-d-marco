@@ -3725,7 +3725,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (recomecando) sessionStorage.removeItem("aniversarioMarcoRecomecar");
     } catch (e) {}
     var CHAVE_ACESSO = "aniversarioMarcoPrimeiroAcesso";
-    if (!recomecando && lerEstado(CHAVE_ACESSO)) {
+    if (!recomecando) {
         jaIniciou = true;
         guardarEstado(CHAVE_INICIO);
         irParaPaginaInicial();
